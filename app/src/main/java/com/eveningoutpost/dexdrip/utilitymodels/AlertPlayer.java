@@ -664,7 +664,7 @@ public class AlertPlayer {
                 for (final int mins : choices) {
                     builder.addAction(
                             R.drawable.alert_icon,
-                            context.getString(R.string.snooze_alert) + " " + GlanceFormat.INSTANCE.snoozeLabel(mins),
+                            "Snooze " + GlanceFormat.INSTANCE.snoozeLabel(mins), // short: three buttons share one row
                             snoozeIntent(context, minsFromStartPlaying, mins, ++button)
                     );
                 }
