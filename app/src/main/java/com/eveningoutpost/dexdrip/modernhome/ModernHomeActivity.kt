@@ -1,12 +1,17 @@
 package com.eveningoutpost.dexdrip.modernhome
 
+import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,7 +23,7 @@ import com.eveningoutpost.dexdrip.SnoozeActivity
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.GlucoMateTheme
 import com.eveningoutpost.dexdrip.glucomate.viewmodel.GlucoMateViewModel
 import com.eveningoutpost.dexdrip.nfc.NFControl
-import com.eveningoutpost.dexdrip.utilitymodels.Experience
+import com.eveningoutpost.dexdrip.utilitymodels.CollectionServiceStarter
 import com.eveningoutpost.dexdrip.utilitymodels.Pref
 import com.eveningoutpost.dexdrip.wearintegration.WatchUpdaterService
 
@@ -36,6 +41,15 @@ class ModernHomeActivity : ComponentActivity() {
     private val homeVm: HomeViewModel by viewModels()
     private val gmVm: GlucoMateViewModel by viewModels()
 
+    // Location lets Bluetooth find the sensor here (as LocationHelper asks for). Once answered,
+    // restart collection so it can use it, as xDrip does after its own request.
+    private val bluetoothPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) {
+            try { CollectionServiceStarter.restartCollectionServiceBackground() } catch (e: Exception) { android.util.Log.e(TAG, "Restart collection", e) }
+        }
+        homeVm.refresh()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         try { enableEdgeToEdge() } catch (_: Exception) {}
@@ -46,6 +60,8 @@ class ModernHomeActivity : ComponentActivity() {
             classicOnce = { showClassic(this) },
             classicAlways = { Pref.setBoolean(PREF_ENABLED, false); showClassic(this) },
             leave = { moveTaskToBack(true) },
+            allowBackground = ::askToRunInBackground,
+            allowBluetoothPermission = { bluetoothPermission.launch(Manifest.permission.ACCESS_FINE_LOCATION) },
         )
         setContent {
             GlucoMateTheme {
@@ -66,6 +82,17 @@ class ModernHomeActivity : ComponentActivity() {
         homeVm.stop()
         try { NFControl.initNFC(this, true) } catch (e: Exception) { android.util.Log.e(TAG, "NFC stop", e) }
         super.onPause()
+    }
+
+    /** Android's own "stop optimising battery usage?" prompt, as classic xDrip asks for. */
+    @SuppressLint("BatteryLife")
+    private fun askToRunInBackground() {
+        try {
+            startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")))
+        } catch (e: Exception) {
+            // some phones don't offer the prompt: open the list instead
+            open(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+        }
     }
 
     private fun open(intent: Intent) {
@@ -99,15 +126,14 @@ class ModernHomeActivity : ComponentActivity() {
 
         /**
          * Called by Home once it has started (and again when it is reopened). Opens the new
-         * screen unless: it is switched off, the licence hasn't been accepted, there's no data
-         * yet (first-run guidance lives on Home), the intent asks for the classic screen, or
-         * the intent carries a request Home must handle itself.
+         * screen, from the very first launch, unless: it is switched off, the licence hasn't
+         * been accepted, the intent asks for the classic screen, or the intent carries a request
+         * Home must handle itself. Before the first reading, Today shows what's left to set up.
          * @return true if the new screen was opened
          */
         @JvmStatic
         fun handOff(home: Activity, intent: Intent?, licenceAccepted: Boolean): Boolean {
             if (!licenceAccepted || !isEnabled()) return false
-            if (!Experience.gotData()) return false
             if (intent?.getBooleanExtra(EXTRA_CLASSIC, false) == true) return false
             val keys = intent?.extras?.keySet().orEmpty()
             if (keys.any { it in CLASSIC_REQUESTS }) return false

@@ -54,6 +54,7 @@ fun TodayTab(
     onSnooze: () -> Unit,
     onStartHypoTimer: () -> Unit,
     onCancelHypoTimer: () -> Unit,
+    onFix: (HomeFormat.SetupItem) -> Unit = {},
 ) {
     val c = GlucoMateTheme.colors
     if (snapshot == null) {
@@ -65,6 +66,8 @@ fun TodayTab(
 
     Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
         snapshot.alertSounding?.let { AlertBanner(it, onSnooze) }
+
+        SetupCard(snapshot, onFix)
 
         HeroCard(snapshot, onSensor)
 
@@ -159,10 +162,10 @@ private fun HeroCard(snapshot: HomeSnapshot, onSensor: () -> Unit) {
             }
             if (g == null) {
                 Spacer(Modifier.height(Space.md))
-                Text("No readings yet", fontSize = 28.sp, fontWeight = FontWeight.SemiBold, color = c.textPrimary)
-                Text("Check that your sensor and data source are set up.", fontSize = Type.body, color = c.textSecondary)
+                Text("Waiting for your first reading", fontSize = 26.sp, fontWeight = FontWeight.SemiBold, color = c.textPrimary)
+                Text("Choose your data source, then start your sensor. Readings appear here.", fontSize = Type.body, color = c.textSecondary)
                 Spacer(Modifier.height(Space.md))
-                ActionButton("Check sensor", c.sync, c.syncDim, Modifier.fillMaxWidth(), onSensor)
+                ActionButton("Set up sensor", c.sync, c.syncDim, Modifier.fillMaxWidth(), onSensor)
                 return@Column
             }
             val range = HomeFormat.range(g.mgdl, snapshot.lowMgdl, snapshot.highMgdl)
@@ -187,6 +190,32 @@ private fun HeroCard(snapshot: HomeSnapshot, onSensor: () -> Unit) {
             Text(pillText, fontSize = Type.caption, fontWeight = FontWeight.SemiBold, color = pillColor,
                 modifier = Modifier.padding(top = Space.xs, bottom = Space.sm).clip(RoundedCornerShape(Radius.pill)).background(pillDim)
                     .padding(horizontal = Space.md, vertical = Space.xs))
+        }
+    }
+}
+
+/**
+ * Fork: what this phone still needs for reliable readings and alarms, most urgent first. Only
+ * shown when something's missing. Waiting for a first reading is handled by the reading card.
+ */
+@Composable
+private fun SetupCard(snapshot: HomeSnapshot, onFix: (HomeFormat.SetupItem) -> Unit) {
+    val c = GlucoMateTheme.colors
+    val s = snapshot.setup
+    val items = HomeFormat.setupItems(s.usesBluetooth, snapshot.link.bluetoothOn, s.bluetoothPermission,
+        s.backgroundAllowed, snapshot.glucose != null).filter { it != HomeFormat.SetupItem.FIRST_READING }
+    if (items.isEmpty()) return
+    HomeCard("Finish setting up", titleColor = c.high) {
+        items.forEach { item ->
+            when (item) {
+                HomeFormat.SetupItem.BLUETOOTH_OFF -> NavRow("Turn on Bluetooth",
+                    detail = "Your sensor can't send readings while it's off.", accent = c.urgentLow) { onFix(item) }
+                HomeFormat.SetupItem.BLUETOOTH_PERMISSION -> NavRow("Allow location for Bluetooth",
+                    detail = "Android needs it before xDrip can find your sensor.", accent = c.high) { onFix(item) }
+                HomeFormat.SetupItem.BACKGROUND -> NavRow("Let xDrip run in the background",
+                    detail = "Without this, Android can pause readings and alarms.", accent = c.high) { onFix(item) }
+                HomeFormat.SetupItem.FIRST_READING -> {}
+            }
         }
     }
 }

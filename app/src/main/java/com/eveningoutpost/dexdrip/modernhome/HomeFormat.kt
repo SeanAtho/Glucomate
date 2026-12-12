@@ -143,5 +143,20 @@ object HomeFormat {
         else -> Level.NOTICE
     }
 
+    /** Things a new or broken setup is missing, shown as a card at the top of Today. */
+    enum class SetupItem { BLUETOOTH_OFF, BLUETOOTH_PERMISSION, BACKGROUND, FIRST_READING }
+
+    /**
+     * What to ask for, most urgent first. Bluetooth items only when the data source uses
+     * Bluetooth; [bluetoothOn] null means it couldn't be read, so don't nag.
+     */
+    fun setupItems(usesBluetooth: Boolean, bluetoothOn: Boolean?, bluetoothPermission: Boolean,
+                   backgroundAllowed: Boolean, hasReading: Boolean): List<SetupItem> = buildList {
+        if (usesBluetooth && bluetoothOn == false) add(SetupItem.BLUETOOTH_OFF)
+        if (usesBluetooth && !bluetoothPermission) add(SetupItem.BLUETOOTH_PERMISSION)
+        if (!backgroundAllowed) add(SetupItem.BACKGROUND)
+        if (!hasReading) add(SetupItem.FIRST_READING)
+    }
+
     private const val MINUTE = 60_000L
 }

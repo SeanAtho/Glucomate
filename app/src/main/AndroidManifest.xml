@@ -110,8 +110,9 @@
     <application
         android:name=".xdrip"
         android:allowBackup="false"
-        android:icon="@drawable/ic_launcher"
-        android:label="@string/app_name"
+        android:icon="@mipmap/fork_ic_launcher"
+        android:roundIcon="@mipmap/fork_ic_launcher"
+        android:label="@string/fork_app_label"
         android:largeHeap="true"
         android:maxAspectRatio="2.1"
         android:networkSecurityConfig="@xml/network_security_config"
@@ -198,7 +199,7 @@
 
         <activity
             android:name=".Home"
-            android:label="@string/app_name_launcher"
+            android:label="@string/fork_app_label"
             android:launchMode="singleTask">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -969,7 +970,7 @@
             android:name=".modernhome.ModernHomeActivity"
             android:exported="false"
             android:launchMode="singleTop"
-            android:label="@string/app_name_launcher"
+            android:label="@string/fork_app_label"
             android:theme="@style/Theme.GlucoMate" />
 
         <!-- Fork: GlucoMate's screens, with their own launcher icon -->

@@ -1,7 +1,11 @@
 package com.eveningoutpost.dexdrip.modernhome
 
+import android.Manifest
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.PowerManager
+import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceManager
 import com.eveningoutpost.dexdrip.BestGlucose
 import com.eveningoutpost.dexdrip.NavDrawerBuilder
@@ -60,6 +64,13 @@ data class LinkStatus(
     val nightscout: UploadStatus?,        // null when Nightscout upload is off
 )
 
+/** What a new or broken setup is missing. Defaults mean "fine", so nothing is asked by mistake. */
+data class SetupState(
+    val usesBluetooth: Boolean = false,
+    val bluetoothPermission: Boolean = true,  // location, which Bluetooth scanning needs here
+    val backgroundAllowed: Boolean = true,    // exempt from battery optimisation
+)
+
 data class HomeSnapshot(
     val glucose: GlucoseNow?,
     val chart: List<ChartPoint>,          // last 24 hours, oldest first
@@ -75,6 +86,7 @@ data class HomeSnapshot(
     val alertActions: List<NavAction>,
     val toolActions: List<NavAction>,
     val link: LinkStatus = LinkStatus(null, emptyList(), null),
+    val setup: SetupState = SetupState(),
     val loadedAt: Long,
 ) {
     /** A glucose value in the user's units, as text. */
@@ -116,6 +128,15 @@ object HomeRepository {
                 bluetoothOn = attempt(null) { bluetoothOn(context) },
                 collector = attempt(emptyList()) { collectorStatus() },
                 nightscout = attempt(null) { uploadStatus() },
+            ),
+            setup = SetupState(
+                usesBluetooth = attempt(false) { DexCollectionType.hasBluetooth() },
+                bluetoothPermission = attempt(true) {
+                    ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                },
+                backgroundAllowed = attempt(true) {
+                    (context.getSystemService(Context.POWER_SERVICE) as PowerManager).isIgnoringBatteryOptimizations(context.packageName)
+                },
             ),
             loadedAt = now,
         )

@@ -1826,6 +1826,10 @@
     <string name="title_accept_broadcast_snooze">Accept Local Broadcast</string>
     <string name="glucomate_app_name" translatable="false">GlucoMate</string>
     <string name="modern_home_menu" translatable="false">New home screen</string>
+    <!-- Fork: the name shown under the launcher icon and in Android's app list, so this build
+         can't be mistaken for official xDrip. xDrip's internal app_name stays "xDrip": its update
+         check and first-run tips depend on it. -->
+    <string name="fork_app_label" translatable="false">xDrip+ Fork</string>
     <string name="reading_graph_description" translatable="false">Glucose over the last 3 hours</string>
     <string name="title_fork_reading_new_style" translatable="false">New-style reading notification</string>
     <string name="summary_fork_reading_new_style" translatable="false">Coloured reading, change, insulin on board and a 3-hour graph. Turn off for the classic layout.</string>

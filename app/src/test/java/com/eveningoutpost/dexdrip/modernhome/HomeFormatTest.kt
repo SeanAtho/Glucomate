@@ -116,6 +116,26 @@ class HomeFormatTest {
         assertEquals(Level.NOTICE, HomeFormat.uploadLevel(2, null, errorSinceSuccess = false))
     }
 
+    @Test fun `setup asks for nothing when all is well`() {
+        assertTrue(HomeFormat.setupItems(usesBluetooth = true, bluetoothOn = true, bluetoothPermission = true,
+            backgroundAllowed = true, hasReading = true).isEmpty())
+    }
+
+    @Test fun `setup on a fresh install, most urgent first`() {
+        assertEquals(listOf(HomeFormat.SetupItem.BLUETOOTH_OFF, HomeFormat.SetupItem.BLUETOOTH_PERMISSION,
+            HomeFormat.SetupItem.BACKGROUND, HomeFormat.SetupItem.FIRST_READING),
+            HomeFormat.setupItems(usesBluetooth = true, bluetoothOn = false, bluetoothPermission = false,
+                backgroundAllowed = false, hasReading = false))
+    }
+
+    @Test fun `bluetooth items only for bluetooth data sources, and not when unknown`() {
+        assertEquals(listOf(HomeFormat.SetupItem.BACKGROUND),
+            HomeFormat.setupItems(usesBluetooth = false, bluetoothOn = false, bluetoothPermission = false,
+                backgroundAllowed = false, hasReading = true))
+        assertTrue(HomeFormat.setupItems(usesBluetooth = true, bluetoothOn = null, bluetoothPermission = true,
+            backgroundAllowed = true, hasReading = true).isEmpty())
+    }
+
     @Test fun `calibration entries`() {
         assertTrue(HomeFormat.isCalibration("AddCalibration"))
         assertTrue(HomeFormat.isCalibration("DoubleCalibrationActivity"))

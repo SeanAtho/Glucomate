@@ -1,6 +1,7 @@
 package com.eveningoutpost.dexdrip.modernhome
 
 import android.content.Intent
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
@@ -84,6 +85,8 @@ class HomeActions(
     val classicOnce: () -> Unit,
     val classicAlways: () -> Unit,
     val leave: () -> Unit,
+    val allowBackground: () -> Unit = {},
+    val allowBluetoothPermission: () -> Unit = {},
 )
 
 /**
@@ -131,7 +134,15 @@ fun HomeShell(homeVm: HomeViewModel, gmVm: GlucoMateViewModel, actions: HomeActi
                                 onLog = { logPage = LogPage.FOOD; tab = HomeTab.LOG },
                                 onSensor = { tab = HomeTab.SENSOR },
                                 onOpen = actions.open, onSnooze = actions.snooze,
-                                onStartHypoTimer = gmVm::startHypoTimer, onCancelHypoTimer = gmVm::cancelHypoTimer)
+                                onStartHypoTimer = gmVm::startHypoTimer, onCancelHypoTimer = gmVm::cancelHypoTimer,
+                                onFix = { item ->
+                                    when (item) {
+                                        HomeFormat.SetupItem.BLUETOOTH_OFF -> actions.open(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+                                        HomeFormat.SetupItem.BLUETOOTH_PERMISSION -> actions.allowBluetoothPermission()
+                                        HomeFormat.SetupItem.BACKGROUND -> actions.allowBackground()
+                                        HomeFormat.SetupItem.FIRST_READING -> { tab = HomeTab.SENSOR }
+                                    }
+                                })
                             HomeTab.SENSOR -> SensorTab(snapshot, actions.open)
                             HomeTab.ALERTS -> AlertsTab(snapshot, actions.open)
                             HomeTab.MORE -> MoreTab(snapshot, actions.open, { dosingSettings = true }, actions.classicOnce, actions.classicAlways)
