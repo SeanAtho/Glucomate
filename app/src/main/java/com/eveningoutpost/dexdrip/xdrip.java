@@ -100,6 +100,7 @@ public class xdrip extends Application {
 
         JoH.ratelimit("policy-never", 3600); // don't on first load
         new IdempotentMigrations(getApplicationContext()).performAll();
+        if (!isRunningTest()) com.eveningoutpost.dexdrip.modernhome.ForkDefaults.applyAustralianUnitsOnce(); // Fork: mmol/L, 3.9-10.0
 
         IntentFilter bgFilter = new IntentFilter();
         bgFilter.addAction("com.eveningoutpost.dexdrip.NS_EMULATOR");
