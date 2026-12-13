@@ -107,6 +107,13 @@ calibration...), and after More > Open the classic xDrip screen. "Always use the
 turns it off; the classic menu's "New home screen" turns it back on. Collectors, alerts, sync and
 Nightscout/AAPS are untouched: the new screen only reads xDrip's state and opens its screens.
 
+Classic screens restyled (Dec 2026), through themes only, so no setting or screen moved: xDrip's
+settings take the new home screen's colours, roomier rows, small section labels, rounded green
+switches, matching dialogs and the fork icon; every top-level settings entry has a colour-coded
+icon (teal sensor, amber alerts, blue display and cloud, purple watch/voice/insulin, grey admin).
+Tool screens (data tables, snooze, alert list, history, event log) take the background, header bar
+and accent. Statistics' print-colour mode stays white.
+
 Next:
 - `Home.java` is 3,900 lines and `Preferences.java` 3,400 lines. Split them before going further.
 - **UI library versions:** AppCompat 1.0.0 and Material 1.1.0 (2019) on the classic screens.

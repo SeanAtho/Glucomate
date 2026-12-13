@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork: the new home screen's colours (GlucoMate's Theme.kt), for xDrip's classic screens -->
+<resources>
+    <color name="fork_bg">#0A0B0D</color>
+    <color name="fork_card">#15171B</color>
+    <color name="fork_elevated">#20242B</color>
+    <color name="fork_border">#2B3038</color>
+    <color name="fork_divider">#1E2228</color>
+    <color name="fork_text">#EDEFF2</color>
+    <color name="fork_text_secondary">#9AA0A8</color>
+    <!-- 5.2:1 on fork_card; the app's #5B626B is too faint for small labels -->
+    <color name="fork_text_dim">#848B94</color>
+    <color name="fork_accent">#3DDC84</color>
+    <color name="fork_accent_dim">#1F6B44</color>
+</resources>

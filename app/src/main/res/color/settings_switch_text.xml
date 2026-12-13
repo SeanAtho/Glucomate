@@ -2,5 +2,7 @@
 <!-- ON/OFF text of a settings switch: dimmed when the switch is disabled. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:color="#80FFFFFF" android:state_enabled="false" />
+    <!-- Fork: dark text on the green "on" thumb, for contrast -->
+    <item android:color="#FF0A0B0D" android:state_checked="true" />
     <item android:color="@android:color/white" />
 </selector>

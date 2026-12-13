@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
     <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-        android:icon="@drawable/ic_watch_grey600_48dp"
+        android:icon="@drawable/fork_ic_set_watch"
         android:key="smart_watch_options"
         android:summary="@string/pebble_and_android_wear_options"
         android:title="@string/smart_watch_features">
@@ -877,7 +877,7 @@
         android:key="other_category"
         android:title="@string/other_settings">
         <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-            android:icon="@drawable/ic_speak_reading_grey600_48dp"
+            android:icon="@drawable/fork_ic_set_speak"
             android:key="xdrip_speak_readings_settings"
             android:summary="@string/if_the_phone_has_text_to_speech"
             android:title="@string/speak_readings">
@@ -950,7 +950,7 @@
                 android:title="@string/speak_readings_shortcut" />
         </PreferenceScreen>
         <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-            android:icon="@drawable/ic_open_in_app_grey600_48dp"
+            android:icon="@drawable/fork_ic_set_interapp"
             android:key="xdrip_intrer_app_settings"
             android:summary="@string/for_interacting_compatible_apps"
             android:title="@string/interapp_settings">
@@ -1104,7 +1104,8 @@
 
             </PreferenceScreen>
         </PreferenceScreen>
-        <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+        <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_advanced" xmlns:android="http://schemas.android.com/apk/res/android"
             android:key="xdrip_less_common_settings"
             android:summary="@string/debug_and_other_misc_options"
             android:title="@string/less_common_settings">

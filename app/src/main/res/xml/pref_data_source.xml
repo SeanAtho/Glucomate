@@ -6,6 +6,7 @@
         android:title="@string/data_source_settings">
 
         <ListPreference
+            android:icon="@drawable/fork_ic_set_source"
             android:defaultValue="Disabled"
             android:entries="@array/DexCollectionMethods"
             android:entryValues="@array/DexCollectionMethodValues"
@@ -14,6 +15,7 @@
             android:title="@string/hardware_data_source" />
 
         <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_follow"
             android:key="xdrip_plus_web_follow_settings"
             android:summary="Configuration options for web follower data source"
             android:title="Web Follower Settings">
@@ -81,7 +83,7 @@
 
 
         <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-            android:icon="@drawable/ic_nfc_grey600_48dp"
+            android:icon="@drawable/fork_ic_set_nfc"
             android:key="xdrip_plus_nfc_settings"
             android:summary="@string/nfc_options"
             android:title="@string/nfc_scan_features">
@@ -154,17 +156,20 @@
         </PreferenceScreen>
 
         <EditTextPreference
+            android:icon="@drawable/fork_ic_set_source"
             android:defaultValue="SM00000000"
             android:key="share_key"
             android:shouldDisableView="true"
             android:title="@string/enter_ten_character_dexcom_receiver_serial" />
         <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_scan"
             android:key="scan_share2_barcode"
             android:shouldDisableView="true"
             android:summary="@string/pref_share2_scan_barcode_summary"
             android:title="@string/scan_share2_barcode" />
 
         <EditTextPreference
+            android:icon="@drawable/fork_ic_set_transmitter"
             android:defaultValue="ABCDEF"
             android:inputType="textNoSuggestions|textVisiblePassword|textCapCharacters"
             android:key="dex_txid"
@@ -174,11 +179,13 @@
             android:title="@string/dexcom_transmitter_id" />
 
         <CheckBoxPreference
+            android:icon="@drawable/fork_ic_set_source"
             android:key="medtrum_use_native"
             android:defaultValue="true"
             android:summary="@string/summary_medtrum_use_native"
             android:title="@string/title_medtrum_use_native" />
         <EditTextPreference
+            android:icon="@drawable/fork_ic_set_source"
             android:defaultValue=""
             android:inputType="textNoSuggestions|textVisiblePassword|textCapCharacters"
             android:key="medtrum_a_hex"
@@ -187,6 +194,7 @@
             android:summary="@string/summary_medtrum_a_hex"
             android:title="@string/title_medtrum_a_hex" />
         <EditTextPreference
+            android:icon="@drawable/fork_ic_set_follow"
             android:defaultValue=""
             android:inputType="textNoSuggestions|textVisiblePassword"
             android:key="nsfollow_url"
@@ -195,6 +203,7 @@
             android:summary="@string/summary_nsfollow_url"
             android:title="@string/title_nsfollow_url" />
         <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_follow"
             android:key="nsfollow_download_treatments_screen"
             android:title="@string/title_nsfollow_download_treatments">
             <CheckBoxPreference
@@ -212,6 +221,7 @@
                 android:title="@string/title_cloud_storage_api_download_from_xdrip" />
         </PreferenceScreen>
         <ListPreference
+            android:icon="@drawable/fork_ic_set_follow"
             android:defaultValue="5"
             android:key="nsfollow_sample_period_in_minutes"
             android:summary="@string/summary_nsfollow_sample_period"
@@ -220,6 +230,7 @@
             android:entryValues="@array/nsfollow_sample_period_values"
             />
         <ListPreference
+            android:icon="@drawable/fork_ic_set_follow"
             android:defaultValue="0"
             android:key="nsfollow_lag"
             android:summary="@string/summary_nsfollow_lag"
@@ -229,6 +240,7 @@
             />
 
         <EditTextPreference
+            android:icon="@drawable/fork_ic_set_follow"
             android:defaultValue=""
             android:inputType="textNoSuggestions|textVisiblePassword"
             android:key="shfollow_user"
@@ -237,6 +249,7 @@
             android:summary="Login username for Dex Share Following"
             android:title="Share Username" />
         <EditTextPreference
+            android:icon="@drawable/fork_ic_set_follow"
             android:defaultValue=""
             android:inputType="textNoSuggestions|textVisiblePassword"
             android:key="shfollow_pass"
@@ -245,12 +258,14 @@
             android:summary="Login password for Dex Share Following"
             android:title="Share Password" />
         <CheckBoxPreference
+            android:icon="@drawable/fork_ic_set_follow"
             android:defaultValue="true"
             android:key="dex_share_us_acct"
             android:summary="Your account and follower app are from the USA"
             android:title="US Servers" />
 
         <SwitchPreference
+            android:icon="@drawable/fork_ic_set_chime"
             android:defaultValue="false"
             android:key="follower_chime"
             android:summary="@string/notify_data_arrives_master"
@@ -259,6 +274,7 @@
             android:title="@string/follower_chime_new" />
 
         <ListPreference
+            android:icon="@drawable/fork_ic_set_follow"
             android:defaultValue="gb"
             android:entries="@array/carelinkCountryEntries"
             android:entryValues="@array/carelinkCountryValues"
@@ -284,6 +300,7 @@
             android:title="@string/title_clfollow_pass" />
         !-->
         <EditTextPreference
+            android:icon="@drawable/fork_ic_set_follow"
             android:defaultValue=""
             android:inputType="textNoSuggestions|textVisiblePassword"
             android:key="clfollow_patient"
@@ -292,11 +309,13 @@
             android:summary="@string/summary_clfollow_patient"
             android:title="@string/title_clfollow_patient" />
         <Preference
+            android:icon="@drawable/fork_ic_set_follow"
             android:key="clfollow_login"
             android:summary="@string/summary_clfollow_login"
             android:title="@string/title_clfollow_login">
         </Preference>
         <EditTextPreference
+            android:icon="@drawable/fork_ic_set_follow"
             android:defaultValue="30"
             android:inputType="textNoSuggestions|textVisiblePassword"
             android:key="clfollow_grace_period"
@@ -305,6 +324,7 @@
             android:summary="@string/summary_clfollow_grace_period"
             android:title="@string/title_clfollow_grace_period" />
         <EditTextPreference
+            android:icon="@drawable/fork_ic_set_follow"
             android:defaultValue="1"
             android:inputType="textNoSuggestions|textVisiblePassword"
             android:key="clfollow_missed_poll_interval"
@@ -313,27 +333,32 @@
             android:summary="@string/summary_clfollow_missed_poll_interval"
             android:title="@string/title_clfollow_missed_poll_interval" />
         <CheckBoxPreference
+            android:icon="@drawable/fork_ic_set_follow"
             android:defaultValue="true"
             android:key="clfollow_download_finger_bgs"
             android:summary="@string/summary_clfollow_download_finger_bgs"
             android:title="@string/title_clfollow_download_finger_bgs" />
         <CheckBoxPreference
+            android:icon="@drawable/fork_ic_set_follow"
             android:defaultValue="true"
             android:key="clfollow_download_boluses"
             android:summary="@string/summary_clfollow_download_boluses"
             android:title="@string/title_clfollow_download_boluses" />
         <CheckBoxPreference
+            android:icon="@drawable/fork_ic_set_follow"
             android:defaultValue="true"
             android:key="clfollow_download_meals"
             android:summary="@string/summary_clfollow_download_meals"
             android:title="@string/title_clfollow_download_meals" />
         <CheckBoxPreference
+            android:icon="@drawable/fork_ic_set_follow"
             android:defaultValue="false"
             android:key="clfollow_download_notifications"
             android:summary="@string/summary_clfollow_download_notifications"
             android:title="@string/title_clfollow_download_notifications" />
 
-        <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+        <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_debug" xmlns:android="http://schemas.android.com/apk/res/android"
             android:key="xdrip_plus_g5_extra_settings"
             android:summary="@string/advanced_g5_settings"
             android:title="@string/g5_debug_settings">
@@ -437,6 +462,7 @@
         </PreferenceScreen>
 
         <EditTextPreference
+            android:icon="@drawable/fork_ic_set_source"
             android:defaultValue=""
             android:dialogMessage="@string/wifi_recievers_dialog_message"
             android:dialogTitle="@string/wifi_recievers_dialog_title"

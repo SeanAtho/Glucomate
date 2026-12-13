@@ -1,5 +1,6 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
     <Preference
+            android:icon="@drawable/fork_ic_set_licence"
         android:key="I_understand"
         android:summary="@string/not_for_medical_use"
         android:title="@string/end_user_license_agreement">
