@@ -12,10 +12,12 @@
             android:summary="@string/prefs_auto_config_summary"
             android:title="@string/auto_configure_title">
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_sync_camera"
                 android:key="auto_configure"
                 android:summary="@string/auto_config_cam_summary"
                 android:title="@string/auto_config_cam_title" />
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_sync_image"
                 android:key="qr_code_from_file"
                 android:summary="@string/auto_config_image_summary"
                 android:title="@string/auto_config_image_title" />
@@ -27,6 +29,7 @@
             android:title="@string/cloud_upload">
 
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_sync_nightscout"
                 android:key="cloud_storage_api"
                 android:summary="@string/pref_summary_api_enabled"
                 android:title="@string/pref_title_api">
@@ -62,6 +65,7 @@
                     android:summary="@string/pref_summary_api_url"/>
 
                 <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_sync_download"
                     android:key="download_treatments_screen"
                     android:title="@string/title_cloud_storage_api_download_enable"
                     android:dependency="cloud_storage_api_enable">
@@ -89,6 +93,7 @@
                     android:summary="@string/summary_bluetooth_meter_for_calibrations_auto"
                     android:title="@string/title_bluetooth_meter_for_calibrations_auto" />
                 <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_sync_options"
                     android:key="rest_api_extra_options"
                     android:summary=""
                     android:title="@string/title_rest_api_extra_options">
@@ -149,6 +154,7 @@
                 </PreferenceScreen>
             </PreferenceScreen>
                 <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_sync_database"
                     android:key="cloud_storage_mongo"
                     android:summary="@string/pref_summary_mongodb_enabled"
                     android:title="@string/pref_title_mongodb">
@@ -197,6 +203,7 @@
                 </PreferenceScreen>
 
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_sync_database"
                 android:key="cloud_storage_influxdb"
                 android:summary="@string/pref_summary_influxdb_enabled"
                 android:title="@string/pref_title_influxdb">
@@ -247,6 +254,7 @@
             </PreferenceScreen>
 
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_sync_share"
                 android:key="dexcom_server_upload_screen"
                 android:summary="@string/upload_data_to_dex_servers"
                 android:title="@string/dexcom_share_server_upload">
@@ -289,6 +297,7 @@
                     android:title="@string/dexcom_test_mode_serial" />
             </PreferenceScreen>
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_sync_nightscout"
                 android:key="tidepool_upload_screen"
                 android:summary="@string/summary_tidepool_upload_screen"
                 android:title="@string/title_tidepool">
@@ -342,6 +351,7 @@
             </PreferenceScreen>
 
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_sync_nightscout"
                 android:key="cloud_storage_web_deposit"
                 android:summary="Simple batch API currently used for diagnostics"
                 android:title="Web Deposit">
@@ -378,6 +388,7 @@
 
 
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_sync_nightscout"
                 android:key="cloud_storage_nightlite"
                 android:summary="Lightweight Nightscout compatible service intended for followers"
                 android:title="NightLite">
@@ -412,6 +423,7 @@
             </PreferenceScreen>
 
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_sync_nocturne"
                 android:key="nocturne_settings"
                 android:summary="@string/nocturne_settings_summary"
                 android:title="@string/nocturne">

@@ -2730,6 +2730,7 @@ public class Preferences extends BasePreferenceActivity implements SearchPrefere
                 }
             });
             removeLegacyPreferences();
+            SettingsIconAlignment.apply(getPreferenceScreen()); // Fork: titles line up where some rows have icons
             if (ACTION_OPEN_SEARCH.equals(jumpTo)) {
                 JoH.runOnUiThread(this::showSearchFragment); // Fork
             } else {

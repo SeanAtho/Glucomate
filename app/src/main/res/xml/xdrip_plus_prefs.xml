@@ -14,7 +14,7 @@
             android:key="xdrip_plus_display_category"
             android:title="@string/xdrip_plus_display_settings">
             <PreferenceScreen
-                android:icon="@drawable/ic_palette_grey600_48dp"
+                android:icon="@drawable/fork_ic_set_display_colours"
                 android:key="xdrip_plus_color_settings"
                 android:summary="@string/customize_colours"
                 android:title="@string/xdrip_plus_color_settings">
@@ -357,6 +357,7 @@
             </PreferenceScreen>
 
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_display_fonts"
                 android:key="xdrip_font_settings"
                 android:summary="@string/summary_font_settings"
                 android:title="@string/title_font_settings">
@@ -368,6 +369,7 @@
             </PreferenceScreen>
 
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_display_language"
                 android:key="xdrip_language_settings"
                 android:title="@string/title_language">
                 <SwitchPreference
@@ -409,12 +411,13 @@
                 android:title="@string/show_interface_hints" />
 
             <PreferenceScreen
-                android:icon="@drawable/ic_chart_areaspline_grey600_48dp"
+                android:icon="@drawable/fork_ic_set_display_graph"
                 android:key="xdrip_plus_graph_display_settings"
                 android:summary="@string/summary_xdrip_plus_graph_display_settings"
                 android:title="@string/title_xdrip_plus_graph_display_settings">
 
                 <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_display_smoothing"
                     android:key="graph_smoothing_screen"
                     android:title="@string/graph_smoothing">
                     <CheckBoxPreference
@@ -530,6 +533,7 @@
                     android:summary="@string/summary_illustrate_remote_data"
                     android:title="@string/title_illustrate_remote_data" />
                 <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_display_axis"
                     android:key="Y_axis"
                     android:title="@string/title_yRange">
                     <PreferenceCategory
@@ -615,6 +619,7 @@
                 android:summary="@string/show_reminder_features"
                 android:title="@string/enable_reminder_features" />
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_display_aod"
                 android:key="xdrip_plus_accessibility"
                 android:title="@string/title_xdrip_plus_accessibility">
                 <Preference
@@ -652,6 +657,7 @@
                     android:title="@string/title_aod_use_bottom" />
             </PreferenceScreen>
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_display_lock"
                 android:key="xdrip_plus_number_wall"
                 android:title="@string/title_xdrip_plus_number_wall">
                 <Preference
@@ -726,6 +732,7 @@
             </PreferenceScreen>
 
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_display_number"
                 android:key="xdrip_plus_number_icon"
                 android:title="@string/title_xdrip_plus_number_icon">
                 <Preference
@@ -787,6 +794,7 @@
                 android:title="@string/predictive_simulations" />
 
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_insulin_types"
                 android:key="xdrip_plus_multiple_insulin_types_settings"
                 android:title="@string/title_multiple_insulin_types_settings"
                 android:summary="@string/summary_multiple_insulin_types_settings">
@@ -855,6 +863,7 @@
         </PreferenceCategory>
 
         <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_predict_low_level"
             android:dependency="I_understand"
             android:key="xdrip_plus_adv_predict"
             android:summary="@string/deel_settings_for_algs"
@@ -976,6 +985,7 @@
                 android:switchTextOn="@string/short_on_text_for_switches"
                 android:title="@string/title_libre_whole_house_collector" />
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_sync_snooze"
                 android:key="xdrip_plus_remote_snooze_settings"
                 android:summary="@string/remote_snoozes"
                 android:title="@string/remote_snoozing">
@@ -1021,7 +1031,7 @@
                 </PreferenceCategory>
             </PreferenceScreen>
             <PreferenceScreen
-                android:icon="@drawable/desert_sync"
+                android:icon="@drawable/fork_ic_set_sync_desert"
                 android:key="xdrip_plus_desert_sync_settings"
                 android:summary="@string/summary_xdrip_plus_desert_sync_settings"
                 android:title="@string/title_xdrip_plus_desert_sync_settings">
@@ -1221,7 +1231,7 @@
             android:key="pens_screen"
             android:title="@string/insulin_pens">
             <PreferenceScreen
-                android:icon="@drawable/ic_mode_edit_grey_600_48dp"
+                android:icon="@drawable/fork_ic_set_pens"
                 android:key="opennov_screen"
                 android:summary="NFC dose downloading of models 6 and Echo Plus"
                 android:title="@string/title_novopen_insulin_pen">
@@ -1278,7 +1288,7 @@
             </PreferenceScreen>
 
             <PreferenceScreen
-            android:icon="@drawable/ic_mode_edit_grey_600_48dp"
+            android:icon="@drawable/fork_ic_set_pens"
             android:key="inpen_screen"
             android:summary="@string/summary_inpen_screen"
             android:title="@string/title_inpen_screen">
@@ -1337,7 +1347,7 @@
         </PreferenceScreen>
 
         <PreferenceScreen
-            android:icon="@drawable/ic_mode_edit_grey_600_48dp"
+            android:icon="@drawable/fork_ic_set_pens"
             android:key="pendiq_screen"
             android:summary="@string/summary_pendiq_screen"
             android:title="@string/title_pendiq_screen">

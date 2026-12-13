@@ -866,6 +866,22 @@ public class SettingsScreenTest extends RobolectricTestWithConfig {
     }
 
     /**
+     * Fork: on a screen where some rows have icons (Display opens sub-screens with icons), a plain setting reserves
+     * the icon's space so its title lines up with the others.
+     */
+    @Test
+    public void plainRowLinesUpWithIconRows() {
+        // :: Setup
+        final SettingsScreenDriver driver = SettingsScreenDriver.open("xdrip_plus_display_settings");
+
+        // :: Act
+        final View iconFrame = driver.rowOf("bg_compensate_noise").findViewById(androidx.preference.R.id.icon_frame);
+
+        // :: Verify
+        assertThat(iconFrame.getVisibility()).isEqualTo(View.INVISIBLE);
+    }
+
+    /**
      * The ON/OFF text of a switch is white when the switch can be used and dimmed when it is disabled, as the old
      * switches were.
      */

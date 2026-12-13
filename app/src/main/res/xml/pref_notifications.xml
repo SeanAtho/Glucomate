@@ -9,6 +9,7 @@
             android:key="alerts_category"
             android:title="@string/alerts_and_notifications">
             <Preference
+            android:icon="@drawable/fork_ic_set_alert_glucose"
                 android:key="bg_level_alerts"
                 android:title="@string/glucose_level_alerts_list">
                 <intent
@@ -17,7 +18,8 @@
                     android:targetPackage="@string/local_target_package" />
             </Preference>
 
-            <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+            <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_alert_glucose" xmlns:android="http://schemas.android.com/apk/res/android"
                 android:key="bg_alerts_screen"
                 android:title="@string/glucose_alerts_settings">
                 <ListPreference
@@ -94,6 +96,7 @@
                     android:title="@string/shortcut_to_bg_alerts" />
 
                 <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_alert_suppress"
                     android:key="suppress_alerts_screen"
                     android:title="@string/suppress_alerts_if_missed_readings">
                     <CheckBoxPreference
@@ -111,6 +114,7 @@
                 </PreferenceScreen>
 
                 <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_alert_channels"
                     android:key="Notification_Channels_screen"
                     android:title="@string/title_use_notification_channels">
                     <CheckBoxPreference
@@ -121,6 +125,7 @@
                 </PreferenceScreen>
 
                 <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_alert_volume"
                     android:key="ascending_volume_settings"
                     android:title="@string/title_ascending_volume">
                     <CheckBoxPreference
@@ -137,6 +142,7 @@
 
             </PreferenceScreen>
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_alert_high"
                 android:key="persistent_high_alert_page"
                 android:title="@string/persistent_high_alert">
                 <SwitchPreference
@@ -192,6 +198,7 @@
                     android:title="@string/vibrate_on_alert" />
             </PreferenceScreen>
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_alert_forecast"
                 android:key="@string/forecasted_low_alert"
                 android:title="@string/forecasted_low_alert">
                 <SwitchPreference
@@ -245,6 +252,7 @@
                     android:title="@string/vibrate_on_alert" />
             </PreferenceScreen>
             <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_alert_expiry"
                 android:key="@string/title_sens_expiry"
                 android:title="@string/title_sens_expiry">
                 <SwitchPreference
@@ -257,7 +265,8 @@
             </PreferenceScreen>
 
 
-            <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+            <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_alert_calibration" xmlns:android="http://schemas.android.com/apk/res/android"
                 android:key="calibration_alerts_screen"
                 android:title="@string/calibration_alerts">
                 <SwitchPreference
@@ -315,7 +324,8 @@
                     android:title="@string/title_play_sound_for_initial_calibration" />
             </PreferenceScreen>
 
-            <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+            <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_alert_missed" xmlns:android="http://schemas.android.com/apk/res/android"
                 android:key="missed_readings_screen"
                 android:title="@string/missed_reading_alert">
                 <intent
@@ -324,7 +334,8 @@
                     android:targetPackage="@string/local_target_package" />
             </PreferenceScreen>
 
-            <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+            <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_alert_other" xmlns:android="http://schemas.android.com/apk/res/android"
                 android:key="other_alerts_screen"
                 android:title="@string/other_alerts">
 

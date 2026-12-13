@@ -380,6 +380,7 @@
                     android:title="@string/title_ob1_g5_restart_sensor"
                     />
                 <PreferenceScreen
+            android:icon="@drawable/fork_ic_set_source_restart"
                     android:key="collection_preemptive_restart"
                     android:dependency="ob1_g5_use_transmitter_alg"
                     android:summary="@string/collection_summary_ob1_g5_preemptive_restart"
