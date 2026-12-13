@@ -19,7 +19,7 @@
             </Preference>
 
             <PreferenceScreen
-            android:icon="@drawable/fork_ic_set_alert_glucose" xmlns:android="http://schemas.android.com/apk/res/android"
+            android:icon="@drawable/fork_ic_set_alert_settings" xmlns:android="http://schemas.android.com/apk/res/android"
                 android:key="bg_alerts_screen"
                 android:title="@string/glucose_alerts_settings">
                 <ListPreference
