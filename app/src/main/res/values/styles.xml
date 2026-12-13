@@ -140,8 +140,8 @@
         <item name="android:colorBackground">@color/fork_bg</item>
         <item name="android:statusBarColor">@color/fork_bg</item>
         <item name="android:navigationBarColor">@color/fork_bg</item>
-        <item name="android:textColorPrimary">@color/fork_text</item>
-        <item name="android:textColorSecondary">@color/fork_text_secondary</item>
+        <item name="android:textColorPrimary">@color/fork_text_primary</item>
+        <item name="android:textColorSecondary">@color/fork_text_secondary_list</item>
         <item name="android:listDivider">@drawable/fork_settings_divider</item>
         <item name="alertDialogTheme">@style/ForkAlertDialog</item>
         <item name="actionBarStyle">@style/SettingsActionBar</item>
@@ -166,8 +166,8 @@
         <item name="colorAccent">@color/fork_accent</item>
         <item name="colorControlActivated">@color/fork_accent</item>
         <item name="android:windowBackground">@drawable/fork_dialog_background</item>
-        <item name="android:textColorPrimary">@color/fork_text</item>
-        <item name="android:textColorSecondary">@color/fork_text_secondary</item>
+        <item name="android:textColorPrimary">@color/fork_text_primary</item>
+        <item name="android:textColorSecondary">@color/fork_text_secondary_list</item>
     </style>
     <!-- Shows a switch's switchTextOn/Off (ON/OFF, km/miles), as the old switches did. -->
     <style name="SettingsPref.SwitchWidget" parent="android:Widget.Material.CompoundButton.Switch">

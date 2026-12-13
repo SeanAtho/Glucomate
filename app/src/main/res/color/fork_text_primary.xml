@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork: the new home screen's text colour, dimmed for disabled settings -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.38" android:color="@color/fork_text" android:state_enabled="false" />
+    <item android:color="@color/fork_text" />
+</selector>

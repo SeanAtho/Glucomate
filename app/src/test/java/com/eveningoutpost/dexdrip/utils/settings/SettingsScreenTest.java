@@ -810,13 +810,13 @@ public class SettingsScreenTest extends RobolectricTestWithConfig {
     // ===== Look ======================================================================================================
 
     /**
-     * Setting titles are drawn at 18sp, the medium text size the old screen used, on plain rows and on slider rows.
+     * Setting titles are drawn at 16sp (fork: the new home screen's row size), on plain rows and on slider rows.
      */
     @Test
     public void titlesUseMediumTextSize() {
         // :: Setup
         final SettingsScreenDriver driver = SettingsScreenDriver.open(SPEAK_SCREEN);
-        final float mediumPx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 18,
+        final float mediumPx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 16,
                 RuntimeEnvironment.application.getResources().getDisplayMetrics());
 
         // :: Act
@@ -829,7 +829,8 @@ public class SettingsScreenTest extends RobolectricTestWithConfig {
     }
 
     /**
-     * Titles of settings that can be used are white, as on the old screen, and titles of disabled settings are dimmed.
+     * Titles of settings that can be used are in the new home screen's text colour (fork: #EDEFF2), and titles of
+     * disabled settings are dimmed.
      */
     @Test
     public void titlesAreWhiteUnlessDisabled() {
@@ -842,7 +843,7 @@ public class SettingsScreenTest extends RobolectricTestWithConfig {
 
         // :: Verify
         assertThat(usable.isEnabled()).isTrue();
-        assertThat(usable.getCurrentTextColor()).isEqualTo(0xFFFFFFFF);
+        assertThat(usable.getCurrentTextColor()).isEqualTo(0xFFEDEFF2);
         assertThat(disabled.isEnabled()).isFalse();
         assertThat(disabled.getCurrentTextColor() >>> 24).isLessThan(0xFF);
     }
