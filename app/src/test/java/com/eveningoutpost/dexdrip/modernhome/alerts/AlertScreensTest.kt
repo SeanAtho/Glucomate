@@ -40,26 +40,28 @@ class AlertScreensTest : RobolectricTestWithConfig() {
 
     // ----- the screens open -----
 
+    /** Opens the screen, checks it stayed open, then closes it so it doesn't linger in memory. */
+    private fun <T : android.app.Activity> opens(type: Class<T>, intent: Intent? = null) {
+        val controller = if (intent == null) Robolectric.buildActivity(type) else Robolectric.buildActivity(type, intent)
+        controller.setup()
+        assertThat(controller.get().isFinishing).isFalse()
+        controller.pause().stop().destroy()
+    }
+
     @Test fun `snooze screen opens`() {
-        val a = Robolectric.buildActivity(SnoozeActivity::class.java).setup().get()
-        assertThat(a.isFinishing).isFalse()
+        opens(SnoozeActivity::class.java)
     }
 
     @Test fun `alert list opens`() {
         AlertType.add_alert("t-low", "Low", false, 72.0, true, 1, null, 0, 0, true, true, 20, true, true)
-        val a = Robolectric.buildActivity(AlertList::class.java).setup().get()
-        assertThat(a.isFinishing).isFalse()
+        opens(AlertList::class.java)
     }
 
     @Test fun `editor opens for a new alert and for an existing one`() {
-        val new = Robolectric.buildActivity(EditAlertActivity::class.java,
-            Intent(ctx, EditAlertActivity::class.java).putExtra("above", "true")).setup().get()
-        assertThat(new.isFinishing).isFalse()
+        opens(EditAlertActivity::class.java, Intent(ctx, EditAlertActivity::class.java).putExtra("above", "true"))
 
         AlertType.add_alert("t-high", "High", true, 200.0, true, 1, "", 0, 0, true, true, 0, true, true)
-        val edit = Robolectric.buildActivity(EditAlertActivity::class.java,
-            Intent(ctx, EditAlertActivity::class.java).putExtra("uuid", "t-high")).setup().get()
-        assertThat(edit.isFinishing).isFalse()
+        opens(EditAlertActivity::class.java, Intent(ctx, EditAlertActivity::class.java).putExtra("uuid", "t-high"))
     }
 
     @Test fun `editor closes if the alert is gone, as before`() {

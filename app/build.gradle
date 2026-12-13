@@ -104,6 +104,9 @@ android {
         }
         unitTests.all {
             jvmArgs '-noverify', '--add-opens=java.base/java.util=ALL-UNNAMED'
+            // Fork: Gradle gives test workers 512 MB by default; the Robolectric tests that open
+            // the Compose screens need more than that alongside the rest of the suite.
+            maxHeapSize = '2g'
 
         }
     }

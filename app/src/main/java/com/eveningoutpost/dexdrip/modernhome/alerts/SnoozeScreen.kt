@@ -37,7 +37,6 @@ import androidx.compose.ui.unit.sp
 import com.eveningoutpost.dexdrip.R
 import com.eveningoutpost.dexdrip.SnoozeActivity
 import com.eveningoutpost.dexdrip.SnoozeActivity.SnoozeType
-import com.eveningoutpost.dexdrip.glucomate.ui.components.Mono
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.GlucoMateTheme
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.Radius
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.Space
@@ -90,13 +89,12 @@ fun SnoozeScreen(
             var chosen by rememberSaveable(active.name, active.defaultSnooze) {
                 mutableIntStateOf(values[SnoozeActivity.getSnoozeLocation(active.defaultSnooze)])
             }
-            HomeCard("Snooze for") {
+            // the button comes first so a sounding alarm can be snoozed with one tap
+            WideButton("Snooze for ${GlanceFormat.snoozeLabel(chosen)}", c.inRange, c.inRangeDim) { onSnooze(chosen) }
+            HomeCard("Snooze length") {
                 FlowRow(Modifier.fillMaxWidth().padding(horizontal = Space.lg, vertical = Space.xs),
                     horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
                     values.forEach { m -> SnoozeChip(GlanceFormat.snoozeLabel(m), m == chosen) { chosen = m } }
-                }
-                Box(Modifier.padding(horizontal = Space.lg, vertical = Space.sm)) {
-                    WideButton("Snooze for ${GlanceFormat.snoozeLabel(chosen)}", c.inRange, c.inRangeDim) { onSnooze(chosen) }
                 }
             }
         } else if (!state.allOff && !(state.lowOff && state.highOff)) {
@@ -181,7 +179,7 @@ private fun SnoozeChip(label: String, selected: Boolean, onClick: () -> Unit) {
         .clickable(onClick = onClick)
         .semantics { role = Role.RadioButton; contentDescription = label + if (selected) ", selected" else "" }
         .padding(horizontal = Space.md), contentAlignment = Alignment.Center) {
-        Text(label, fontSize = Type.bodySm, fontFamily = Mono, fontWeight = FontWeight.SemiBold,
+        Text(label, fontSize = Type.bodySm, fontWeight = FontWeight.SemiBold,
             color = if (selected) c.inRange else c.textPrimary)
     }
 }
