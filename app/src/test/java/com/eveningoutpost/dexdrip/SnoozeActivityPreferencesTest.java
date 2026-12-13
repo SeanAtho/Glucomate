@@ -1,16 +1,15 @@
 package com.eveningoutpost.dexdrip;
 
 import android.content.SharedPreferences;
-import android.widget.TextView;
 
 import androidx.preference.PreferenceManager;
 
 import com.eveningoutpost.dexdrip.models.JoH;
+import com.eveningoutpost.dexdrip.modernhome.alerts.SnoozeModel;
 import com.eveningoutpost.dexdrip.utilitymodels.Constants;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.robolectric.Robolectric;
 import org.robolectric.RuntimeEnvironment;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -109,10 +108,8 @@ public class SnoozeActivityPreferencesTest extends RobolectricTestWithConfig {
     // ===== Helpers ===============================================================================
 
     private String openScreenAndReadStatus() {
-        SnoozeActivity activity = Robolectric.buildActivity(SnoozeActivity.class).create().get();
-        TextView alertStatus = activity.findViewById(R.id.alert_status);
-        assertThat(alertStatus).isNotNull();
-        return alertStatus.getText().toString();
+        // Fork: the screen is drawn by modernhome.alerts; its status text comes from SnoozeModel
+        return SnoozeModel.load(xdrip.getAppContext()).getStatus();
     }
 
     private void disableUntil(SnoozeActivity.SnoozeType type, long until) {

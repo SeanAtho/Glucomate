@@ -1,26 +1,26 @@
 package com.eveningoutpost.dexdrip;
 
-import android.widget.ListView;
-
 import androidx.preference.PreferenceManager;
 
 import com.eveningoutpost.dexdrip.models.AlertType;
+import com.eveningoutpost.dexdrip.modernhome.alerts.AlertListModel;
+import com.eveningoutpost.dexdrip.modernhome.alerts.AlertRow;
 
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
-import org.robolectric.Robolectric;
 import org.robolectric.RuntimeEnvironment;
 
-import java.util.HashMap;
+import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
 
 /**
  * Behavioural tests for {@link AlertList}.
  * <p>
- * The activity reads the units preference once in onCreate and uses it to format every alert
- * threshold it lists. Asserting the rendered text covers the read and the conversion together.
+ * The list reads the units preference and uses it to format every alert threshold it lists.
+ * Asserting the listed text covers the read and the conversion together. (Fork: the list is now
+ * drawn by modernhome.alerts, so the rows are read from {@link AlertListModel}.)
  *
  * @author Asbjørn Aarrestad - 2026.08
  */
@@ -84,14 +84,10 @@ public class AlertListTest extends RobolectricTestWithConfig {
 
     // ===== Helpers ===============================================================================
 
-    @SuppressWarnings("unchecked")
     private String firstLowThreshold() {
-        AlertList activity = Robolectric.buildActivity(AlertList.class).create().get();
-        ListView list = activity.findViewById(R.id.listView_low);
-        assertThat(list).isNotNull();
-        assertThat(list.getAdapter().getCount()).isAtLeast(1);
-        HashMap<String, String> row = (HashMap<String, String>) list.getAdapter().getItem(0);
-        return row.get("alertThreshold");
+        List<AlertRow> rows = AlertListModel.rows(xdrip.getAppContext(), false);
+        assertThat(rows.size()).isAtLeast(1);
+        return rows.get(0).getThreshold();
     }
 
     private void storeUnits(String units) {

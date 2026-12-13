@@ -443,14 +443,16 @@
         <activity
             android:name=".SnoozeActivity"
             android:configChanges="orientation|screenSize"
-            android:label="@string/snooze" />
+            android:label="@string/snooze"
+            android:theme="@style/Theme.GlucoMate" />
         <activity
             android:name=".FakeNumbers"
             android:label="@string/title_activity_fake_numbers" />
         <activity
             android:name=".EditAlertActivity"
             android:configChanges="orientation|screenSize"
-            android:label="@string/title_activity_edit_alert" />
+            android:label="@string/title_activity_edit_alert"
+            android:theme="@style/Theme.GlucoMate" />
         <activity
             android:name=".DoubleCalibrationActivity"
             android:configChanges="orientation|screenSize"
@@ -604,7 +606,8 @@
         <activity
             android:name=".AlertList"
             android:configChanges="orientation|screenSize"
-            android:label="@string/title_activity_alert_list" />
+            android:label="@string/title_activity_alert_list"
+            android:theme="@style/Theme.GlucoMate" />
         <activity
             android:name=".ErrorsActivity"
             android:configChanges="orientation|screenSize"

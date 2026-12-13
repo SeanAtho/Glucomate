@@ -1,16 +1,15 @@
 package com.eveningoutpost.dexdrip;
 
-import android.content.Intent;
-import android.widget.EditText;
 
 import androidx.preference.PreferenceManager;
 
 import com.eveningoutpost.dexdrip.models.AlertType;
+import com.eveningoutpost.dexdrip.modernhome.alerts.AlertEditorModel;
+import com.eveningoutpost.dexdrip.modernhome.alerts.EditorForm;
 
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
-import org.robolectric.Robolectric;
 import org.robolectric.RuntimeEnvironment;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -96,12 +95,9 @@ public class EditAlertActivityPreferencesTest extends RobolectricTestWithConfig 
     // ===== Helpers ===============================================================================
 
     private String openFormAndReadThreshold() {
-        Intent intent = new Intent(xdrip.getAppContext(), EditAlertActivity.class)
-                .putExtra("uuid", ALERT_UUID);
-        EditAlertActivity activity = Robolectric.buildActivity(EditAlertActivity.class, intent).create().get();
-        EditText threshold = activity.findViewById(R.id.edit_alert_threshold);
-        assertThat(threshold).isNotNull();
-        return threshold.getText().toString();
+        EditorForm form = AlertEditorModel.load(xdrip.getAppContext(), ALERT_UUID, null);
+        assertThat(form).isNotNull();
+        return form.getThreshold();
     }
 
     private void storeUnits(String units) {
