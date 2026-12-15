@@ -19,7 +19,6 @@ import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.animation.using
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -260,7 +259,7 @@ private fun BottomBar(tab: HomeTab, systemInset: androidx.compose.ui.unit.Dp, mo
 private data class Page(val tab: HomeTab, val dosing: Boolean)
 
 private fun pageTransition(rm: Boolean, from: Page, to: Page): ContentTransform {
-    if (rm || from == to) return (EnterTransition.None togetherWith ExitTransition.None).using(SizeTransform(clip = false))
+    if (rm || from == to) return ContentTransform(EnterTransition.None, ExitTransition.None, sizeTransform = SizeTransform(clip = false))
     val dir = when {
         to.tab.ordinal > from.tab.ordinal -> 1
         to.tab.ordinal < from.tab.ordinal -> -1
@@ -270,5 +269,5 @@ private fun pageTransition(rm: Boolean, from: Page, to: Page): ContentTransform 
     val enter = fadeIn(tween(HomeMotion.TAB_IN, delayMillis = 40, easing = FastOutSlowInEasing)) +
         slideInHorizontally(tween(HomeMotion.TAB_IN + 40, easing = FastOutSlowInEasing)) { w -> dir * w / 14 }
     val exit = fadeOut(tween(HomeMotion.TAB_OUT)) + slideOutHorizontally(tween(HomeMotion.TAB_OUT)) { w -> -dir * w / 28 }
-    return (enter togetherWith exit).using(SizeTransform(clip = false))
+    return ContentTransform(enter, exit, sizeTransform = SizeTransform(clip = false))
 }

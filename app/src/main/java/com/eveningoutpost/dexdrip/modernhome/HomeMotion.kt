@@ -25,7 +25,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.animation.using
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -107,12 +106,12 @@ fun ReadingNumber(face: ReadingFace, content: @Composable (String) -> Unit) {
 }
 
 private fun readingTransition(rm: Boolean, from: ReadingFace, to: ReadingFace): ContentTransform {
-    if (rm || from.text == to.text) return (EnterTransition.None togetherWith ExitTransition.None).using(SizeTransform(clip = false))
+    if (rm || from.text == to.text) return ContentTransform(EnterTransition.None, ExitTransition.None, sizeTransform = SizeTransform(clip = false))
     val dir = HomeFormat.direction(from.mgdl, to.mgdl)
     val enter = slideInVertically(tween(HomeMotion.VALUE_IN, easing = FastOutSlowInEasing)) { h -> dir * h / 3 } +
         fadeIn(tween(HomeMotion.VALUE_IN - 60))
     val exit = slideOutVertically(tween(HomeMotion.VALUE_OUT + 60)) { h -> -dir * h / 3 } + fadeOut(tween(HomeMotion.VALUE_OUT))
-    return (enter togetherWith exit).using(SizeTransform(clip = false))
+    return ContentTransform(enter, exit, sizeTransform = SizeTransform(clip = false))
 }
 
 /** The trend arrow: one arrow that turns to the new direction rather than swapping glyphs. */
