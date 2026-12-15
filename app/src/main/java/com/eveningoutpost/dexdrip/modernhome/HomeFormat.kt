@@ -172,8 +172,11 @@ object HomeFormat {
     /** A trend arrow drawn as one glyph turned to its angle: 0° points right, positive is clockwise. */
     data class ArrowTurn(val glyph: String, val degrees: Float)
 
-    /** xDrip's trend arrows as one turning arrow (single or double); null for anything else. */
-    fun arrowTurn(arrow: String): ArrowTurn? = when (arrow.trim()) {
+    /**
+     * xDrip's trend arrows as one turning arrow (single or double); null for anything else.
+     * xDrip adds a text-style marker (U+FE0E) after each arrow, so that is ignored.
+     */
+    fun arrowTurn(arrow: String): ArrowTurn? = when (arrow.replace("\uFE0E", "").replace("\uFE0F", "").trim()) {
         "\u21C8" -> ArrowTurn("\u21C9", -90f) // ⇈ double up
         "\u2191" -> ArrowTurn("\u2192", -90f) // ↑
         "\u2197" -> ArrowTurn("\u2192", -45f) // ↗

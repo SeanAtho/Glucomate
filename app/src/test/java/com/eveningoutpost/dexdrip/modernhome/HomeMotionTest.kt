@@ -36,6 +36,13 @@ class HomeMotionTest {
         assertTrue(turns[0]!!.glyph != turns[1]!!.glyph)
     }
 
+    @Test fun `arrows turn with or without xDrip's text-style marker`() {
+        assertEquals(-45f, HomeFormat.arrowTurn("\u2197")!!.degrees)
+        assertEquals(-45f, HomeFormat.arrowTurn("\u2197\uFE0E")!!.degrees)
+        // xDrip's "no trend" arrow is shown as it is
+        assertNull(HomeFormat.arrowTurn(Dex_Constants.TREND_ARROW_VALUES.NONE.Symbol()))
+    }
+
     @Test fun `anything else is shown as it is`() {
         assertNull(HomeFormat.arrowTurn(""))
         assertNull(HomeFormat.arrowTurn("!"))
