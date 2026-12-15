@@ -22,7 +22,9 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
@@ -232,4 +234,17 @@ fun Modifier.popWhen(selected: Boolean): Modifier = composed {
         scale.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = 500f))
     }
     graphicsLayer { scaleX = scale.value; scaleY = scale.value }
+}
+
+/**
+ * Moving between pages at the same level (tabs, the Log tab's Food and Dose): the new page fades
+ * in drifting from the side it lies on ([dir] 1 = to the right, -1 = to the left); the old one
+ * fades out quickly. Instant when animations are off.
+ */
+fun slideThrough(rm: Boolean, dir: Int): ContentTransform {
+    if (rm || dir == 0) return ContentTransform(EnterTransition.None, ExitTransition.None, sizeTransform = SizeTransform(clip = false))
+    val enter = fadeIn(tween(HomeMotion.TAB_IN, delayMillis = 40, easing = FastOutSlowInEasing)) +
+        slideInHorizontally(tween(HomeMotion.TAB_IN + 40, easing = FastOutSlowInEasing)) { w -> dir * w / 14 }
+    val exit = fadeOut(tween(HomeMotion.TAB_OUT)) + slideOutHorizontally(tween(HomeMotion.TAB_OUT)) { w -> -dir * w / 28 }
+    return ContentTransform(enter, exit, sizeTransform = SizeTransform(clip = false))
 }

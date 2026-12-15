@@ -1,5 +1,9 @@
 package com.eveningoutpost.dexdrip.modernhome
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -19,6 +23,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -26,6 +34,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eveningoutpost.dexdrip.glucomate.ui.anim.pressClickable
+import com.eveningoutpost.dexdrip.glucomate.ui.anim.reduceMotion
 import com.eveningoutpost.dexdrip.glucomate.ui.anim.rememberHaptics
 import com.eveningoutpost.dexdrip.glucomate.ui.screens.dose.DoseScreen
 import com.eveningoutpost.dexdrip.glucomate.ui.screens.food.FoodScreen
@@ -69,7 +78,11 @@ fun LogTab(vm: GlucoMateViewModel, page: LogPage, onPage: (LogPage) -> Unit, onQ
             QuickEntryButton(onQuickEntry)
         }
         Box(Modifier.weight(1f)) {
-            when (page) {
+            val rm = reduceMotion()
+            // Food and Dose slide in from the side they sit on in the switcher above
+            AnimatedContent(page, transitionSpec = { slideThrough(rm, targetState.ordinal - initialState.ordinal) },
+                label = "logPage") { shownPage ->
+            when (shownPage) {
                 LogPage.FOOD -> FoodScreen(mealItems, totalCarbs, searchQuery, searchResults, isSearching, searchError, customFoods,
                     ausnutSearch = vm::ausnutSearch, onQueryChange = vm::updateSearchQuery, onClearSearch = vm::clearSearch,
                     onAddMealItem = vm::addMealItem, onRemoveMealItem = vm::removeMealItem, onDeleteCustomFood = vm::deleteCustomFood,
@@ -79,6 +92,7 @@ fun LogTab(vm: GlucoMateViewModel, page: LogPage, onPage: (LogPage) -> Unit, onQ
                     onNavigateToFood = { vm.clearCorrectionOnly(); onPage(LogPage.FOOD) },
                     onStartNewMeal = { vm.startNewMeal(); onPage(LogPage.FOOD) })
             }
+            }
         }
     }
 }
@@ -86,16 +100,24 @@ fun LogTab(vm: GlucoMateViewModel, page: LogPage, onPage: (LogPage) -> Unit, onQ
 @Composable
 private fun Segmented(page: LogPage, onPage: (LogPage) -> Unit, modifier: Modifier) {
     val c = GlucoMateTheme.colors; val haptics = rememberHaptics()
-    Row(modifier.clip(RoundedCornerShape(Radius.md)).background(c.card).border(1.dp, c.border, RoundedCornerShape(Radius.md)).padding(3.dp)) {
+    val rm = reduceMotion()
+    // the highlight glides to the chosen page
+    val at by animateFloatAsState(page.ordinal.toFloat(),
+        motionSpec(rm, spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow)), label = "logSegment")
+    val pill = c.elevated
+    Row(modifier.clip(RoundedCornerShape(Radius.md)).background(c.card).border(1.dp, c.border, RoundedCornerShape(Radius.md)).padding(3.dp)
+        .drawBehind {
+            val w = size.width / LogPage.entries.size
+            drawRoundRect(pill, topLeft = Offset(w * at, 0f), size = Size(w, size.height), cornerRadius = CornerRadius(Radius.sm.toPx()))
+        }) {
         LogPage.entries.forEach { p ->
             val active = p == page
             val accent = if (p == LogPage.FOOD) c.food else c.insulin
             Box(Modifier.weight(1f).heightIn(min = Touch.min).clip(RoundedCornerShape(Radius.sm))
-                .background(if (active) c.elevated else c.card)
                 .pressClickable { if (!active) haptics.tick(); onPage(p) }
                 .semantics { role = Role.Tab; contentDescription = p.label + if (active) ", selected" else "" },
                 contentAlignment = Alignment.Center) {
-                Text(p.label, fontSize = Type.body, fontWeight = FontWeight.SemiBold, color = if (active) accent else c.textDim)
+                Text(p.label, fontSize = Type.body, fontWeight = FontWeight.SemiBold, color = animatedColour(if (active) accent else c.textDim, 220))
             }
         }
     }

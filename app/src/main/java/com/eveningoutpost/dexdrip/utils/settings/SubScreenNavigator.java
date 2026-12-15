@@ -47,6 +47,11 @@ public class SubScreenNavigator {
      * Shows {@code screen} in the page's list and its title in the activity. Call only once the list exists.
      */
     public void show(final PreferenceScreen screen) {
+        show(screen, true);
+    }
+
+    /** As {@link #show(PreferenceScreen)}; {@code animate} false for reopening screens without a transition. */
+    private void show(final PreferenceScreen screen, final boolean animate) {
         final RecyclerView list = host.getListView();
         if (stack.isEmpty()) {
             rootTitle = host.requireActivity().getTitle();
@@ -54,6 +59,9 @@ public class SubScreenNavigator {
         stack.push(new Level(screen, list.getLayoutManager().onSaveInstanceState()));
         list.setAdapter(adapterFactory.apply(screen));
         host.requireActivity().setTitle(screen.getTitle());
+        if (animate) {
+            PageTransition.play(list, true); // Fork: slide the sub-screen in
+        }
     }
 
     /**
@@ -72,6 +80,7 @@ public class SubScreenNavigator {
         list.setAdapter(adapterFactory.apply(parent));
         list.getLayoutManager().onRestoreInstanceState(left.parentScroll);
         host.requireActivity().setTitle(stack.isEmpty() ? rootTitle : parent.getTitle());
+        PageTransition.play(list, false); // Fork: slide the parent back in
         return true;
     }
 
@@ -115,7 +124,7 @@ public class SubScreenNavigator {
             if (!(found instanceof PreferenceScreen)) {
                 return;
             }
-            show((PreferenceScreen) found);
+            show((PreferenceScreen) found, false); // reopening after a restart: no transition
         }
     }
 

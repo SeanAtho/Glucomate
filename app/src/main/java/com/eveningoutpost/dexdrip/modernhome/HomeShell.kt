@@ -259,15 +259,12 @@ private fun BottomBar(tab: HomeTab, systemInset: androidx.compose.ui.unit.Dp, mo
 private data class Page(val tab: HomeTab, val dosing: Boolean)
 
 private fun pageTransition(rm: Boolean, from: Page, to: Page): ContentTransform {
-    if (rm || from == to) return ContentTransform(EnterTransition.None, ExitTransition.None, sizeTransform = SizeTransform(clip = false))
+    if (from == to) return slideThrough(rm, 0)
     val dir = when {
         to.tab.ordinal > from.tab.ordinal -> 1
         to.tab.ordinal < from.tab.ordinal -> -1
         to.dosing -> 1
         else -> -1
     }
-    val enter = fadeIn(tween(HomeMotion.TAB_IN, delayMillis = 40, easing = FastOutSlowInEasing)) +
-        slideInHorizontally(tween(HomeMotion.TAB_IN + 40, easing = FastOutSlowInEasing)) { w -> dir * w / 14 }
-    val exit = fadeOut(tween(HomeMotion.TAB_OUT)) + slideOutHorizontally(tween(HomeMotion.TAB_OUT)) { w -> -dir * w / 28 }
-    return ContentTransform(enter, exit, sizeTransform = SizeTransform(clip = false))
+    return slideThrough(rm, dir)
 }
