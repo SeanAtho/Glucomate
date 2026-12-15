@@ -180,6 +180,7 @@ class AlertEditorHost(private val activity: ComponentActivity) {
                             val problem = AlertEditorModel.save(activity, f)
                             if (problem != null) activity.toast(problem)
                             else { activity.setResult(Activity.RESULT_OK, Intent()); activity.finish() }
+                            problem == null
                         },
                         onTest = { AlertEditorModel.test(activity, f)?.let { activity.toast(it) } },
                         onDelete = {

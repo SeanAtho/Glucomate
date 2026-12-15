@@ -1,5 +1,10 @@
 package com.eveningoutpost.dexdrip.modernhome.alerts
 
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.AnimatedVisibility
+import com.eveningoutpost.dexdrip.glucomate.ui.anim.rememberHaptics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,7 +36,7 @@ fun AlertEditorScreen(
     soundName: String,
     onChange: (EditorForm) -> Unit,
     onBack: () -> Unit,
-    onSave: () -> Unit,
+    onSave: () -> Boolean,
     onTest: () -> Unit,
     onDelete: () -> Unit,
     onPreSnooze: (Int) -> Unit,
@@ -45,6 +50,8 @@ fun AlertEditorScreen(
     var pickPreSnooze by remember { mutableStateOf(false) }
     var pickSound by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
+    var refused by remember { mutableIntStateOf(0) }
+    val haptics = rememberHaptics()
     val kind = if (form.above) "high" else "low"
     val tint = if (form.above) c.high else c.low
     val locked = form.locked
@@ -69,11 +76,14 @@ fun AlertEditorScreen(
 
         HomeCard("When") {
             SwitchRow("All day", checked = form.allDay, enabled = !locked) { onChange(form.copy(allDay = it)) }
-            if (!form.allDay) {
-                RowLine()
-                ValueRow("From", EditAlertActivity.timeFormatString(ctx, form.startHour, form.startMinute)) { pickTime = true }
-                RowLine()
-                ValueRow("To", EditAlertActivity.timeFormatString(ctx, form.endHour, form.endMinute)) { pickTime = false }
+            // the card resizes smoothly; the rows fade as they come and go
+            AnimatedVisibility(!form.allDay, enter = fadeIn(), exit = fadeOut()) {
+                Column {
+                    RowLine()
+                    ValueRow("From", EditAlertActivity.timeFormatString(ctx, form.startHour, form.startMinute)) { pickTime = true }
+                    RowLine()
+                    ValueRow("To", EditAlertActivity.timeFormatString(ctx, form.endHour, form.endMinute)) { pickTime = false }
+                }
             }
         }
 
@@ -97,7 +107,9 @@ fun AlertEditorScreen(
         }
 
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
-            WideButton("Save", c.inRange, c.inRangeDim, onClick = onSave)
+            WideButton("Save", c.inRange, c.inRangeDim, shake = refused) {
+                if (onSave()) haptics.confirm() else { haptics.warn(); refused++ }
+            }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
                 WideButton("Test alert", c.food, c.foodDim, Modifier.weight(1f), onClick = onTest)
                 if (!form.isNew) WideButton("Snooze this alert", c.textPrimary, c.elevated, Modifier.weight(1f)) { pickPreSnooze = true }
@@ -134,6 +146,6 @@ fun AlertEditorScreen(
     if (confirmDelete) {
         ConfirmDialog(ctx.getString(R.string.are_you_sure), ctx.getString(R.string.you_cannot_undo_delete_alert),
             confirmLabel = "Delete", confirmColor = c.low,
-            onConfirm = { confirmDelete = false; onDelete() }, onDismiss = { confirmDelete = false })
+            onConfirm = { confirmDelete = false; haptics.confirm(); onDelete() }, onDismiss = { confirmDelete = false })
     }
 }

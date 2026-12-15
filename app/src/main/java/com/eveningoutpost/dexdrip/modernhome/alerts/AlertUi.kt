@@ -1,5 +1,8 @@
 package com.eveningoutpost.dexdrip.modernhome.alerts
 
+import com.eveningoutpost.dexdrip.modernhome.shakeOn
+import com.eveningoutpost.dexdrip.glucomate.ui.anim.rememberHaptics
+import com.eveningoutpost.dexdrip.glucomate.ui.anim.pressClickable
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -82,7 +85,7 @@ fun AlertScreenFrame(title: String, onBack: () -> Unit, content: @Composable Col
     Column(Modifier.fillMaxSize().background(c.background).imePadding()) {
         Spacer(Modifier.height(top))
         Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = Space.lg), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(48.dp).clip(RoundedCornerShape(Radius.pill)).clickable(onClick = onBack)
+            Box(Modifier.size(48.dp).clip(RoundedCornerShape(Radius.pill)).pressClickable(onClick = onBack)
                 .semantics { role = Role.Button; contentDescription = "Back" }, contentAlignment = Alignment.Center) {
                 Text("‹", fontSize = 28.sp, color = c.textPrimary)
             }
@@ -117,8 +120,9 @@ fun CardNote(text: String, color: Color? = null) {
 @Composable
 fun SwitchRow(label: String, detail: String? = null, checked: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
     val c = GlucoMateTheme.colors
+    val haptics = rememberHaptics()
     Row(Modifier.fillMaxWidth().heightIn(min = Touch.row)
-        .then(if (enabled) Modifier.clickable { onChange(!checked) } else Modifier)
+        .then(if (enabled) Modifier.pressClickable(pressedScale = 0.99f) { haptics.tick(); onChange(!checked) } else Modifier)
         .semantics(mergeDescendants = true) { role = Role.Switch; contentDescription = label + if (checked) ", on" else ", off" }
         .alpha(if (enabled) 1f else 0.45f)
         .padding(horizontal = Space.lg, vertical = Space.sm), verticalAlignment = Alignment.CenterVertically) {
@@ -126,7 +130,7 @@ fun SwitchRow(label: String, detail: String? = null, checked: Boolean, enabled: 
             Text(label, fontSize = Type.body, fontWeight = FontWeight.Medium, color = c.textPrimary)
             if (detail != null) Text(detail, fontSize = Type.caption, color = c.textSecondary)
         }
-        GMToggle(checked = checked, onColor = c.inRange) { if (enabled) onChange(it) }
+        GMToggle(checked = checked, onColor = c.inRange) { if (enabled) { haptics.tick(); onChange(it) } }
     }
 }
 
@@ -135,7 +139,7 @@ fun SwitchRow(label: String, detail: String? = null, checked: Boolean, enabled: 
 fun ValueRow(label: String, value: String, detail: String? = null, enabled: Boolean = true, valueColor: Color? = null, onClick: () -> Unit) {
     val c = GlucoMateTheme.colors
     Row(Modifier.fillMaxWidth().heightIn(min = Touch.row)
-        .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier)
+        .then(if (enabled) Modifier.pressClickable(pressedScale = 0.99f, onClick = onClick) else Modifier)
         .semantics(mergeDescendants = true) { role = Role.Button }
         .alpha(if (enabled) 1f else 0.45f)
         .padding(horizontal = Space.lg, vertical = Space.sm), verticalAlignment = Alignment.CenterVertically) {
@@ -174,12 +178,12 @@ fun FieldRow(label: String, value: String, onChange: (String) -> Unit, suffix: S
     }
 }
 
-/** A large button for a screen's main actions. */
+/** A large button for a screen's main actions. Shakes when [shake] goes up (an action that was refused). */
 @Composable
-fun WideButton(label: String, color: Color, dim: Color, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Box(modifier.fillMaxWidth().heightIn(min = Touch.row).clip(RoundedCornerShape(Radius.md)).background(dim)
+fun WideButton(label: String, color: Color, dim: Color, modifier: Modifier = Modifier, shake: Int = 0, onClick: () -> Unit) {
+    Box(modifier.fillMaxWidth().shakeOn(shake).heightIn(min = Touch.row).clip(RoundedCornerShape(Radius.md)).background(dim)
         .border(1.dp, color.copy(alpha = 0.35f), RoundedCornerShape(Radius.md))
-        .clickable(onClick = onClick).semantics { role = Role.Button }
+        .pressClickable(onClick = onClick).semantics { role = Role.Button }
         .padding(horizontal = Space.md, vertical = Space.sm), contentAlignment = Alignment.Center) {
         Text(label, fontSize = Type.body, fontWeight = FontWeight.SemiBold, color = color, maxLines = 2)
     }
@@ -188,7 +192,7 @@ fun WideButton(label: String, color: Color, dim: Color, modifier: Modifier = Mod
 /** A small pill button for use inside a row. */
 @Composable
 fun PillButton(label: String, color: Color, onClick: () -> Unit) {
-    Box(Modifier.heightIn(min = Touch.min).clip(RoundedCornerShape(Radius.pill)).clickable(onClick = onClick)
+    Box(Modifier.heightIn(min = Touch.min).clip(RoundedCornerShape(Radius.pill)).pressClickable(onClick = onClick)
         .semantics { role = Role.Button }, contentAlignment = Alignment.Center) {
         Text(label, fontSize = Type.caption, fontWeight = FontWeight.SemiBold, color = color,
             modifier = Modifier.clip(RoundedCornerShape(Radius.pill)).background(color.copy(alpha = 0.12f))

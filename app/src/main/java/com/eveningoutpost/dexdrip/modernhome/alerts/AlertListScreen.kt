@@ -1,5 +1,12 @@
 package com.eveningoutpost.dexdrip.modernhome.alerts
 
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.AnimatedVisibility
+import com.eveningoutpost.dexdrip.modernhome.enterOnce
+import com.eveningoutpost.dexdrip.glucomate.ui.anim.pressClickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -50,7 +57,7 @@ fun AlertListScreen(
     val c = GlucoMateTheme.colors
     val ctx = LocalContext.current
     AlertScreenFrame("Glucose alerts", onBack) {
-        if (noActiveLow) {
+        AnimatedVisibility(noActiveLow, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.lg)).background(c.lowDim)
                 .border(1.dp, c.low.copy(alpha = 0.5f), RoundedCornerShape(Radius.lg)).padding(Space.lg)) {
                 Text("No low alert is on", fontSize = Type.body, fontWeight = FontWeight.SemiBold, color = c.low)
@@ -58,7 +65,7 @@ fun AlertListScreen(
                 Text(ctx.getString(R.string.no_active_low_alert_warning), fontSize = Type.bodySm, color = c.textPrimary, lineHeight = 18.sp)
             }
         }
-        HomeCard("Low alerts", c.low) {
+        HomeCard("Low alerts", c.low, Modifier.enterOnce(1)) {
             if (lows.isEmpty()) CardNote("No low alerts yet.")
             lows.forEachIndexed { i, row ->
                 if (i > 0) RowLine()
@@ -67,7 +74,7 @@ fun AlertListScreen(
             RowLine()
             AddRow("Add a low alert", c.low) { onAdd(false) }
         }
-        HomeCard("High alerts", c.high) {
+        HomeCard("High alerts", c.high, Modifier.enterOnce(2)) {
             if (highs.isEmpty()) CardNote("No high alerts yet.")
             highs.forEachIndexed { i, row ->
                 if (i > 0) RowLine()
@@ -87,7 +94,7 @@ private fun AlertItem(row: AlertRow, unit: String, color: androidx.compose.ui.gr
     val off = !row.active
     val details = listOf(row.time.replaceFirstChar { it.uppercase() }, row.sound.ifBlank { null }, row.silentMode)
         .filterNotNull().filter { it.isNotBlank() }
-    Row(Modifier.fillMaxWidth().heightIn(min = Touch.row).clickable(onClick = onClick)
+    Row(Modifier.fillMaxWidth().heightIn(min = Touch.row).pressClickable(pressedScale = 0.985f, onClick = onClick)
         .semantics(mergeDescendants = true) {
             role = Role.Button
             contentDescription = "${row.name}, ${row.threshold} $unit, " + (if (off) "off, " else "") + details.joinToString(", ")
@@ -116,7 +123,7 @@ private fun AlertItem(row: AlertRow, unit: String, color: androidx.compose.ui.gr
 
 @Composable
 private fun AddRow(label: String, color: androidx.compose.ui.graphics.Color, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().heightIn(min = Touch.row).clickable(onClick = onClick).semantics { role = Role.Button }
+    Row(Modifier.fillMaxWidth().heightIn(min = Touch.row).pressClickable(pressedScale = 0.985f, onClick = onClick).semantics { role = Role.Button }
         .padding(horizontal = Space.lg), verticalAlignment = Alignment.CenterVertically) {
         Text("+", fontSize = 22.sp, color = color, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.width(Space.md))

@@ -1,6 +1,15 @@
 package com.eveningoutpost.dexdrip.modernhome
 
 import android.content.Intent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -10,6 +19,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -17,20 +27,28 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eveningoutpost.dexdrip.glucomate.data.model.Injection
+import com.eveningoutpost.dexdrip.glucomate.ui.anim.reduceMotion
 import com.eveningoutpost.dexdrip.glucomate.ui.components.Mono
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.GlucoMateTheme
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.Radius
@@ -65,7 +83,11 @@ fun TodayTab(
     var hours by rememberSaveable { mutableIntStateOf(6) }
 
     Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
-        snapshot.alertSounding?.let { AlertBanner(it, onSnooze) }
+        // Glucose and alarms appear at once; only the secondary cards below settle into place.
+        val sounding = rememberLast(snapshot.alertSounding)
+        AnimatedVisibility(snapshot.alertSounding != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            AlertBanner(sounding ?: "", onSnooze)
+        }
 
         SetupCard(snapshot, onFix)
 
@@ -73,7 +95,7 @@ fun TodayTab(
 
         // What's on board, and the sensor
         val lastCarbs = treatments.filter { it.carbsWithBolus > 0 }.maxByOrNull { it.timestamp }
-        Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
+        Row(Modifier.enterOnce(1), horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
             Tile("On board", String.format(java.util.Locale.getDefault(), "%.1f u", iob), c.insulin,
                 sub = "insulin", modifier = Modifier.weight(1f), onClick = onLog)
             Tile("Last carbs", lastCarbs?.let { "${it.carbsWithBolus.toInt()} g" } ?: "—", c.food,
@@ -94,6 +116,8 @@ fun TodayTab(
         if (hypoTimerSeconds != null) {
             HomeCard("Treating a low", c.low) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = Space.lg, vertical = Space.sm), verticalAlignment = Alignment.CenterVertically) {
+                    CountdownRing(hypoTimerSeconds, HYPO_SECONDS, c.low)
+                    Spacer(Modifier.width(Space.md))
                     Text(if (hypoTimerSeconds > 0) "Re-check glucose in ${hypoTimerSeconds / 60}:${(hypoTimerSeconds % 60).toString().padStart(2, '0')}"
                         else "Re-check your glucose now", fontSize = Type.body, fontWeight = FontWeight.SemiBold, color = c.textPrimary,
                         modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
@@ -101,11 +125,11 @@ fun TodayTab(
                 }
             }
         } else if (range == HomeFormat.Range.LOW || range == HomeFormat.Range.URGENT_LOW) {
-            ActionButton("Treated a low? Start 15-minute re-check", c.low, c.lowDim, Modifier.fillMaxWidth(), onStartHypoTimer)
+            ActionButton("Treated a low? Start 15-minute re-check", c.low, c.lowDim, Modifier.fillMaxWidth().enterOnce(2), onStartHypoTimer)
         }
 
         // Recent curve
-        HomeCard {
+        HomeCard(modifier = Modifier.enterOnce(3)) {
             Row(Modifier.fillMaxWidth().padding(start = Space.lg, end = Space.sm), verticalAlignment = Alignment.CenterVertically) {
                 Text("LAST $hours HOURS", fontSize = Type.eyebrow, fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp, color = c.textDim,
                     modifier = Modifier.weight(1f).semantics { heading() })
@@ -120,7 +144,7 @@ fun TodayTab(
         }
 
         // The day's main actions, within thumb reach
-        Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
+        Row(Modifier.enterOnce(4), horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
             ActionButton("Log food & dose", c.food, c.foodDim, Modifier.weight(1f), onLog)
             val calibrate = snapshot.sensorActions.firstOrNull { it.enabled && HomeFormat.isCalibration(it.targetClass) }
             if (calibrate != null) {
@@ -134,7 +158,8 @@ fun TodayTab(
 @Composable
 private fun AlertBanner(name: String, onSnooze: () -> Unit) {
     val c = GlucoMateTheme.colors
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.lg)).background(c.lowDim)
+    val pulse = rememberPulse(true)
+    Row(Modifier.fillMaxWidth().pulseGlow(c.low, pulse, Radius.lg).clip(RoundedCornerShape(Radius.lg)).background(c.lowDim)
         .border(1.dp, c.low.copy(alpha = 0.5f), RoundedCornerShape(Radius.lg)).padding(Space.md)
         .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Assertive }, verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
@@ -151,16 +176,25 @@ private fun HeroCard(snapshot: HomeSnapshot, onSensor: () -> Unit) {
     val g = snapshot.glucose
     val age = g?.let { snapshot.loadedAt - it.timestamp }
     val fresh = HomeFormat.freshness(age)
-    HomeCard {
+    val range = g?.let { HomeFormat.range(it.mgdl, snapshot.lowMgdl, snapshot.highMgdl) }
+    val stale = g != null && (fresh == HomeFormat.Freshness.STALE || g.stale)
+    // An urgent low gets a slow breathing outline; nothing else on this card repeats.
+    val pulse = rememberPulse(g != null && !stale && range == HomeFormat.Range.URGENT_LOW)
+    val glow = when {
+        g == null || range == null -> null
+        stale -> c.textDim
+        else -> rangeColor(range, c)
+    }
+    HomeCard(modifier = Modifier.pulseGlow(c.urgentLow, pulse, Radius.lg), glow = glow) {
         Column(Modifier.padding(horizontal = Space.lg, vertical = Space.xs)) {
-            // Source and freshness
+            // Source and freshness; the dot sends out one ring when a new reading arrives
             Row(verticalAlignment = Alignment.CenterVertically) {
-                StatusDot(freshnessColor(fresh, c))
+                PingDot(animatedColour(freshnessColor(fresh, c)), key = g?.timestamp)
                 Spacer(Modifier.width(Space.sm))
                 Text(listOf(snapshot.collector.ifBlank { "No data source" }, age?.let { HomeFormat.ago(it) }).filterNotNull().joinToString("  ·  "),
                     fontSize = Type.caption, color = c.textSecondary)
             }
-            if (g == null) {
+            if (g == null || range == null) {
                 Spacer(Modifier.height(Space.md))
                 Text("Waiting for your first reading", fontSize = 26.sp, fontWeight = FontWeight.SemiBold, color = c.textPrimary)
                 Text("Choose your data source, then start your sensor. Readings appear here.", fontSize = Type.body, color = c.textSecondary)
@@ -168,18 +202,19 @@ private fun HeroCard(snapshot: HomeSnapshot, onSensor: () -> Unit) {
                 ActionButton("Set up sensor", c.sync, c.syncDim, Modifier.fillMaxWidth(), onSensor)
                 return@Column
             }
-            val range = HomeFormat.range(g.mgdl, snapshot.lowMgdl, snapshot.highMgdl)
-            val stale = fresh == HomeFormat.Freshness.STALE || g.stale
-            val valueColor = if (stale) c.textDim else rangeColor(range, c)
+            val valueColor = animatedColour(if (stale) c.textDim else rangeColor(range, c))
             val spoken = "Glucose ${g.text} ${snapshot.unitLabel}, ${g.trendName}, change ${g.delta}, ${age?.let { HomeFormat.ago(it) } ?: ""}, " +
                     if (stale) "reading is out of date" else HomeFormat.rangeLabel(range)
             Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = spoken; liveRegion = LiveRegionMode.Polite },
                 verticalAlignment = Alignment.Bottom) {
-                Text(g.text, fontSize = 76.sp, fontWeight = FontWeight.Bold, fontFamily = Mono, color = valueColor,
-                    textDecoration = if (stale) TextDecoration.LineThrough else null, letterSpacing = (-2).sp)
+                // The new number replaces the old one, sliding the way glucose moved. No counting.
+                ReadingNumber(ReadingFace(g.text, g.mgdl)) { text ->
+                    Text(text, fontSize = 76.sp, fontWeight = FontWeight.Bold, fontFamily = Mono, color = valueColor,
+                        textDecoration = if (stale) TextDecoration.LineThrough else null, letterSpacing = (-2).sp)
+                }
                 Spacer(Modifier.width(Space.sm))
                 Column(Modifier.padding(bottom = Space.md)) {
-                    Text(if (stale) "" else g.arrow, fontSize = 40.sp, color = valueColor)
+                    if (stale) Text("", fontSize = 40.sp) else TrendArrow(g.arrow, valueColor, TextStyle(fontSize = 40.sp))
                     Text(if (stale) "" else "${g.delta} ${snapshot.unitLabel}", fontSize = Type.body, fontFamily = Mono, color = c.textSecondary)
                 }
             }
@@ -187,11 +222,39 @@ private fun HeroCard(snapshot: HomeSnapshot, onSensor: () -> Unit) {
             val (pillText, pillColor, pillDim) = if (stale)
                 Triple("No new reading for ${HomeFormat.ago(age ?: 0).removeSuffix(" ago")} – check sensor", c.low, c.lowDim)
             else Triple(HomeFormat.rangeLabel(range), rangeColor(range, c), rangeDim(range, c))
-            Text(pillText, fontSize = Type.caption, fontWeight = FontWeight.SemiBold, color = pillColor,
-                modifier = Modifier.padding(top = Space.xs, bottom = Space.sm).clip(RoundedCornerShape(Radius.pill)).background(pillDim)
+            Text(pillText, fontSize = Type.caption, fontWeight = FontWeight.SemiBold, color = animatedColour(pillColor),
+                modifier = Modifier.padding(top = Space.xs, bottom = Space.sm).clip(RoundedCornerShape(Radius.pill)).background(animatedColour(pillDim))
                     .padding(horizontal = Space.md, vertical = Space.xs))
         }
     }
+}
+
+private const val HYPO_SECONDS = 15 * 60
+
+/** The hypo re-check timer as a ring that empties smoothly as the 15 minutes run down. */
+@Composable
+private fun CountdownRing(remaining: Int, total: Int, color: Color) {
+    val c = GlucoMateTheme.colors
+    val rm = reduceMotion()
+    val target = (remaining.toFloat() / total).coerceIn(0f, 1f)
+    // each step lasts as long as the timer's one-second tick, so the ring moves continuously
+    val p by animateFloatAsState(target, motionSpec(rm, tween(1000, easing = LinearEasing)), label = "hypoRing")
+    Canvas(Modifier.size(40.dp)) {
+        val w = 4.dp.toPx()
+        val inset = w / 2f
+        val arcSize = Size(size.width - w, size.height - w)
+        drawArc(c.elevated, 0f, 360f, false, Offset(inset, inset), arcSize, style = Stroke(w))
+        drawArc(color, -90f, 360f * p, false, Offset(inset, inset), arcSize, style = Stroke(w, cap = StrokeCap.Round))
+    }
+}
+
+/** The last non-null value, so something animating out can still show what it was. */
+@Composable
+private fun <T : Any> rememberLast(value: T?): T? {
+    val last = remember { arrayOfNulls<Any>(1) }
+    if (value != null) last[0] = value
+    @Suppress("UNCHECKED_CAST")
+    return last[0] as T?
 }
 
 /**
@@ -204,9 +267,10 @@ private fun SetupCard(snapshot: HomeSnapshot, onFix: (HomeFormat.SetupItem) -> U
     val s = snapshot.setup
     val items = HomeFormat.setupItems(s.usesBluetooth, snapshot.link.bluetoothOn, s.bluetoothPermission,
         s.backgroundAllowed, snapshot.glucose != null).filter { it != HomeFormat.SetupItem.FIRST_READING }
-    if (items.isEmpty()) return
+    val shown = rememberLast(items.ifEmpty { null }) ?: return
+    AnimatedVisibility(items.isNotEmpty(), enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
     HomeCard("Finish setting up", titleColor = c.high) {
-        items.forEach { item ->
+        shown.forEach { item ->
             when (item) {
                 HomeFormat.SetupItem.BLUETOOTH_OFF -> NavRow("Turn on Bluetooth",
                     detail = "Your sensor can't send readings while it's off.", accent = c.urgentLow) { onFix(item) }
@@ -218,4 +282,5 @@ private fun SetupCard(snapshot: HomeSnapshot, onFix: (HomeFormat.SetupItem) -> U
             }
         }
     }
+}
 }

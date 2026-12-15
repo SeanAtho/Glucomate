@@ -3,7 +3,22 @@ package com.eveningoutpost.dexdrip.modernhome
 import android.content.Intent
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -108,6 +123,9 @@ fun HomeShell(homeVm: HomeViewModel, gmVm: GlucoMateViewModel, actions: HomeActi
     val top = with(density) { WindowInsets.statusBars.getTop(this).toDp() }
     val bottom = with(density) { WindowInsets.navigationBars.getBottom(this).toDp() }
 
+    val selectTab: (HomeTab) -> Unit = { tab = it }
+    val openDosing: () -> Unit = { dosingSettings = true }
+
     BackHandler {
         when {
             dosingSettings -> dosingSettings = false
@@ -124,6 +142,13 @@ fun HomeShell(homeVm: HomeViewModel, gmVm: GlucoMateViewModel, actions: HomeActi
                 // GlucoMate's own screens leave 90dp at the bottom for a bar; this bar is
                 // 78dp plus the system navigation area, so make up the difference.
                 val gmExtra = (bottom - 12.dp).coerceAtLeast(0.dp) + 4.dp
+                val rm = reduceMotion()
+                // Tabs fade through with a slight drift in the direction of travel. Short, so
+                // Today's reading is back on screen within a quarter second.
+                AnimatedContent(Page(tab, dosingSettings), transitionSpec = { pageTransition(rm, initialState, targetState) },
+                    label = "homeTab") { page ->
+                val tab = page.tab
+                val dosingSettings = page.dosing
                 when {
                     tab == HomeTab.MORE && dosingSettings -> Box(Modifier.padding(bottom = gmExtra)) { DosingSettings(gmVm) }
                     tab == HomeTab.LOG -> Box(Modifier.padding(bottom = gmExtra)) { LogTab(gmVm, logPage, { logPage = it }, actions.quickEntry) }
@@ -131,8 +156,8 @@ fun HomeShell(homeVm: HomeViewModel, gmVm: GlucoMateViewModel, actions: HomeActi
                         .padding(horizontal = Space.lg).padding(bottom = 78.dp + bottom + Space.lg)) {
                         when (tab) {
                             HomeTab.TODAY -> TodayTab(snapshot, iob, injections, hypoTimer,
-                                onLog = { logPage = LogPage.FOOD; tab = HomeTab.LOG },
-                                onSensor = { tab = HomeTab.SENSOR },
+                                onLog = { logPage = LogPage.FOOD; selectTab(HomeTab.LOG) },
+                                onSensor = { selectTab(HomeTab.SENSOR) },
                                 onOpen = actions.open, onSnooze = actions.snooze,
                                 onStartHypoTimer = gmVm::startHypoTimer, onCancelHypoTimer = gmVm::cancelHypoTimer,
                                 onFix = { item ->
@@ -140,15 +165,16 @@ fun HomeShell(homeVm: HomeViewModel, gmVm: GlucoMateViewModel, actions: HomeActi
                                         HomeFormat.SetupItem.BLUETOOTH_OFF -> actions.open(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
                                         HomeFormat.SetupItem.BLUETOOTH_PERMISSION -> actions.allowBluetoothPermission()
                                         HomeFormat.SetupItem.BACKGROUND -> actions.allowBackground()
-                                        HomeFormat.SetupItem.FIRST_READING -> { tab = HomeTab.SENSOR }
+                                        HomeFormat.SetupItem.FIRST_READING -> selectTab(HomeTab.SENSOR)
                                     }
                                 })
                             HomeTab.SENSOR -> SensorTab(snapshot, actions.open)
                             HomeTab.ALERTS -> AlertsTab(snapshot, actions.open)
-                            HomeTab.MORE -> MoreTab(snapshot, actions.open, { dosingSettings = true }, actions.classicOnce, actions.classicAlways)
+                            HomeTab.MORE -> MoreTab(snapshot, actions.open, { openDosing() }, actions.classicOnce, actions.classicAlways)
                             HomeTab.LOG -> {}
                         }
                     }
+                }
                 }
             }
         }
@@ -161,17 +187,26 @@ fun HomeShell(homeVm: HomeViewModel, gmVm: GlucoMateViewModel, actions: HomeActi
 @Composable
 private fun Header(title: String, showBack: Boolean, onBack: () -> Unit) {
     val c = GlucoMateTheme.colors
+    val rm = reduceMotion()
     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = Space.lg), verticalAlignment = Alignment.CenterVertically) {
-        if (showBack) {
-            Box(Modifier.size(48.dp).clip(RoundedCornerShape(Radius.pill)).clickable(onClick = onBack)
-                .semantics { role = Role.Button; contentDescription = "Back" }, contentAlignment = Alignment.Center) {
-                Text("‹", fontSize = 28.sp, color = c.textPrimary)
+        AnimatedVisibility(showBack, enter = if (rm) EnterTransition.None else fadeIn() + expandHorizontally(),
+            exit = if (rm) ExitTransition.None else fadeOut() + shrinkHorizontally()) {
+            Row {
+                Box(Modifier.size(48.dp).clip(RoundedCornerShape(Radius.pill)).clickable(onClick = onBack)
+                    .semantics { role = Role.Button; contentDescription = "Back" }, contentAlignment = Alignment.Center) {
+                    Text("‹", fontSize = 28.sp, color = c.textPrimary)
+                }
+                Spacer(Modifier.width(Space.xs))
             }
-            Spacer(Modifier.width(Space.xs))
         }
         Column {
             Text("XDRIP+", fontSize = 9.sp, color = c.textDim, letterSpacing = 2.5.sp, fontWeight = FontWeight.SemiBold)
-            Text(title, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = c.textPrimary, modifier = Modifier.semantics { heading() })
+            AnimatedContent(title, transitionSpec = {
+                if (rm) EnterTransition.None togetherWith ExitTransition.None
+                else (fadeIn(tween(HomeMotion.TAB_IN)) togetherWith fadeOut(tween(HomeMotion.TAB_OUT))).using(SizeTransform(clip = false))
+            }, label = "homeTitle") { t ->
+                Text(t, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = c.textPrimary, modifier = Modifier.semantics { heading() })
+            }
         }
     }
 }
@@ -208,13 +243,31 @@ private fun BottomBar(tab: HomeTab, systemInset: androidx.compose.ui.unit.Dp, mo
                             }
                             .semantics { role = Role.Tab; selected = active; contentDescription = t.label },
                             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                            Icon(t.icon, contentDescription = null, tint = if (active) c.textPrimary else c.textDim, modifier = Modifier.size(22.dp))
+                            val ink = animatedColour(if (active) c.textPrimary else c.textDim, 220)
+                            Icon(t.icon, contentDescription = null, tint = ink, modifier = Modifier.size(22.dp).popWhen(active))
                             Spacer(Modifier.height(2.dp))
-                            Text(t.label, fontSize = Type.captionSm, fontWeight = FontWeight.SemiBold, color = if (active) c.textPrimary else c.textDim)
+                            Text(t.label, fontSize = Type.captionSm, fontWeight = FontWeight.SemiBold, color = ink)
                         }
                     }
                 }
             }
         }
     }
+}
+
+/** What the content area shows: a tab, or the dose calculator settings opened from More. */
+private data class Page(val tab: HomeTab, val dosing: Boolean)
+
+private fun pageTransition(rm: Boolean, from: Page, to: Page): ContentTransform {
+    if (rm || from == to) return (EnterTransition.None togetherWith ExitTransition.None).using(SizeTransform(clip = false))
+    val dir = when {
+        to.tab.ordinal > from.tab.ordinal -> 1
+        to.tab.ordinal < from.tab.ordinal -> -1
+        to.dosing -> 1
+        else -> -1
+    }
+    val enter = fadeIn(tween(HomeMotion.TAB_IN, delayMillis = 40, easing = FastOutSlowInEasing)) +
+        slideInHorizontally(tween(HomeMotion.TAB_IN + 40, easing = FastOutSlowInEasing)) { w -> dir * w / 14 }
+    val exit = fadeOut(tween(HomeMotion.TAB_OUT)) + slideOutHorizontally(tween(HomeMotion.TAB_OUT)) { w -> -dir * w / 28 }
+    return (enter togetherWith exit).using(SizeTransform(clip = false))
 }

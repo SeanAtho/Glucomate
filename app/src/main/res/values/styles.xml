@@ -1,6 +1,7 @@
 <resources>
         <!-- Fork: xDrip's classic screens take the new home screen's background, header bar and accent -->
         <style name="AppTheme" parent="Theme.AppCompat">
+        <item name="android:windowAnimationStyle">@style/ForkWindowAnimations</item>
         <item name="colorPrimary">@color/fork_bg</item>
         <item name="colorPrimaryDark">@color/fork_bg</item>
         <item name="colorAccent">@color/fork_accent</item>
@@ -132,6 +133,7 @@
     <!-- The settings screen (androidx.preference). Fork: in the new home screen's style (colours,
          roomier rows, small section labels, green switches); every setting is unchanged. -->
     <style name="SettingsTheme" parent="Theme.AppCompat">
+        <item name="android:windowAnimationStyle">@style/ForkWindowAnimations</item>
         <item name="colorPrimary">@color/fork_bg</item>
         <item name="colorPrimaryDark">@color/fork_bg</item>
         <item name="colorAccent">@color/fork_accent</item>
@@ -231,4 +233,12 @@
         <item name="android:timePickerMode">spinner</item>
     </style>
     <color name="settings_action_bar">@color/fork_bg</color>
+
+    <!-- Fork: screens slide in a little from the right and fade, and slide back out on Back -->
+    <style name="ForkWindowAnimations" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/fork_open_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/fork_open_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/fork_close_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/fork_close_exit</item>
+    </style>
 </resources>

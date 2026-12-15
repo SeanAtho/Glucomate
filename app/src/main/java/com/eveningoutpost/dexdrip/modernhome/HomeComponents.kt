@@ -1,5 +1,15 @@
 package com.eveningoutpost.dexdrip.modernhome
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -19,6 +29,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -26,9 +39,11 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eveningoutpost.dexdrip.glucomate.ui.anim.pressClickable
+import com.eveningoutpost.dexdrip.glucomate.ui.anim.reduceMotion
 import com.eveningoutpost.dexdrip.glucomate.ui.anim.rememberHaptics
 import com.eveningoutpost.dexdrip.glucomate.ui.components.Mono
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.GlucoMateColors
@@ -97,12 +112,25 @@ fun StatusDot(color: Color, size: Int = 8) {
     Box(Modifier.size(size.dp).clip(CircleShape).background(color))
 }
 
-/** A titled group of rows or content, with an eyebrow label. */
+/**
+ * A titled group of rows or content, with an eyebrow label. Resizes smoothly when its content
+ * changes. [glow] tints the card faintly from the top left (the reading card uses its range colour).
+ */
 @Composable
-fun HomeCard(title: String? = null, titleColor: Color? = null, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+fun HomeCard(title: String? = null, titleColor: Color? = null, modifier: Modifier = Modifier, glow: Color? = null,
+             content: @Composable () -> Unit) {
     val c = GlucoMateTheme.colors
+    val rm = reduceMotion()
+    val tint = animatedColour(glow ?: Color.Transparent)
+    val resize: FiniteAnimationSpec<IntSize> = if (rm) snap() else spring(stiffness = Spring.StiffnessMediumLow)
     Column(modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.lg)).background(c.card)
-        .border(1.dp, c.border, RoundedCornerShape(Radius.lg)).padding(vertical = Space.sm)) {
+        .then(if (glow == null && tint.alpha == 0f) Modifier else Modifier.drawBehind {
+            drawRect(Brush.radialGradient(listOf(tint.copy(alpha = tint.alpha * 0.16f), Color.Transparent),
+                center = Offset(size.width * 0.18f, size.height * 0.3f), radius = size.width * 0.8f))
+        })
+        .border(1.dp, c.border, RoundedCornerShape(Radius.lg))
+        .animateContentSize(resize)
+        .padding(vertical = Space.sm)) {
         if (title != null) {
             Text(title.uppercase(), fontSize = Type.eyebrow, fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp,
                 color = titleColor ?: c.textDim, modifier = Modifier.padding(horizontal = Space.lg, vertical = Space.sm))
@@ -142,7 +170,13 @@ fun Tile(label: String, value: String, color: Color, sub: String? = null, modifi
         .semantics(mergeDescendants = true) { contentDescription = listOfNotNull(label, value, sub).joinToString(", ") }) {
         Text(label.uppercase(), fontSize = Type.captionSm, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = c.textDim, maxLines = 1)
         Spacer(Modifier.size(Space.xs))
-        Text(value, fontSize = Type.value, fontFamily = Mono, fontWeight = FontWeight.SemiBold, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        val rm = reduceMotion()
+        val tone = animatedColour(color)
+        AnimatedContent(value, transitionSpec = {
+            if (rm) fadeIn(snap()) togetherWith fadeOut(snap()) else fadeIn(tween(180)) togetherWith fadeOut(tween(90))
+        }, label = "tile") { v ->
+            Text(v, fontSize = Type.value, fontFamily = Mono, fontWeight = FontWeight.SemiBold, color = tone, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
         if (sub != null) Text(sub, fontSize = Type.captionSm, color = c.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -166,13 +200,15 @@ fun <T> ChipRow(options: List<T>, selected: T, label: (T) -> String, onSelect: (
     Row(horizontalArrangement = Arrangement.spacedBy(Space.xs)) {
         options.forEach { option ->
             val active = option == selected
+            val fill = animatedColour(if (active) c.elevated else c.elevated.copy(alpha = 0f), 220)
+            val ink = animatedColour(if (active) c.textPrimary else c.textDim, 220)
             Box(Modifier.heightIn(min = Touch.min).clip(RoundedCornerShape(Radius.pill))
                 .pressClickable { if (!active) haptics.tick(); onSelect(option) }
                 .semantics { role = Role.Tab; contentDescription = label(option) + if (active) ", selected" else "" }
                 .padding(horizontal = Space.xs), contentAlignment = Alignment.Center) {
                 Text(label(option), fontSize = Type.caption, fontWeight = FontWeight.SemiBold, fontFamily = Mono,
-                    color = if (active) c.textPrimary else c.textDim,
-                    modifier = Modifier.clip(RoundedCornerShape(Radius.pill)).background(if (active) c.elevated else Color.Transparent)
+                    color = ink,
+                    modifier = Modifier.popWhen(active).clip(RoundedCornerShape(Radius.pill)).background(fill)
                         .padding(horizontal = Space.md, vertical = Space.xs))
             }
         }

@@ -1,5 +1,11 @@
 package com.eveningoutpost.dexdrip.modernhome.alerts
 
+import com.eveningoutpost.dexdrip.modernhome.rememberPulse
+import com.eveningoutpost.dexdrip.modernhome.pulseGlow
+import com.eveningoutpost.dexdrip.modernhome.popWhen
+import com.eveningoutpost.dexdrip.modernhome.animatedColour
+import com.eveningoutpost.dexdrip.glucomate.ui.anim.rememberHaptics
+import com.eveningoutpost.dexdrip.glucomate.ui.anim.pressClickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -60,6 +66,7 @@ fun SnoozeScreen(
 ) {
     val c = GlucoMateTheme.colors
     val ctx = LocalContext.current
+    val haptics = rememberHaptics()
     var offFor by remember { mutableStateOf<SnoozeType?>(null) }
     var confirmForever by remember { mutableStateOf<SnoozeType?>(null) }
 
@@ -72,7 +79,8 @@ fun SnoozeScreen(
                 active.isSnoozed -> "Snoozed"
                 else -> "Waiting to sound again"
             }
-            HomeCard(heading, color) {
+            // a sounding alarm breathes; a snoozed one is still
+            HomeCard(heading, color, Modifier.pulseGlow(color, rememberPulse(active.readyToAlarm), Radius.lg)) {
                 Text(active.name.ifBlank { if (active.above) "High alert" else "Low alert" }, fontSize = 20.sp,
                     fontWeight = FontWeight.SemiBold, color = c.textPrimary, modifier = Modifier.padding(horizontal = Space.lg))
                 if (!active.readyToAlarm) {
@@ -90,11 +98,11 @@ fun SnoozeScreen(
                 mutableIntStateOf(values[SnoozeActivity.getSnoozeLocation(active.defaultSnooze)])
             }
             // the button comes first so a sounding alarm can be snoozed with one tap
-            WideButton("Snooze for ${GlanceFormat.snoozeLabel(chosen)}", c.inRange, c.inRangeDim) { onSnooze(chosen) }
+            WideButton("Snooze for ${GlanceFormat.snoozeLabel(chosen)}", c.inRange, c.inRangeDim) { haptics.confirm(); onSnooze(chosen) }
             HomeCard("Snooze length") {
                 FlowRow(Modifier.fillMaxWidth().padding(horizontal = Space.lg, vertical = Space.xs),
                     horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
-                    values.forEach { m -> SnoozeChip(GlanceFormat.snoozeLabel(m), m == chosen) { chosen = m } }
+                    values.forEach { m -> SnoozeChip(GlanceFormat.snoozeLabel(m), m == chosen) { haptics.tick(); chosen = m } }
                 }
             }
         } else if (!state.allOff && !(state.lowOff && state.highOff)) {
@@ -136,14 +144,14 @@ fun SnoozeScreen(
             onPick = { i ->
                 offFor = null
                 if (i == values.size) confirmForever = type
-                else onTurnOff(type, values[i].toLong())
+                else { haptics.confirm(); onTurnOff(type, values[i].toLong()) }
             },
             onDismiss = { offFor = null })
     }
     confirmForever?.let { type ->
         ConfirmDialog(ctx.getString(R.string.not_recommended), ctx.getString(R.string.confirm_indefinite_snooze_message),
             confirmLabel = "Turn off", confirmColor = c.low,
-            onConfirm = { confirmForever = null; onTurnOff(type, SnoozeActivity.infiniteSnoozeValueInMinutes) },
+            onConfirm = { confirmForever = null; haptics.confirm(); onTurnOff(type, SnoozeActivity.infiniteSnoozeValueInMinutes) },
             onDismiss = { confirmForever = null })
     }
 }
@@ -173,13 +181,16 @@ private fun OffRow(label: String, offText: String?, onOff: () -> Unit, onOn: () 
 @Composable
 private fun SnoozeChip(label: String, selected: Boolean, onClick: () -> Unit) {
     val c = GlucoMateTheme.colors
-    Box(Modifier.heightIn(min = Touch.min).clip(RoundedCornerShape(Radius.pill))
-        .background(if (selected) c.inRangeDim else c.elevated)
-        .border(1.dp, if (selected) c.inRange else c.border, RoundedCornerShape(Radius.pill))
-        .clickable(onClick = onClick)
+    val fill = animatedColour(if (selected) c.inRangeDim else c.elevated, 200)
+    val edge = animatedColour(if (selected) c.inRange else c.border, 200)
+    val ink = animatedColour(if (selected) c.inRange else c.textPrimary, 200)
+    Box(Modifier.heightIn(min = Touch.min).popWhen(selected).clip(RoundedCornerShape(Radius.pill))
+        .background(fill)
+        .border(1.dp, edge, RoundedCornerShape(Radius.pill))
+        .pressClickable(onClick = onClick)
         .semantics { role = Role.RadioButton; contentDescription = label + if (selected) ", selected" else "" }
         .padding(horizontal = Space.md), contentAlignment = Alignment.Center) {
         Text(label, fontSize = Type.bodySm, fontWeight = FontWeight.SemiBold,
-            color = if (selected) c.inRange else c.textPrimary)
+            color = ink)
     }
 }

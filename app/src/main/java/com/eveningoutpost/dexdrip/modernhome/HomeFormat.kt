@@ -159,4 +159,41 @@ object HomeFormat {
     }
 
     private const val MINUTE = 60_000L
+
+    // ----- motion -----
+
+    /** Which way a new reading moved: 1 up, -1 down, 0 the same. Decides the slide direction. */
+    fun direction(oldMgdl: Double, newMgdl: Double): Int = when {
+        newMgdl > oldMgdl -> 1
+        newMgdl < oldMgdl -> -1
+        else -> 0
+    }
+
+    /** A trend arrow drawn as one glyph turned to its angle: 0° points right, positive is clockwise. */
+    data class ArrowTurn(val glyph: String, val degrees: Float)
+
+    /** xDrip's trend arrows as one turning arrow (single or double); null for anything else. */
+    fun arrowTurn(arrow: String): ArrowTurn? = when (arrow.trim()) {
+        "\u21C8" -> ArrowTurn("\u21C9", -90f) // ⇈ double up
+        "\u2191" -> ArrowTurn("\u2192", -90f) // ↑
+        "\u2197" -> ArrowTurn("\u2192", -45f) // ↗
+        "\u2192" -> ArrowTurn("\u2192", 0f)   // →
+        "\u2198" -> ArrowTurn("\u2192", 45f)  // ↘
+        "\u2193" -> ArrowTurn("\u2192", 90f)  // ↓
+        "\u21CA" -> ArrowTurn("\u21C9", 90f)  // ⇊ double down
+        else -> null
+    }
+
+    /** Index of the time in [times] (oldest first) nearest to [t], or null if there are none. */
+    fun nearestIndex(times: List<Long>, t: Long): Int? {
+        if (times.isEmpty()) return null
+        var lo = 0
+        var hi = times.size - 1
+        while (lo < hi) {
+            val mid = (lo + hi) / 2
+            if (times[mid] < t) lo = mid + 1 else hi = mid
+        }
+        // lo is the first time >= t (or the last); the one before may be nearer
+        return if (lo > 0 && t - times[lo - 1] <= times[lo] - t) lo - 1 else lo
+    }
 }
