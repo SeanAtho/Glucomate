@@ -169,12 +169,12 @@ fun TodayQuickActions(snapshot: HomeSnapshot, onLog: () -> Unit, onOpen: (Intent
         .background(Brush.verticalGradient(0f to c.background.copy(alpha = 0f), 0.35f to c.background, 1f to c.background))
         .padding(start = Space.lg, end = Space.lg, top = Space.lg, bottom = Space.xs),
         horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
-        ActionButton("Log food", c.food, c.foodDim, Modifier.weight(1f), maxLines = 1, onClick = onLog)
+        QuickActionButton("Log food", c.food, c.foodDim, Modifier.weight(1f), onClick = onLog)
         val calibrate = snapshot.sensorActions.firstOrNull { it.enabled && HomeFormat.isCalibration(it.targetClass) }
         if (calibrate != null) {
-            ActionButton("Calibrate", c.sync, c.syncDim, Modifier.weight(1f), maxLines = 1) { onOpen(calibrate.intent!!) }
+            QuickActionButton("Calibrate", c.sync, c.syncDim, Modifier.weight(1f)) { onOpen(calibrate.intent!!) }
         }
-        ActionButton("Snooze", c.high, c.highDim, Modifier.weight(1f), maxLines = 1, onClick = onSnooze)
+        QuickActionButton("Snooze", c.high, c.highDim, Modifier.weight(1f), onClick = onSnooze)
     }
 }
 

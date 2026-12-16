@@ -184,7 +184,16 @@ fun Tile(label: String, value: String, color: Color, sub: String? = null, modifi
 
 /** A large pill button for the main actions, sized for one-handed use. */
 @Composable
-fun ActionButton(label: String, color: Color, dim: Color, modifier: Modifier = Modifier, maxLines: Int = 2, onClick: () -> Unit) {
+fun ActionButton(label: String, color: Color, dim: Color, modifier: Modifier = Modifier, onClick: () -> Unit) =
+    ActionButtonLines(label, color, dim, modifier, 2, onClick)
+
+/** As [ActionButton], with a one-line label (the docked quick actions). */
+@Composable
+fun QuickActionButton(label: String, color: Color, dim: Color, modifier: Modifier = Modifier, onClick: () -> Unit) =
+    ActionButtonLines(label, color, dim, modifier, 1, onClick)
+
+@Composable
+private fun ActionButtonLines(label: String, color: Color, dim: Color, modifier: Modifier, maxLines: Int, onClick: () -> Unit) {
     val haptics = rememberHaptics()
     Box(modifier.heightIn(min = Touch.row).clip(RoundedCornerShape(Radius.md)).background(dim)
         .border(1.dp, color.copy(alpha = 0.35f), RoundedCornerShape(Radius.md))
