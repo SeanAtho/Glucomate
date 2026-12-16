@@ -1,5 +1,8 @@
 package com.eveningoutpost.dexdrip.modernhome
 
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
@@ -60,6 +63,7 @@ import com.eveningoutpost.dexdrip.glucomate.ui.theme.Type
  * are readable in under two seconds; then what's on board, the sensor, the recent curve, and
  * the day's main actions near the bottom where a thumb reaches.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TodayTab(
     snapshot: HomeSnapshot?,
@@ -131,27 +135,46 @@ fun TodayTab(
         // Recent curve
         HomeCard(modifier = Modifier.enterOnce(3)) {
             Row(Modifier.fillMaxWidth().padding(start = Space.lg, end = Space.sm), verticalAlignment = Alignment.CenterVertically) {
-                Text("LAST $hours HOURS", fontSize = Type.eyebrow, fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp, color = c.textDim,
-                    modifier = Modifier.weight(1f).semantics { heading() })
+                // the chips show the span, so the label stays short and on one line
+                Text("HISTORY", fontSize = Type.eyebrow, fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp, color = c.textDim,
+                    maxLines = 1, softWrap = false,
+                    modifier = Modifier.weight(1f).semantics { heading(); contentDescription = "Glucose history, last $hours hours" })
                 ChipRow(listOf(3, 6, 12, 24), hours, { "${it}h" }) { hours = it }
             }
             GlucoseChart(snapshot.chart, treatments, hours, snapshot, Modifier.padding(horizontal = Space.sm))
             val tir = HomeFormat.timeInRangePercent(snapshot.chart.map { it.mgdl }, snapshot.lowMgdl, snapshot.highMgdl)
-            Text(
-                (if (tir != null) "In range, last 24 h: $tir%   ·   " else "") +
-                        "Target ${snapshot.format(snapshot.lowMgdl)}–${snapshot.format(snapshot.highMgdl)} ${snapshot.unitLabel}",
-                fontSize = Type.caption, color = c.textSecondary, modifier = Modifier.padding(horizontal = Space.lg, vertical = Space.xs))
-        }
-
-        // The day's main actions, within thumb reach
-        Row(Modifier.enterOnce(4), horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
-            ActionButton("Log food & dose", c.food, c.foodDim, Modifier.weight(1f), onLog)
-            val calibrate = snapshot.sensorActions.firstOrNull { it.enabled && HomeFormat.isCalibration(it.targetClass) }
-            if (calibrate != null) {
-                ActionButton(calibrate.label, c.sync, c.syncDim, Modifier.weight(1f)) { onOpen(calibrate.intent!!) }
+            // two parts that each stay on one line; on a narrow screen the target moves under the percentage
+            FlowRow(Modifier.fillMaxWidth().padding(horizontal = Space.lg, vertical = Space.xs),
+                horizontalArrangement = Arrangement.SpaceBetween, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                if (tir != null) {
+                    Text("$tir% in range (24 h)", fontSize = Type.caption, color = c.textSecondary, maxLines = 1, softWrap = false)
+                }
+                Text(HomeFormat.targetText(snapshot.format(snapshot.lowMgdl), snapshot.format(snapshot.highMgdl), snapshot.unitLabel),
+                    fontSize = Type.caption, color = c.textSecondary, maxLines = 1, softWrap = false)
             }
-            ActionButton("Snooze alerts", c.high, c.highDim, Modifier.weight(1f), onSnooze)
         }
+    }
+}
+
+/**
+ * Today's main actions, kept just above the tab bar so they're always within reach without
+ * scrolling. Short one-line labels; Calibrate only when the sensor can take one now.
+ */
+@Composable
+fun TodayQuickActions(snapshot: HomeSnapshot, onLog: () -> Unit, onOpen: (Intent) -> Unit, onSnooze: () -> Unit,
+                      modifier: Modifier = Modifier) {
+    val c = GlucoMateTheme.colors
+    // fades the content scrolling underneath into the background instead of a hard edge
+    Row(modifier.fillMaxWidth()
+        .background(Brush.verticalGradient(0f to c.background.copy(alpha = 0f), 0.35f to c.background, 1f to c.background))
+        .padding(start = Space.lg, end = Space.lg, top = Space.lg, bottom = Space.xs),
+        horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
+        ActionButton("Log food", c.food, c.foodDim, Modifier.weight(1f), maxLines = 1, onClick = onLog)
+        val calibrate = snapshot.sensorActions.firstOrNull { it.enabled && HomeFormat.isCalibration(it.targetClass) }
+        if (calibrate != null) {
+            ActionButton("Calibrate", c.sync, c.syncDim, Modifier.weight(1f), maxLines = 1) { onOpen(calibrate.intent!!) }
+        }
+        ActionButton("Snooze", c.high, c.highDim, Modifier.weight(1f), maxLines = 1, onClick = onSnooze)
     }
 }
 

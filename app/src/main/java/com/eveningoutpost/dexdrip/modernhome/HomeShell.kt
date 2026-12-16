@@ -153,7 +153,9 @@ fun HomeShell(homeVm: HomeViewModel, gmVm: GlucoMateViewModel, actions: HomeActi
                     tab == HomeTab.MORE && dosingSettings -> Box(Modifier.padding(bottom = gmExtra)) { DosingSettings(gmVm) }
                     tab == HomeTab.LOG -> Box(Modifier.padding(bottom = gmExtra)) { LogTab(gmVm, logPage, { logPage = it }, actions.quickEntry) }
                     else -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-                        .padding(horizontal = Space.lg).padding(bottom = 78.dp + bottom + Space.lg)) {
+                        .padding(horizontal = Space.lg)
+                        // Today also leaves room for its quick actions, which sit above the tab bar
+                        .padding(bottom = 78.dp + bottom + Space.lg + if (tab == HomeTab.TODAY) QUICK_ACTIONS_HEIGHT else 0.dp)) {
                         when (tab) {
                             HomeTab.TODAY -> TodayTab(snapshot, iob, injections, hypoTimer,
                                 onLog = { logPage = LogPage.FOOD; selectTab(HomeTab.LOG) },
@@ -176,6 +178,18 @@ fun HomeShell(homeVm: HomeViewModel, gmVm: GlucoMateViewModel, actions: HomeActi
                     }
                 }
                 }
+            }
+        }
+        // Today's quick actions stay in reach just above the tab bar, whatever is scrolled
+        val dockSnapshot = snapshot
+        AnimatedVisibility(tab == HomeTab.TODAY && !dosingSettings && dockSnapshot != null,
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 78.dp + bottom),
+            enter = if (reduceMotion()) EnterTransition.None else fadeIn(tween(HomeMotion.TAB_IN)),
+            exit = if (reduceMotion()) ExitTransition.None else fadeOut(tween(HomeMotion.TAB_OUT))) {
+            dockSnapshot?.let {
+                TodayQuickActions(it,
+                    onLog = { logPage = LogPage.FOOD; selectTab(HomeTab.LOG) },
+                    onOpen = actions.open, onSnooze = actions.snooze)
             }
         }
         BottomBar(tab, bottom, Modifier.align(Alignment.BottomCenter)) {
@@ -268,3 +282,6 @@ private fun pageTransition(rm: Boolean, from: Page, to: Page): ContentTransform 
     }
     return slideThrough(rm, dir)
 }
+
+/** Space the Today tab leaves at the bottom for its quick actions (buttons plus the fade above them). */
+private val QUICK_ACTIONS_HEIGHT = 76.dp

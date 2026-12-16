@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -183,13 +184,14 @@ fun Tile(label: String, value: String, color: Color, sub: String? = null, modifi
 
 /** A large pill button for the main actions, sized for one-handed use. */
 @Composable
-fun ActionButton(label: String, color: Color, dim: Color, modifier: Modifier = Modifier, onClick: () -> Unit) {
+fun ActionButton(label: String, color: Color, dim: Color, modifier: Modifier = Modifier, maxLines: Int = 2, onClick: () -> Unit) {
     val haptics = rememberHaptics()
     Box(modifier.heightIn(min = Touch.row).clip(RoundedCornerShape(Radius.md)).background(dim)
         .border(1.dp, color.copy(alpha = 0.35f), RoundedCornerShape(Radius.md))
         .pressClickable { haptics.tick(); onClick() }.semantics { role = Role.Button }
         .padding(horizontal = Space.md, vertical = Space.sm), contentAlignment = Alignment.Center) {
-        Text(label, fontSize = Type.body, fontWeight = FontWeight.SemiBold, color = color, maxLines = 2)
+        Text(label, fontSize = Type.body, fontWeight = FontWeight.SemiBold, color = color, maxLines = maxLines,
+            overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
     }
 }
 

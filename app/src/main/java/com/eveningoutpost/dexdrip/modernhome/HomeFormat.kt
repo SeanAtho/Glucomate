@@ -120,6 +120,11 @@ object HomeFormat {
         "Buggy handset" to "Phone workaround",
     )
 
+    // Values from the status page that are too long for a row, in plainer words.
+    private val COLLECTOR_VALUES = mapOf(
+        "Turn Sound On!" to "Needed to notice the pairing request",
+    )
+
     /**
      * Picks the connection lines from xDrip's Dexcom status page (name, value, level), in the
      * page's order. The connection step is only shown when xDrip flags it (repeated errors).
@@ -128,7 +133,7 @@ object HomeFormat {
         items.mapNotNull { (name, value, level) ->
             val label = COLLECTOR_LABELS[name.trim()] ?: return@mapNotNull null
             if (name.trim() == "Brain State" && level == Level.NORMAL) return@mapNotNull null
-            StatusLine(label, value.trim(), level)
+            StatusLine(label, COLLECTOR_VALUES[name.trim()] ?: value.trim(), level)
         }
 
     /**
@@ -159,6 +164,10 @@ object HomeFormat {
     }
 
     private const val MINUTE = 60_000L
+
+    /** "Target 3.9–10.0 mmol/L", with no line break possible inside the unit or the range. */
+    fun targetText(low: String, high: String, unit: String): String =
+        "Target $low\u2013$high\u00A0" + unit.replace("/", "\u2060/\u2060")
 
     // ----- motion -----
 

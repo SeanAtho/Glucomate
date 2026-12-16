@@ -142,4 +142,22 @@ class HomeFormatTest {
         assertFalse(HomeFormat.isCalibration("StopSensor"))
         assertFalse(HomeFormat.isCalibration(null))
     }
+
+    @Test
+    fun `the sound warning is short enough for one row`() {
+        val line = HomeFormat.collectorLines(listOf(Triple("Turn Sound On!",
+            "You will not hear pairing request with volume set low or do not disturb enabled!", Level.CRITICAL))).single()
+        assertEquals("Turn sound on", line.label)
+        assertTrue(line.value.length <= 40)
+        assertEquals(Level.CRITICAL, line.level)
+    }
+
+    @Test
+    fun `the target range never breaks inside the unit or the numbers`() {
+        val text = HomeFormat.targetText("3.9", "10.0", "mmol/L")
+        // only the space after "Target" may break
+        assertEquals(1, text.count { it == ' ' })
+        assertTrue(text.startsWith("Target 3.9"))
+        assertTrue(text.replace("\u2060", "").endsWith("10.0\u00A0mmol/L"))
+    }
 }
