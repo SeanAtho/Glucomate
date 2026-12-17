@@ -978,20 +978,14 @@
             android:label="@string/fork_app_label"
             android:theme="@style/Theme.GlucoMate" />
 
-        <!-- Fork: GlucoMate's screens, with their own launcher icon -->
+        <!-- Fork: GlucoMate's screens. Part of xDrip, not a second app: no launcher icon of its
+             own and no separate task, so it doesn't show as another app in the drawer or in
+             recent apps. Opened from the new home's Log tab and from classic xDrip's menu. -->
         <activity
             android:name=".glucomate.GlucoMateActivity"
-            android:exported="true"
-            android:icon="@mipmap/gm_ic_launcher"
+            android:exported="false"
             android:label="@string/glucomate_app_name"
-            android:roundIcon="@mipmap/gm_ic_launcher"
-            android:taskAffinity="${applicationId}.glucomate"
-            android:theme="@style/Theme.GlucoMate">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:theme="@style/Theme.GlucoMate" />
     </application>
 
 </manifest>
