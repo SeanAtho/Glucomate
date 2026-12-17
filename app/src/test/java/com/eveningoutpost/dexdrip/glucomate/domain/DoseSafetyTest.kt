@@ -4,7 +4,6 @@ import com.eveningoutpost.dexdrip.glucomate.data.XdripSource
 import com.eveningoutpost.dexdrip.glucomate.data.model.Injection
 import com.eveningoutpost.dexdrip.glucomate.data.model.UserSettings
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -89,20 +88,53 @@ class DoseSafetyTest {
         assertNull(ManualBg.parse(""))
     }
 
-    @Test fun `a slipped decimal is caught against a fresh sensor reading`() {
+    @Test fun `a slipped decimal needs a second tap`() {
         // "25" typed meaning 2.5, with the sensor reading 2.6
         assertNull(ManualBg.parse("25", 2.6))
         assertTrue(ManualBg.problem("25", 2.6)!!.contains("check the number"))
+        assertEquals(25.0, ManualBg.parse("25", 2.6, confirmed = true)!!, 0.0001)
+        // with no sensor reading, a whole number of 10 or more still asks
+        assertNull(ManualBg.parse("25", null))
+        assertTrue(ManualBg.problem("25", null)!!.contains("2.5"))
+        assertEquals(25.0, ManualBg.parse("25", null, confirmed = true)!!, 0.0001)
+        // a value written with its decimal point is taken as meant
+        assertEquals(12.0, ManualBg.parse("12.0", null)!!, 0.0001)
         // a normal fingerstick-versus-sensor difference is fine
         assertEquals(8.1, ManualBg.parse("8.1", 6.4)!!, 0.0001)
-        // with no fresh sensor reading there is nothing to compare against
-        assertEquals(25.0, ManualBg.parse("25", null)!!, 0.0001)
     }
 
-    @Test fun `only a sensor reading under 15 minutes old is used for the check`() {
+    @Test fun `impossible manual values can't be confirmed into use`() {
+        assertNull(ManualBg.parse("120", null, confirmed = true))
+        assertNull(ManualBg.parse("abc", null, confirmed = true))
+    }
+
+    @Test fun `only a recent sensor reading is used for the check`() {
         val t = 1_000_000_000L
         assertEquals(6.0, ManualBg.freshSensor(6.0, t - 5 * 60_000L, t)!!, 0.0)
+        assertEquals(6.0, ManualBg.freshSensor(6.0, t + 3 * 60_000L, t)!!, 0.0) // slightly ahead is fine
         assertNull(ManualBg.freshSensor(6.0, t - 20 * 60_000L, t))
         assertNull(ManualBg.freshSensor(null, t, t))
+    }
+
+    // ----- merging the treatment queries -----
+
+    private fun row(id: Long, minutesAgo: Long, insulin: Double = 0.0, carbs: Double = 0.0) =
+        XdripSource.TreatmentRow(id, "u$id", now - minutesAgo * 60_000L, insulin, carbs, null)
+
+    @Test fun `a flood of other entries can't hide a recent bolus`() {
+        // 2,000 future-dated notes fill the general list; the bolus comes from the insulin query
+        val flood = (1..2000L).map { XdripSource.TreatmentRow(10_000 + it, "f$it", now + 4 * 60_000L, 0.0, 0.0, "x") }
+        val bolus = row(1, 60, insulin = 6.0)
+        val merged = XdripSource.mergeTreatments(listOf(bolus), flood)
+        assertEquals(1, merged.size)
+        assertEquals(6.0, merged.single().units, 0.0)
+        assertTrue(IOBCalculator.calculateIOB(merged, 4.0) > 4.0)
+    }
+
+    @Test fun `a row in both queries appears once`() {
+        val bolus = row(7, 30, insulin = 3.0, carbs = 40.0)
+        val merged = XdripSource.mergeTreatments(listOf(bolus), listOf(bolus, row(8, 90, carbs = 20.0)))
+        assertEquals(2, merged.size)
+        assertEquals(3.0, merged.first().units, 0.0)   // newest first
     }
 }

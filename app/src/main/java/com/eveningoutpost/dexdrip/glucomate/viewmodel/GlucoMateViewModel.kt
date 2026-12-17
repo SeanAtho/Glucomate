@@ -148,11 +148,14 @@ class GlucoMateViewModel(app: Application) : AndroidViewModel(app) {
     private val _manualBG = MutableStateFlow(""); val manualBG = _manualBG.asStateFlow()
     private val _doseConfirmed = MutableStateFlow(false); val doseConfirmed = _doseConfirmed.asStateFlow()
     private val _doseLogged = MutableStateFlow(false); val doseLogged = _doseLogged.asStateFlow()
-    fun setManualBG(value: String) { _manualBG.value = value; _doseConfirmed.value = false; _doseLogged.value = false }
+    // Fork (SEC-008): a manual BG that looks like a slip is used only after "Use it anyway"
+    private val _manualBGConfirmed = MutableStateFlow(false); val manualBGConfirmed = _manualBGConfirmed.asStateFlow()
+    fun confirmManualBG() { _manualBGConfirmed.value = true }
+    fun setManualBG(value: String) { _manualBG.value = value; _manualBGConfirmed.value = false; _doseConfirmed.value = false; _doseLogged.value = false }
     fun confirmDose() { _doseConfirmed.value = true }
-    private val doseInputs = combine(currentMealCarbs, latestReading, _manualBG) { carbs, reading, manual -> Triple(carbs, reading, manual) }
+    private val doseInputs = combine(currentMealCarbs, latestReading, _manualBG, _manualBGConfirmed) { carbs, reading, manual, ok -> Triple(carbs, reading, manual to ok) }
     private val doseContext = combine(injections, _settings, _now) { inj, cfg, now -> Triple(inj, cfg, now) }
-    val doseResult: StateFlow<DoseCalculator.DoseResult?> = combine(doseInputs, doseContext) { (carbs, reading, manual), (inj, cfg, _) -> val manualBg = com.eveningoutpost.dexdrip.glucomate.domain.ManualBg.parse(manual, com.eveningoutpost.dexdrip.glucomate.domain.ManualBg.freshSensor(reading?.valueMmol, reading?.timestamp)); if (manual.isNotBlank() && manualBg == null) return@combine null; val isManual = manualBg != null; val bg = manualBg ?: reading?.valueMmol ?: 0.0; val rate = if (isManual) 0.0 else reading?.slope ?: 0.0; val age = if (isManual) 0 else reading?.let { ((System.currentTimeMillis() - it.timestamp) / 60000).toInt() } ?: 999; if (bg <= 0) null else DoseCalculator.calculate(carbs, bg, rate, inj, age, cfg) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(1000), null)
+    val doseResult: StateFlow<DoseCalculator.DoseResult?> = combine(doseInputs, doseContext) { (carbs, reading, manualAndOk), (inj, cfg, _) -> val (manual, manualOk) = manualAndOk; val manualBg = com.eveningoutpost.dexdrip.glucomate.domain.ManualBg.parse(manual, com.eveningoutpost.dexdrip.glucomate.domain.ManualBg.freshSensor(reading?.valueMmol, reading?.timestamp), manualOk); if (manual.isNotBlank() && manualBg == null) return@combine null; val isManual = manualBg != null; val bg = manualBg ?: reading?.valueMmol ?: 0.0; val rate = if (isManual) 0.0 else reading?.slope ?: 0.0; val age = if (isManual) 0 else reading?.let { ((System.currentTimeMillis() - it.timestamp) / 60000).toInt() } ?: 999; if (bg <= 0) null else DoseCalculator.calculate(carbs, bg, rate, inj, age, cfg) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(1000), null)
     fun recordInjection(units: Double, carbs: Int, note: String) {
         val ts = System.currentTimeMillis()
         // Only log carbs not already sent for this meal (e.g. via "Log carbs only"),

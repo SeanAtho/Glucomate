@@ -250,6 +250,14 @@ public class Treatments extends Model {
     }
 
     public static synchronized Treatments create(final double carbs, final double insulinSum, final List<InsulinInjection> insulin, long timestamp, String suggested_uuid) {
+        // Fork (security review SEC-001): this is also reached from other apps (the Broadcast
+        // Service API) and Nightscout downloads; negative or impossible insulin is never real
+        // and would lower insulin-on-board. Negative carbs stay allowed (AndroidAPS corrections).
+        if (insulinSum < 0 || insulinSum > MAX_PLAUSIBLE_INSULIN || Double.isNaN(insulinSum) || Double.isInfinite(insulinSum)
+                || carbs > MAX_PLAUSIBLE_CARBS || Double.isNaN(carbs) || Double.isInfinite(carbs)) {
+            UserError.Log.e(TAG, "Refusing to create a treatment with impossible insulin or carbs");
+            return null;
+        }
         final long future_seconds = (timestamp - JoH.tsl()) / 1000;
         // if treatment more than 1 hour in the future
         if (future_seconds > (60 * 60)) {
@@ -712,13 +720,11 @@ public class Treatments extends Model {
                 Log.e(TAG, "Invalid treatment timestamp or 0 or less");
                 return false;
             }
-            // Fork (security review SEC-001): negative insulin or carbs have no real meaning, and
-            // negative insulin would lower insulin-on-board and raise dose suggestions.
             // Fork (security review SEC-001): negative insulin has no real meaning and would lower
             // insulin-on-board; absurd sizes are never real. Checked before the duplicate merge
             // below, which could otherwise attach such values to an existing treatment.
             // (Negative carbs stay allowed: AndroidAPS uses them to correct an over-entry.)
-            if (mytreatment.insulin < 0 || mytreatment.insulin > 100 || mytreatment.carbs > 1000
+            if (mytreatment.insulin < 0 || mytreatment.insulin > MAX_PLAUSIBLE_INSULIN || mytreatment.carbs > MAX_PLAUSIBLE_CARBS
                     || Double.isNaN(mytreatment.insulin) || Double.isNaN(mytreatment.carbs)
                     || Double.isInfinite(mytreatment.insulin) || Double.isInfinite(mytreatment.carbs)) {
                 Log.e(TAG, "Rejecting treatment with negative, invalid or impossible insulin or carbs");
@@ -825,6 +831,10 @@ public class Treatments extends Model {
                 .limit(number)
                 .execute();
     }
+
+    /** Fork (security review SEC-001): no single real bolus or meal is larger than these. */
+    public static final double MAX_PLAUSIBLE_INSULIN = TreatmentLimits.MAX_INSULIN;
+    public static final double MAX_PLAUSIBLE_CARBS = TreatmentLimits.MAX_CARBS;
 
     /**
      * Fork (security review SEC-002): insulin doses between {@code minUnits} and {@code maxUnits}

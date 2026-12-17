@@ -4,6 +4,7 @@ import com.eveningoutpost.dexdrip.glucomate.data.model.GlucoseReading
 import com.eveningoutpost.dexdrip.glucomate.data.model.Injection
 import com.eveningoutpost.dexdrip.glucomate.data.model.MealEntry
 import com.eveningoutpost.dexdrip.models.BgReading
+import com.eveningoutpost.dexdrip.models.TreatmentLimits
 import com.eveningoutpost.dexdrip.models.Treatments
 
 /**
@@ -25,13 +26,8 @@ object XdripSource {
     private const val MGDL_PER_MMOL = 18.018
     private const val MAX_FUTURE_MS = 5 * 60_000L          // XdripReceiver rejected readings > 5 min ahead
     private const val MAX_TREATMENTS = 2_000
-    private const val MAX_PLAUSIBLE_UNITS = 100.0   // no single bolus is larger
-    private const val MAX_PLAUSIBLE_CARBS = 1_000.0 // matches the foods import limit
-    private const val INSULIN_WINDOW_MS = 24 * 3_600_000L // longer than any insulin action time
-    // Smallest dose that counts towards insulin-on-board in the dedicated query (a pump's step).
-    // 2,000 doses at least this size inside the insulin window add up to far more than the
-    // 20 u max-IOB block, so flooding that query blocks dosing rather than hiding insulin.
-    private const val MIN_COUNTED_UNITS = 0.05
+    private const val INSULIN_WINDOW_MS = 24 * 3_600_000L // longer than any insulin action time (8 h max)
+    private const val MIN_COUNTED_UNITS = 0.05             // a pump's smallest step; 2,000 of them make 100 u
     private const val MAX_READINGS = 30_000                // 90 days of 5-minute readings is 25,920
 
     /** The newest reading, or null when there is none or it fails GlucoMate's validation. */
@@ -62,14 +58,33 @@ object XdripSource {
      * A carbs-only treatment becomes a 0-unit injection with carbs, as GlucoMate logged them.
      */
     fun injectionsSince(since: Long): List<Injection> {
-        // Fork (security review SEC-001, SEC-002): insulin and carbs are judged separately, so an
-        // absurd carb value on a real bolus can't hide its insulin; and every real insulin dose of
-        // the last day comes from its own query (filtered in SQL), so a flood of other entries
-        // can't push a recent bolus out of the row limit.
-        val all = treatmentsSince(since) + Treatments.recentInsulin(
-            maxOf(since, System.currentTimeMillis() - INSULIN_WINDOW_MS),
-            System.currentTimeMillis() + MAX_FUTURE_MS, MIN_COUNTED_UNITS, MAX_PLAUSIBLE_UNITS, MAX_TREATMENTS).orEmpty()
-        return all.distinctBy { it.uuid ?: "xdrip-${it.timestamp}" }
+        val now = System.currentTimeMillis()
+        // Fork (security review SEC-002): every real insulin dose of the last day comes from its
+        // own query, filtered in SQL and ending *now*. Doses dated in the future count nothing
+        // towards insulin-on-board, so a query reaching ahead could be filled with them; and the
+        // 2,000 rows that could push a dose out of this query are all newer than it, so together
+        // they would count at least as much insulin as any real dose (100 u at most) they hide.
+        val insulin = Treatments.recentInsulin(maxOf(since, now - INSULIN_WINDOW_MS), now,
+            MIN_COUNTED_UNITS, TreatmentLimits.MAX_INSULIN, MAX_TREATMENTS).orEmpty()
+        val general = Treatments.newestFirst(MAX_TREATMENTS, since, now + MAX_FUTURE_MS).orEmpty()
+        return mergeTreatments(insulin.map(::row), general.map(::row))
+    }
+
+    /** What GlucoMate needs from a treatment row. */
+    data class TreatmentRow(val rowId: Long?, val uuid: String?, val timestamp: Long,
+                            val insulin: Double, val carbs: Double, val notes: String?)
+
+    private fun row(t: Treatments) = TreatmentRow(t.id, t.uuid, t.timestamp, t.insulin, t.carbs, t.notes)
+
+    /**
+     * Fork (security review SEC-001, SEC-002): the dedicated insulin rows and the general list,
+     * merged by database row (the insulin rows win if both hold one), newest first. Insulin and
+     * carbs are judged separately, so an absurd carb value on a real bolus can't hide its insulin.
+     */
+    @JvmStatic
+    fun mergeTreatments(insulinRows: List<TreatmentRow>, generalRows: List<TreatmentRow>): List<Injection> =
+        (insulinRows + generalRows)
+            .distinctBy { it.rowId ?: (it.uuid ?: "xdrip-${it.timestamp}") }
             .mapNotNull { t ->
                 val units = plausibleUnits(t.insulin)
                 val carbs = plausibleCarbs(t.carbs)
@@ -84,7 +99,6 @@ object XdripSource {
                 )
             }
             .sortedByDescending { it.timestamp }
-    }
 
     /** Every carb treatment since [since], newest first, as GlucoMate meals. */
     fun mealsSince(since: Long): List<MealEntry> =
@@ -118,12 +132,12 @@ object XdripSource {
     /** Insulin GlucoMate counts from a treatment: 0 unless finite and within (0, 100] units. */
     @JvmStatic
     fun plausibleUnits(insulin: Double): Double =
-        if (insulin.isFinite() && insulin > 0 && insulin <= MAX_PLAUSIBLE_UNITS) insulin else 0.0
+        if (insulin.isFinite() && insulin > 0 && insulin <= TreatmentLimits.MAX_INSULIN) insulin else 0.0
 
     /** Carbs GlucoMate counts from a treatment: 0 unless finite and within (0, 1000] g. */
     @JvmStatic
     fun plausibleCarbs(carbs: Double): Double =
-        if (carbs.isFinite() && carbs > 0 && carbs <= MAX_PLAUSIBLE_CARBS) carbs else 0.0
+        if (carbs.isFinite() && carbs > 0 && carbs <= TreatmentLimits.MAX_CARBS) carbs else 0.0
 
     /** XdripReceiver's conversion and validation, applied to a reading from xDrip's database. */
     private fun toReading(bg: BgReading, slopeMgdlPerMs: Double): GlucoseReading? {

@@ -1,4 +1,5 @@
 package com.eveningoutpost.dexdrip.glucomate.ui.screens.dose
+import androidx.compose.material3.TextButton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -35,10 +36,11 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 @Composable
-fun DoseScreen(latestReading: GlucoseReading?, doseResult: DoseCalculator.DoseResult?, injections: List<Injection>, iob: Double, totalCarbs: Int, mealItemCount: Int, manualBG: String, doseConfirmed: Boolean, doseLogged: Boolean, correctionOnly: Boolean = false, settings: UserSettings, onManualBGChange: (String) -> Unit, onConfirmDose: () -> Unit, onRecordInjection: (Double, Int, String) -> Unit, onClearCorrectionOnly: () -> Unit = {}, onNavigateToFood: () -> Unit = {}, onStartNewMeal: () -> Unit = {}) {
+fun DoseScreen(latestReading: GlucoseReading?, doseResult: DoseCalculator.DoseResult?, injections: List<Injection>, iob: Double, totalCarbs: Int, mealItemCount: Int, manualBG: String, doseConfirmed: Boolean, doseLogged: Boolean, correctionOnly: Boolean = false, settings: UserSettings, onManualBGChange: (String) -> Unit, onConfirmDose: () -> Unit, onRecordInjection: (Double, Int, String) -> Unit, onClearCorrectionOnly: () -> Unit = {}, onNavigateToFood: () -> Unit = {}, onStartNewMeal: () -> Unit = {},
+               manualConfirmed: Boolean = false, onConfirmManual: () -> Unit = {}) {
     val c = GlucoMateTheme.colors; val haptics = rememberHaptics(); val scroll = rememberScrollState(); val timeFmt = remember { SimpleDateFormat("h:mm a", Locale("en", "AU")) }
     val freshSensor = com.eveningoutpost.dexdrip.glucomate.domain.ManualBg.freshSensor(latestReading?.valueMmol, latestReading?.timestamp)
-    val manualBGValue = com.eveningoutpost.dexdrip.glucomate.domain.ManualBg.parse(manualBG, freshSensor); val bg = manualBGValue ?: latestReading?.valueMmol ?: 0.0
+    val manualBGValue = com.eveningoutpost.dexdrip.glucomate.domain.ManualBg.parse(manualBG, freshSensor, manualConfirmed); val bg = manualBGValue ?: latestReading?.valueMmol ?: 0.0
     val bgColor = if (bg > 0) c.forGlucose(bg) else c.textDim; val slopeName = latestReading?.let { SlopeName.fromString(it.slopeName) } ?: SlopeName.Flat
     val isManualEntry = manualBGValue != null; val safety = doseResult?.safety; val rm = reduceMotion()
 
@@ -68,8 +70,18 @@ fun DoseScreen(latestReading: GlucoseReading?, doseResult: DoseCalculator.DoseRe
             TextField(value = manualBG, onValueChange = onManualBGChange, placeholder = { Text("e.g. 8.5", color = c.textDim) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                 colors = TextFieldDefaults.colors(focusedContainerColor = c.elevated, unfocusedContainerColor = c.elevated, focusedTextColor = c.textPrimary, cursorColor = c.high, focusedIndicatorColor = c.high, unfocusedIndicatorColor = c.border))
             // Fork (SEC-008): say why a typed value isn't used, instead of dosing from it
-            com.eveningoutpost.dexdrip.glucomate.domain.ManualBg.problem(manualBG, freshSensor)?.let {
-                Text(it, fontSize = 11.sp, color = c.veryHigh, modifier = Modifier.padding(top = 4.dp))
+            when (val check = com.eveningoutpost.dexdrip.glucomate.domain.ManualBg.check(manualBG, freshSensor)) {
+                is com.eveningoutpost.dexdrip.glucomate.domain.ManualBg.Check.Refused ->
+                    Text(check.reason, fontSize = 11.sp, color = c.veryHigh, modifier = Modifier.padding(top = 4.dp))
+                is com.eveningoutpost.dexdrip.glucomate.domain.ManualBg.Check.Confirm -> if (!manualConfirmed) {
+                    Text(check.reason, fontSize = 11.sp, color = c.veryHigh, modifier = Modifier.padding(top = 4.dp))
+                    TextButton(onClick = { haptics.tick(); onConfirmManual() }) {
+                        Text("Use ${"%.1f".format(check.mmol)} anyway", color = c.high, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                } else {
+                    Text("Using ${"%.1f".format(check.mmol)} as you confirmed", fontSize = 11.sp, color = c.high, modifier = Modifier.padding(top = 4.dp))
+                }
+                else -> {}
             }
         }
         // Safety alerts.

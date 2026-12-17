@@ -67,6 +67,7 @@ fun LogTab(vm: GlucoMateViewModel, page: LogPage, onPage: (LogPage) -> Unit, onQ
     val customFoods by vm.customFoods.collectAsState()
     val doseResult by vm.doseResult.collectAsState()
     val manualBG by vm.manualBG.collectAsState()
+    val manualBGConfirmed by vm.manualBGConfirmed.collectAsState()
     val doseConfirmed by vm.doseConfirmed.collectAsState()
     val doseLogged by vm.doseLogged.collectAsState()
     val correctionOnly by vm.correctionOnly.collectAsState()
@@ -90,7 +91,8 @@ fun LogTab(vm: GlucoMateViewModel, page: LogPage, onPage: (LogPage) -> Unit, onQ
                 LogPage.DOSE -> DoseScreen(latestReading, doseResult, injections, iob, totalCarbs, mealItems.size, manualBG, doseConfirmed,
                     doseLogged, correctionOnly, settings, vm::setManualBG, vm::confirmDose, vm::recordInjection, vm::clearCorrectionOnly,
                     onNavigateToFood = { vm.clearCorrectionOnly(); onPage(LogPage.FOOD) },
-                    onStartNewMeal = { vm.startNewMeal(); onPage(LogPage.FOOD) })
+                    onStartNewMeal = { vm.startNewMeal(); onPage(LogPage.FOOD) },
+                    manualConfirmed = manualBGConfirmed, onConfirmManual = vm::confirmManualBG)
             }
             }
         }
