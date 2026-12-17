@@ -49,18 +49,31 @@ public class LibreAlarmReceiverBroadcastTest extends RobolectricTestWithConfig {
 
     // ===== Collector selection =======================================================================================
 
-    /** A broadcast from LibreAlarm while a non-Libre collector is selected switches the collector to LibreAlarm. */
+    /**
+     * Fork (security review SEC-003): any app can send this broadcast, so it no longer switches a
+     * non-Libre data source (such as a G7) to LibreAlarm, and its data is ignored.
+     */
     @Test
-    public void switchesToLibreAlarmWhenCollectorHasNoLibre() {
+    public void keepsNonLibreCollectorAndIgnoresTheData() {
         // :: Setup
-        DexCollectionType.setDexCollectionType(DexCollectionType.BluetoothWixel);
+        DexCollectionType.setDexCollectionType(DexCollectionType.DexcomG5);
 
         // :: Act
-        receive(new Intent(Intents.LIBRE_ALARM_TO_XDRIP_PLUS));
+        receive(new Intent(Intents.LIBRE_ALARM_TO_XDRIP_PLUS).putExtra(BRIDGE_BATTERY, 42));
 
         // :: Verify
-        assertThat(waitUntil(() -> DexCollectionType.getDexCollectionType() == DexCollectionType.LibreAlarm))
-                .isTrue();
+        assertThat(waitUntil(LibreAlarmReceiverBroadcastTest::receiverFinished)).isTrue();
+        assertThat(DexCollectionType.getDexCollectionType()).isEqualTo(DexCollectionType.DexcomG5);
+        assertThat(Pref.getInt(BRIDGE_BATTERY, 0)).isEqualTo(0);
+    }
+
+    /** Fork: a broadcast with no action is ignored instead of crashing the app. */
+    @Test
+    public void ignoresBroadcastWithNoAction() {
+        DexCollectionType.setDexCollectionType(DexCollectionType.DexcomG5);
+        receive(new Intent());
+        assertThat(waitUntil(LibreAlarmReceiverBroadcastTest::receiverFinished)).isTrue();
+        assertThat(DexCollectionType.getDexCollectionType()).isEqualTo(DexCollectionType.DexcomG5);
     }
 
     /**
