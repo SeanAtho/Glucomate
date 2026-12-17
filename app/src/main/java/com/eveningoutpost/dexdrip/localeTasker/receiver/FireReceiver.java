@@ -206,7 +206,14 @@ public final class FireReceiver extends BroadcastReceiver {
                             // If -1, enables this alert indefinitely.
                             // If 0, disables an already configured alert.
                             if (message_array.length > 1) {
-                                minutes = JoH.tolerantParseInt(message_array[1], -1); // Fork: was Integer.valueOf, which crashed on bad input
+                                // Fork: Integer.valueOf crashed on bad input. An unreadable number must
+                                // not become -1, which means "silence these alerts indefinitely".
+                                final int parsed = JoH.tolerantParseInt(message_array[1], Integer.MIN_VALUE);
+                                if (parsed == Integer.MIN_VALUE) {
+                                    JoH.static_toast_long("SNOOZE_LOW from Tasker ignored: '" + message_array[1] + "' is not a number of minutes");
+                                    break;
+                                }
+                                minutes = parsed;
                             }
 
                             if (minutes == -1) {
@@ -228,7 +235,14 @@ public final class FireReceiver extends BroadcastReceiver {
                             // If -1, enables this alert indefinitely.
                             // If 0, disables an already configured alert.
                             if (message_array.length > 1) {
-                                minutes = JoH.tolerantParseInt(message_array[1], -1); // Fork: was Integer.valueOf, which crashed on bad input
+                                // Fork: Integer.valueOf crashed on bad input. An unreadable number must
+                                // not become -1, which means "silence these alerts indefinitely".
+                                final int parsed = JoH.tolerantParseInt(message_array[1], Integer.MIN_VALUE);
+                                if (parsed == Integer.MIN_VALUE) {
+                                    JoH.static_toast_long("SNOOZE_HIGH from Tasker ignored: '" + message_array[1] + "' is not a number of minutes");
+                                    break;
+                                }
+                                minutes = parsed;
                             }
 
                             if (minutes == -1) {

@@ -117,6 +117,7 @@ class ModernHomeActivity : ComponentActivity() {
             Home.START_SPEECH_RECOGNITION, Home.START_TEXT_RECOGNITION, Home.CREATE_TREATMENT_NOTE,
             Home.BLOOD_TEST_ACTION, Home.HOME_FULL_WAKEUP, Home.GCM_RESOLUTION_ACTIVITY,
             Home.SNOOZE_CONFIRM_DIALOG, Home.SHOW_NOTIFICATION, Home.BLUETOOTH_METER_CALIBRATION,
+            "choice-intent", // Fork: CompatibleApps' and DexResetHelper's question dialogs, or they open hidden
             Home.ACTIVITY_SHOWCASE_INFO, WatchUpdaterService.WEARABLE_VOICE_PAYLOAD,
             WatchUpdaterService.WEARABLE_APPROVE_TREATMENT, WatchUpdaterService.WEARABLE_CANCEL_TREATMENT,
         )

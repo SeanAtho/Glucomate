@@ -48,20 +48,26 @@ class DoseSafetyTest {
         assertEquals(5.0, r.totalDose, 0.001)
     }
 
-    // ----- impossible treatments are dropped -----
+    // ----- impossible values are ignored, field by field -----
 
-    @Test fun `plausible treatments`() {
-        assertTrue(XdripSource.isPlausible(4.5, 0.0))
-        assertTrue(XdripSource.isPlausible(0.0, 45.0))
-        assertTrue(XdripSource.isPlausible(6.0, 60.0))
+    @Test fun `real insulin and carbs count`() {
+        assertEquals(4.5, XdripSource.plausibleUnits(4.5), 0.0)
+        assertEquals(0.05, XdripSource.plausibleUnits(0.05), 0.0)
+        assertEquals(45.0, XdripSource.plausibleCarbs(45.0), 0.0)
     }
 
-    @Test fun `impossible treatments`() {
-        assertFalse(XdripSource.isPlausible(-15.0, 0.01))   // the attack: negative insulin with a crumb of carbs
-        assertFalse(XdripSource.isPlausible(0.0, -20.0))
-        assertFalse(XdripSource.isPlausible(Double.NaN, 10.0))
-        assertFalse(XdripSource.isPlausible(500.0, 0.0))
-        assertFalse(XdripSource.isPlausible(0.0, 0.0))
+    @Test fun `negative, missing or absurd values count as nothing`() {
+        assertEquals(0.0, XdripSource.plausibleUnits(-15.0), 0.0)   // the attack: negative insulin
+        assertEquals(0.0, XdripSource.plausibleUnits(Double.NaN), 0.0)
+        assertEquals(0.0, XdripSource.plausibleUnits(500.0), 0.0)
+        assertEquals(0.0, XdripSource.plausibleCarbs(-20.0), 0.0)
+        assertEquals(0.0, XdripSource.plausibleCarbs(1001.0), 0.0)
+    }
+
+    @Test fun `absurd carbs on a real bolus don't hide its insulin`() {
+        // the review's case: carbs of 1001 g written onto an existing 5 u bolus
+        assertEquals(5.0, XdripSource.plausibleUnits(5.0), 0.0)
+        assertEquals(0.0, XdripSource.plausibleCarbs(1001.0), 0.0)
     }
 
     // ----- manual BG -----
@@ -81,5 +87,22 @@ class DoseSafetyTest {
         assertNull(ManualBg.parse("abc"))
         assertNotNull(ManualBg.problem("abc"))
         assertNull(ManualBg.parse(""))
+    }
+
+    @Test fun `a slipped decimal is caught against a fresh sensor reading`() {
+        // "25" typed meaning 2.5, with the sensor reading 2.6
+        assertNull(ManualBg.parse("25", 2.6))
+        assertTrue(ManualBg.problem("25", 2.6)!!.contains("check the number"))
+        // a normal fingerstick-versus-sensor difference is fine
+        assertEquals(8.1, ManualBg.parse("8.1", 6.4)!!, 0.0001)
+        // with no fresh sensor reading there is nothing to compare against
+        assertEquals(25.0, ManualBg.parse("25", null)!!, 0.0001)
+    }
+
+    @Test fun `only a sensor reading under 15 minutes old is used for the check`() {
+        val t = 1_000_000_000L
+        assertEquals(6.0, ManualBg.freshSensor(6.0, t - 5 * 60_000L, t)!!, 0.0)
+        assertNull(ManualBg.freshSensor(6.0, t - 20 * 60_000L, t))
+        assertNull(ManualBg.freshSensor(null, t, t))
     }
 }

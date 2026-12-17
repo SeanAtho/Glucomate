@@ -27,6 +27,11 @@ object XdripSource {
     private const val MAX_TREATMENTS = 2_000
     private const val MAX_PLAUSIBLE_UNITS = 100.0   // no single bolus is larger
     private const val MAX_PLAUSIBLE_CARBS = 1_000.0 // matches the foods import limit
+    private const val INSULIN_WINDOW_MS = 24 * 3_600_000L // longer than any insulin action time
+    // Smallest dose that counts towards insulin-on-board in the dedicated query (a pump's step).
+    // 2,000 doses at least this size inside the insulin window add up to far more than the
+    // 20 u max-IOB block, so flooding that query blocks dosing rather than hiding insulin.
+    private const val MIN_COUNTED_UNITS = 0.05
     private const val MAX_READINGS = 30_000                // 90 days of 5-minute readings is 25,920
 
     /** The newest reading, or null when there is none or it fails GlucoMate's validation. */
@@ -56,26 +61,35 @@ object XdripSource {
      * Every insulin or carb treatment since [since], newest first, as GlucoMate injections.
      * A carbs-only treatment becomes a 0-unit injection with carbs, as GlucoMate logged them.
      */
-    fun injectionsSince(since: Long): List<Injection> =
-        treatmentsSince(since)
-            // Fork (SEC-001): another app or Nightscout can store a treatment with negative or
-            // absurd values; those must never reach the dose maths.
-            .filter { isPlausible(it.insulin, it.carbs) }
-            .map {
-                Injection(
-                    id = it.uuid ?: "xdrip-${it.timestamp}",
-                    units = it.insulin,
-                    timestamp = it.timestamp,
-                    note = it.notes ?: "",
-                    carbsWithBolus = it.carbs,
+    fun injectionsSince(since: Long): List<Injection> {
+        // Fork (security review SEC-001, SEC-002): insulin and carbs are judged separately, so an
+        // absurd carb value on a real bolus can't hide its insulin; and every real insulin dose of
+        // the last day comes from its own query (filtered in SQL), so a flood of other entries
+        // can't push a recent bolus out of the row limit.
+        val all = treatmentsSince(since) + Treatments.recentInsulin(
+            maxOf(since, System.currentTimeMillis() - INSULIN_WINDOW_MS),
+            System.currentTimeMillis() + MAX_FUTURE_MS, MIN_COUNTED_UNITS, MAX_PLAUSIBLE_UNITS, MAX_TREATMENTS).orEmpty()
+        return all.distinctBy { it.uuid ?: "xdrip-${it.timestamp}" }
+            .mapNotNull { t ->
+                val units = plausibleUnits(t.insulin)
+                val carbs = plausibleCarbs(t.carbs)
+                if (units <= 0 && carbs <= 0) null
+                else Injection(
+                    id = t.uuid ?: "xdrip-${t.timestamp}",
+                    units = units,
+                    timestamp = t.timestamp,
+                    note = t.notes ?: "",
+                    carbsWithBolus = carbs,
                     syncedToXdrip = true,
                 )
             }
+            .sortedByDescending { it.timestamp }
+    }
 
     /** Every carb treatment since [since], newest first, as GlucoMate meals. */
     fun mealsSince(since: Long): List<MealEntry> =
         treatmentsSince(since)
-            .filter { it.carbs > 0 }
+            .filter { plausibleCarbs(it.carbs) > 0 }
             .map {
                 MealEntry(
                     id = it.uuid ?: "xdrip-${it.timestamp}",
@@ -101,11 +115,15 @@ object XdripSource {
             .orEmpty()
             .sortedByDescending { it.timestamp }
 
-    /** A treatment GlucoMate can use: insulin or carbs present, none negative, none absurd. */
+    /** Insulin GlucoMate counts from a treatment: 0 unless finite and within (0, 100] units. */
     @JvmStatic
-    fun isPlausible(insulin: Double, carbs: Double): Boolean =
-        insulin.isFinite() && carbs.isFinite() && insulin >= 0 && carbs >= 0 &&
-            insulin <= MAX_PLAUSIBLE_UNITS && carbs <= MAX_PLAUSIBLE_CARBS && (insulin > 0 || carbs > 0)
+    fun plausibleUnits(insulin: Double): Double =
+        if (insulin.isFinite() && insulin > 0 && insulin <= MAX_PLAUSIBLE_UNITS) insulin else 0.0
+
+    /** Carbs GlucoMate counts from a treatment: 0 unless finite and within (0, 1000] g. */
+    @JvmStatic
+    fun plausibleCarbs(carbs: Double): Double =
+        if (carbs.isFinite() && carbs > 0 && carbs <= MAX_PLAUSIBLE_CARBS) carbs else 0.0
 
     /** XdripReceiver's conversion and validation, applied to a reading from xDrip's database. */
     private fun toReading(bg: BgReading, slopeMgdlPerMs: Double): GlucoseReading? {

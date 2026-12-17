@@ -235,10 +235,7 @@
             </intent-filter>
         </receiver>
         <receiver android:name=".utils.framework.WakeLockTrampoline" />
-
-        <meta-data
-            android:name="io.fabric.ApiKey"
-            android:value="913d7bd9c0b910d315c3bc0e057056daf73b698e" />
+        <!-- Fork (security review SEC-015): removed the Fabric API key; Fabric was retired in 2020 -->
 
         <activity
             android:name=".NWPreferences"

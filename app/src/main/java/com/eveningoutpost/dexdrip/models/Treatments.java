@@ -714,10 +714,14 @@ public class Treatments extends Model {
             }
             // Fork (security review SEC-001): negative insulin or carbs have no real meaning, and
             // negative insulin would lower insulin-on-board and raise dose suggestions.
-            if (mytreatment.insulin < 0 || mytreatment.carbs < 0
+            // Fork (security review SEC-001): negative insulin has no real meaning and would lower
+            // insulin-on-board; absurd sizes are never real. Checked before the duplicate merge
+            // below, which could otherwise attach such values to an existing treatment.
+            // (Negative carbs stay allowed: AndroidAPS uses them to correct an over-entry.)
+            if (mytreatment.insulin < 0 || mytreatment.insulin > 100 || mytreatment.carbs > 1000
                     || Double.isNaN(mytreatment.insulin) || Double.isNaN(mytreatment.carbs)
                     || Double.isInfinite(mytreatment.insulin) || Double.isInfinite(mytreatment.carbs)) {
-                Log.e(TAG, "Rejecting treatment with negative or invalid insulin or carbs");
+                Log.e(TAG, "Rejecting treatment with negative, invalid or impossible insulin or carbs");
                 return false;
             }
 
@@ -818,6 +822,21 @@ public class Treatments extends Model {
                 .from(Treatments.class)
                 .where("timestamp >= ? and timestamp <= ?", df.format(startTime), df.format(endTime))
                 .orderBy("timestamp asc")
+                .limit(number)
+                .execute();
+    }
+
+    /**
+     * Fork (security review SEC-002): insulin doses between {@code minUnits} and {@code maxUnits}
+     * in the window, newest first, filtered in SQL so other entries can't crowd them out.
+     */
+    public static List<Treatments> recentInsulin(final long startTime, final long endTime, final double minUnits,
+                                                 final double maxUnits, final int number) {
+        fixUpTable();
+        return new Select()
+                .from(Treatments.class)
+                .where("timestamp >= ? and timestamp <= ? and insulin >= ? and insulin <= ?", startTime, endTime, minUnits, maxUnits)
+                .orderBy("timestamp desc")
                 .limit(number)
                 .execute();
     }
