@@ -1,5 +1,6 @@
 package com.eveningoutpost.dexdrip.modernhome
 
+import com.eveningoutpost.dexdrip.MegaStatus
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
@@ -71,7 +72,8 @@ fun SensorTab(snapshot: HomeSnapshot?, onOpen: (Intent) -> Unit) {
             }
             NavRow(snapshot.collector.ifBlank { "Not set up" },
                 detail = listOfNotNull(status, age?.let { "last " + HomeFormat.ago(it) }).joinToString(" · "),
-                accent = freshnessColor(fresh, c)) { onOpen(HomeIntents.settings(context)) }
+                // the row is the sensor's status, so it opens xDrip's full system status
+                accent = freshnessColor(fresh, c)) { onOpen(HomeIntents.screen(context, MegaStatus::class.java)) }
             if (snapshot.transmitterId.isNotBlank()) {
                 Text("Transmitter ${snapshot.transmitterId}", fontSize = Type.caption, fontFamily = Mono, color = c.textSecondary,
                     modifier = Modifier.padding(horizontal = Space.lg, vertical = Space.xs))

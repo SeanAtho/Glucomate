@@ -551,7 +551,8 @@ public class AlertPlayer {
         intent.putExtra("alertType", "bg_alerts");
         intent.putExtra("raisedTimeStamp", JoH.tsl());
         intent.putExtra("minsSinceStartPlaying", minsSinceStartPlaying);
-        return PendingIntent.getService(ctx, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        // Fork: immutable, so an app that can see notifications can't resend it with other extras
+        return PendingIntent.getService(ctx, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     // Fork: a snooze button for a set number of minutes. Each button needs its own request code,
@@ -562,7 +563,8 @@ public class AlertPlayer {
         intent.putExtra("raisedTimeStamp", JoH.tsl());
         intent.putExtra("minsSinceStartPlaying", minsSinceStartPlaying);
         intent.putExtra(SnoozeOnNotificationDismissService.EXTRA_SNOOZE_MINUTES, snoozeMinutes);
-        return PendingIntent.getService(ctx, 100 + button, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        // immutable: an app that can see notifications must not be able to change the snooze length
+        return PendingIntent.getService(ctx, 100 + button, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     static private int getAlertProfile(Context ctx){
