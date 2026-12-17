@@ -190,7 +190,7 @@ public final class FireReceiver extends BroadcastReceiver {
                             // default: snoozes the length of the current alert, or the default alert length
                             int minutes = -1;
                             if (message_array.length > 1) {
-                                minutes = Integer.valueOf(message_array[1]);
+                                minutes = JoH.tolerantParseInt(message_array[1], -1); // Fork: was Integer.valueOf, which crashed on bad input
                                 JoH.static_toast_long("SNOOZE from Tasker for "+minutes+" min");
                             } else {
                                 JoH.static_toast_long("SNOOZE from Tasker");
@@ -206,7 +206,7 @@ public final class FireReceiver extends BroadcastReceiver {
                             // If -1, enables this alert indefinitely.
                             // If 0, disables an already configured alert.
                             if (message_array.length > 1) {
-                                minutes = Integer.valueOf(message_array[1]);
+                                minutes = JoH.tolerantParseInt(message_array[1], -1); // Fork: was Integer.valueOf, which crashed on bad input
                             }
 
                             if (minutes == -1) {
@@ -228,7 +228,7 @@ public final class FireReceiver extends BroadcastReceiver {
                             // If -1, enables this alert indefinitely.
                             // If 0, disables an already configured alert.
                             if (message_array.length > 1) {
-                                minutes = Integer.valueOf(message_array[1]);
+                                minutes = JoH.tolerantParseInt(message_array[1], -1); // Fork: was Integer.valueOf, which crashed on bad input
                             }
 
                             if (minutes == -1) {

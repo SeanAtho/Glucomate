@@ -712,6 +712,14 @@ public class Treatments extends Model {
                 Log.e(TAG, "Invalid treatment timestamp or 0 or less");
                 return false;
             }
+            // Fork (security review SEC-001): negative insulin or carbs have no real meaning, and
+            // negative insulin would lower insulin-on-board and raise dose suggestions.
+            if (mytreatment.insulin < 0 || mytreatment.carbs < 0
+                    || Double.isNaN(mytreatment.insulin) || Double.isNaN(mytreatment.carbs)
+                    || Double.isInfinite(mytreatment.insulin) || Double.isInfinite(mytreatment.carbs)) {
+                Log.e(TAG, "Rejecting treatment with negative or invalid insulin or carbs");
+                return false;
+            }
 
             if (mytreatment.uuid == null) {
                 try {
@@ -810,6 +818,17 @@ public class Treatments extends Model {
                 .from(Treatments.class)
                 .where("timestamp >= ? and timestamp <= ?", df.format(startTime), df.format(endTime))
                 .orderBy("timestamp asc")
+                .limit(number)
+                .execute();
+    }
+
+    /** Fork: as latestForGraph, but the newest rows of the window when there are more than {@code number}. */
+    public static List<Treatments> newestFirst(final int number, final long startTime, final long endTime) {
+        fixUpTable();
+        return new Select()
+                .from(Treatments.class)
+                .where("timestamp >= ? and timestamp <= ?", startTime, endTime)
+                .orderBy("timestamp desc")
                 .limit(number)
                 .execute();
     }

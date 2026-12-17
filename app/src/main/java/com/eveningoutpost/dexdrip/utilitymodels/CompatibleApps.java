@@ -1,5 +1,6 @@
 package com.eveningoutpost.dexdrip.utilitymodels;
 
+import com.eveningoutpost.dexdrip.utils.CipherUtils;
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.app.NotificationManager;
@@ -200,13 +201,27 @@ public class CompatibleApps extends BroadcastReceiver {
         }
     }
 
+    // Fork (security review SEC-005): the notification buttons used to authorise themselves with
+    // BuildConfig.buildUUID, a constant any app can read from the installed APK. This receiver
+    // is reachable by other apps, so the buttons now carry a random secret made once per install.
+    private static final String AUTH_STORE_KEY = "compatible-apps-auth";
+
+    private static synchronized String authToken() {
+        String token = PersistentStore.getString(AUTH_STORE_KEY, "");
+        if (token.isEmpty()) {
+            token = CipherUtils.getRandomHexKey();
+            PersistentStore.setString(AUTH_STORE_KEY, token);
+        }
+        return token;
+    }
+
     public static PendingIntent createActionIntent(int parent_id, int id, Feature action) {
         return PendingIntent.getBroadcast(xdrip.getAppContext(), id,
                 new Intent(xdrip.getAppContext(), CompatibleApps.class)
                         .putExtra("action", action)
                         .putExtra("id", parent_id)
-                        .putExtra("auth", BuildConfig.buildUUID),
-                PendingIntent.FLAG_UPDATE_CURRENT);
+                        .putExtra("auth", authToken()),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     public static PendingIntent createChoiceIntent(int parent_id, int id, Feature action, String title, String msg) {
@@ -217,8 +232,8 @@ public class CompatibleApps extends BroadcastReceiver {
                         .putExtra("id", parent_id)
                         .putExtra("title", title)
                         .putExtra("msg", msg)
-                        .putExtra("auth", BuildConfig.buildUUID),
-                PendingIntent.FLAG_UPDATE_CURRENT);
+                        .putExtra("auth", authToken()),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     public static void showChoiceDialog(Activity activity, final Intent intent) {
@@ -271,15 +286,17 @@ public class CompatibleApps extends BroadcastReceiver {
         } else {
             // internal pending intent from notification
             final String auth = intent.getStringExtra("auth");
-            if ((auth != null) && (auth.equals(BuildConfig.buildUUID))) {
-                context.sendBroadcast(new Intent(Intent.ACTION_CLOSE_SYSTEM_DIALOGS));
+            if ((auth != null) && (auth.equals(authToken()))) {
                 final Feature feature = (Feature) intent.getSerializableExtra("action");
+                if (feature == null) return;
+                context.sendBroadcast(new Intent(Intent.ACTION_CLOSE_SYSTEM_DIALOGS));
                 switch (feature) {
                     case CHOICE:
                         final Intent homeIntent = new Intent(context, Home.class);
                         homeIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                         homeIntent.putExtra("choice-intent", "jamorham");
                         homeIntent.putExtra("choice-intentx", intent);
+                        Home.markInternal(homeIntent); // Fork: Home now shows this dialog only for xDrip itself
                         context.startActivity(homeIntent);
                         break;
 

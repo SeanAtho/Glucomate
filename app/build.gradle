@@ -29,9 +29,9 @@ if (getGradle().getStartParameter().getTaskRequests().toString().contains("Relea
 }
 
 repositories {
-    maven {
-        url "https://raw.github.com/embarkmobile/zxing-android-minimal/mvn-repo/maven-repository/"
-    }
+    // Fork (security review SEC-009): removed the embarkmobile GitHub repository. Nothing uses it
+    // (its zxing artifacts are commented out below), and it was searched before JitPack, so
+    // whoever controls it could have served any JitPack artifact into the signed APK.
     maven {
         url "https://jitpack.io"
     }

@@ -414,6 +414,12 @@ public class NSEmulatorReceiver extends BroadcastReceiver {
 
     public static BgReading bgReadingInsertFromData(long timestamp, double sgv, double slope, boolean do_notification) {
         Log.d(TAG, "bgReadingInsertFromData called timestamp = " + timestamp + " bg = " + sgv + " time =" + JoH.dateTimeText(timestamp));
+        // Fork (security review SEC-005): a reading from the future would sit on top of real ones
+        // (and can hide a low); an impossible value is never real.
+        if (timestamp > JoH.tsl() + 5 * 60_000L || Double.isNaN(sgv) || Double.isInfinite(sgv) || sgv <= 0) {
+            Log.e(TAG, "Rejecting implausible reading: " + sgv + " at " + JoH.dateTimeText(timestamp));
+            return null;
+        }
         final JSONObject faux_bgr = new JSONObject();
         try {
             faux_bgr.put("timestamp", timestamp);

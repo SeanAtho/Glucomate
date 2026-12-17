@@ -1041,6 +1041,9 @@ public class Home extends ActivityWithMenu implements ActivityCompat.OnRequestPe
                 GcmActivity.checkPlayServices(this, this);
             } else if (bundle.getString(Home.SNOOZE_CONFIRM_DIALOG) != null) {
                 GcmActivity.sendSnoozeToRemoteWithConfirm(this);
+            } else if (bundle.getString(Home.SHOW_NOTIFICATION) != null && !internal) {
+                // Fork (security review SEC-011): another app must not post notifications as xDrip
+                UserError.Log.d(TAG, "Ignoring a notification request without the internal token");
             } else if (bundle.getString(Home.SHOW_NOTIFICATION) != null) {
                 final Intent notificationIntent = new Intent(this, Home.class);
                 final int notification_id = bundle.getInt("notification_id");
@@ -1048,20 +1051,24 @@ public class Home extends ActivityWithMenu implements ActivityCompat.OnRequestPe
                     Log.e(TAG, "Sensor not in warm up period when notification due to fire");
                     return;
                 }
-                final PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT);
+                final PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
                 JoH.showNotification(bundle.getString(SHOW_NOTIFICATION), bundle.getString("notification_body"), pendingIntent, notification_id, true, true, true);
                 UserError.Log.uel(TAG, bundle.getString("notification_body"));
             } else if (bundle.getString(Home.BLUETOOTH_METER_CALIBRATION) != null) {
                 try {
                     processFingerStickCalibration(JoH.tolerantParseDouble(bundle.getString(Home.BLUETOOTH_METER_CALIBRATION), 0d),
                             JoH.tolerantParseDouble(bundle.getString(Home.BLUETOOTH_METER_CALIBRATION + "2"), -1d),
-                            bundle.getString(Home.BLUETOOTH_METER_CALIBRATION + "3") != null && bundle.getString(Home.BLUETOOTH_METER_CALIBRATION + "3").equals("auto"));
+                            // Fork (security review SEC-004): only xDrip itself (its Bluetooth meter
+                            // support) may calibrate without asking; another app's request asks first.
+                            internal && bundle.getString(Home.BLUETOOTH_METER_CALIBRATION + "3") != null && bundle.getString(Home.BLUETOOTH_METER_CALIBRATION + "3").equals("auto"));
                 } catch (NumberFormatException e) {
                     JoH.static_toast_long(gs(R.string.number_error_) + e);
                 }
             } else if (bundle.getString(Home.ACTIVITY_SHOWCASE_INFO) != null) {
                 showcasemenu(SHOWCASE_MOTION_DETECTION);
-            } else if (bundle.getString("choice-intent") != null) {
+            } else if (bundle.getString("choice-intent") != null && internal) {
+                // Fork (SEC-005): the dialog's "Yes" runs a feature with xDrip's own authority, so
+                // only xDrip may ask for it (another app could supply its own title and text)
                 CompatibleApps.showChoiceDialog(this, bundle.getParcelable("choice-intentx"));
             } else if (bundle.getString("numberIconTest") != null) {
 

@@ -25,6 +25,8 @@ object XdripSource {
     private const val MGDL_PER_MMOL = 18.018
     private const val MAX_FUTURE_MS = 5 * 60_000L          // XdripReceiver rejected readings > 5 min ahead
     private const val MAX_TREATMENTS = 2_000
+    private const val MAX_PLAUSIBLE_UNITS = 100.0   // no single bolus is larger
+    private const val MAX_PLAUSIBLE_CARBS = 1_000.0 // matches the foods import limit
     private const val MAX_READINGS = 30_000                // 90 days of 5-minute readings is 25,920
 
     /** The newest reading, or null when there is none or it fails GlucoMate's validation. */
@@ -56,7 +58,9 @@ object XdripSource {
      */
     fun injectionsSince(since: Long): List<Injection> =
         treatmentsSince(since)
-            .filter { it.insulin > 0 || it.carbs > 0 }
+            // Fork (SEC-001): another app or Nightscout can store a treatment with negative or
+            // absurd values; those must never reach the dose maths.
+            .filter { isPlausible(it.insulin, it.carbs) }
             .map {
                 Injection(
                     id = it.uuid ?: "xdrip-${it.timestamp}",
@@ -90,10 +94,18 @@ object XdripSource {
         Treatments.create(carbs, insulin, timestamp)
     }
 
+    // Fork (SEC-002): newest first, so a flood of old entries can't push recent insulin out of
+    // the limit (latestForGraph returns the *oldest* rows of the window).
     private fun treatmentsSince(since: Long): List<Treatments> =
-        Treatments.latestForGraph(MAX_TREATMENTS, since, System.currentTimeMillis() + MAX_FUTURE_MS)
+        Treatments.newestFirst(MAX_TREATMENTS, since, System.currentTimeMillis() + MAX_FUTURE_MS)
             .orEmpty()
             .sortedByDescending { it.timestamp }
+
+    /** A treatment GlucoMate can use: insulin or carbs present, none negative, none absurd. */
+    @JvmStatic
+    fun isPlausible(insulin: Double, carbs: Double): Boolean =
+        insulin.isFinite() && carbs.isFinite() && insulin >= 0 && carbs >= 0 &&
+            insulin <= MAX_PLAUSIBLE_UNITS && carbs <= MAX_PLAUSIBLE_CARBS && (insulin > 0 || carbs > 0)
 
     /** XdripReceiver's conversion and validation, applied to a reading from xDrip's database. */
     private fun toReading(bg: BgReading, slopeMgdlPerMs: Double): GlucoseReading? {

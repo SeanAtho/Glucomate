@@ -35,6 +35,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          # Fork (security review SEC-009): the build runs third-party Gradle code; don't leave the
+          # token in .git/config for it. Publishing uses its own GH_TOKEN.
+          persist-credentials: false
           fetch-depth: 0   # version name comes from git describe --tags
 
       - uses: actions/setup-java@v5
@@ -98,7 +101,6 @@ jobs:
           trap 'rm -f "$KS"' EXIT
 
           # Pasted secrets often pick up spaces or line breaks: drop them.
-          # (The passwords this fork's key was made with are letters and digits only.)
           export KEYSTORE_PASSWORD="$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d ' \t\r\n')"
           export KEY_PASSWORD="$(printf '%s' "$KEY_PASSWORD" | tr -d ' \t\r\n')"
           KEY_ALIAS="$(printf '%s' "$KEY_ALIAS" | tr -d ' \t\r\n')"
@@ -114,10 +116,10 @@ jobs:
           [ -n "$KEY_ALIAS" ] || problems+="KEY_ALIAS is empty. "
           [ -n "$KEYSTORE_PASSWORD" ] || problems+="KEYSTORE_PASSWORD is empty. "
           if [ -z "$problems" ] && ! keytool -list -keystore "$KS" -storepass:env KEYSTORE_PASSWORD > /dev/null 2>&1; then
-            problems+="The keystore will not open with KEYSTORE_PASSWORD (length ${#KEYSTORE_PASSWORD}), or KEYSTORE_BASE64 is incomplete. "
+            problems+="The keystore will not open with KEYSTORE_PASSWORD, or KEYSTORE_BASE64 is incomplete. "
           fi
           if [ -z "$problems" ] && ! keytool -list -keystore "$KS" -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" > /dev/null 2>&1; then
-            problems+="No key named KEY_ALIAS (length ${#KEY_ALIAS}) in the keystore. "
+            problems+="No key named KEY_ALIAS in the keystore. "
           fi
           if [ -n "$problems" ]; then
             echo "::error title=Signing key secrets::${problems}(Decoded keystore: $(stat -c %s "$KS") bytes, sha256 $(sha256sum "$KS" | cut -c1-12).)"

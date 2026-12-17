@@ -9,9 +9,12 @@ object IOBCalculator {
     }
     fun calculateIOB(injections: List<Injection>, diaH: Double): Double {
         val now = System.currentTimeMillis(); val diaMs = (diaH * 3600000).toLong()
-        return injections.filter { now - it.timestamp in 0 until diaMs }
+        // Fork (security review SEC-001): only real, positive insulin counts, and IOB is never
+        // negative — a negative IOB would *raise* the suggested dose.
+        return injections.filter { now - it.timestamp in 0 until diaMs && it.units.isFinite() && it.units > 0 }
             .sumOf { it.units * iobFraction((now - it.timestamp) / 60000.0, diaH) }
             .let { (it * 100).toLong() / 100.0 }
+            .coerceAtLeast(0.0)
     }
     fun remainingForInjection(inj: Injection, diaH: Double): Double =
         inj.units * iobFraction((System.currentTimeMillis() - inj.timestamp) / 60000.0, diaH)
@@ -57,7 +60,8 @@ object SafetyEngine {
         //   NEW (correct): IOB absorbs correction (0.0u) → 5.0u remaining IOB
         //                  remaining IOB can reduce carb dose by at most 50%
         //                  total = 2.0 * 0.5 = 1.0u → still covers half the carbs
-        var remainingIOB = iob
+        // Fork (SEC-001): IOB may only reduce a dose, never add to it.
+        var remainingIOB = if (iob.isFinite()) iob.coerceAtLeast(0.0) else 0.0
         // Step 1: IOB offsets correction completely
         val corrAfterIOB = (aR - remainingIOB).coerceAtLeast(0.0)
         remainingIOB = (remainingIOB - aR).coerceAtLeast(0.0)
@@ -69,7 +73,8 @@ object SafetyEngine {
         // Actual IOB applied = amount used against correction + amount used against carbs.
         val iobUsed = ((aR - corrAfterIOB) + carbReduction).coerceAtLeast(0.0)
 
-        var tot = (carbAfterIOB + corrAfterIOB).coerceAtLeast(0.0); var capped = false
+        // Fork (SEC-001): the total can never exceed the carb and correction doses before IOB.
+        var tot = (carbAfterIOB + corrAfterIOB).coerceIn(0.0, (aC + aR).coerceAtLeast(0.0)); var capped = false
         if (tot > settings.maxBolus) { warnings.add(SafetyAlert("mb", AlertSeverity.WARNING, "Max bolus", "Capped at ${settings.maxBolus}u.")); tot = settings.maxBolus; capped = true }
         if (blocks.isNotEmpty()) tot = 0.0
         return SafetyResult(blocks, warnings, aC, aR, carbAfterIOB, corrAfterIOB, iobUsed, tot, tot >= CONFIRMATION_THRESHOLD && blocks.isEmpty(), blocks.isNotEmpty(), capped)

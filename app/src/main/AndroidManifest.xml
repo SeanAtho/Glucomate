@@ -243,9 +243,11 @@
                       android:path="/nocturne"/>
             </intent-filter>
         </activity>
+        <!-- Fork (security review SEC-014): only AppAuth's completion PendingIntent, made by xDrip,
+             opens this; exported, another app could feed it a forged sign-in response -->
         <activity
             android:name=".tidepool.AuthFlowIn"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".BluetoothScan"
             android:configChanges="orientation|screenSize"
@@ -599,9 +601,7 @@
             android:enabled="true"
             android:exported="true" />
 
-        <meta-data
-            android:name="io.fabric.ApiKey"
-            android:value="913d7bd9c0b910d315c3bc0e057056daf73b698e" />
+        <!-- Fork (security review SEC-015): removed the Fabric API key; Fabric was retired in 2020 -->
 
         <activity
             android:name=".AlertList"
@@ -739,10 +739,12 @@
         </receiver>
         <receiver android:name=".utils.framework.WakeLockTrampoline" />
         <receiver android:name=".watch.thinjam.BackgroundScanReceiver" />
+        <!-- Fork (security review SEC-010): only xDrip's own reminder notifications target this;
+             exported, any app could snooze or cancel a reminder (e.g. for basal insulin) -->
         <receiver
             android:name=".receiver.ReminderReceiver"
             android:enabled="true"
-            android:exported="true" />
+            android:exported="false" />
 
         <service
             android:name=".services.AlwaysOnDisplayService"

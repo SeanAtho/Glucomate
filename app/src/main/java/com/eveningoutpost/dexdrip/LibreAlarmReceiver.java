@@ -150,12 +150,17 @@ public class LibreAlarmReceiver extends BroadcastReceiver {
                             }
                         }
 
+                        if (action == null) return; // Fork: a broadcast with no action used to crash the app
+
                         switch (action) {
                             case Intents.LIBRE_ALARM_TO_XDRIP_PLUS:
 
-                                // If we are not currently in a mode supporting libre then switch
+                                // Fork (security review SEC-003): this receiver can be reached by any
+                                // app, and switching the data source stops the G7 without warning.
+                                // Only accept LibreAlarm data when a Libre source is already chosen.
                                 if (!DexCollectionType.hasLibre()) {
-                                    DexCollectionType.setDexCollectionType(DexCollectionType.LibreAlarm);
+                                    Log.e(TAG, "Ignoring LibreAlarm data: the data source is not a Libre one");
+                                    return;
                                 }
 
                                 if (bundle == null) break;
