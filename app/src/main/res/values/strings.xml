@@ -1829,7 +1829,9 @@
     <!-- Fork: the name shown under the launcher icon and in Android's app list, so this build
          can't be mistaken for official xDrip. xDrip's internal app_name stays "xDrip": its update
          check and first-run tips depend on it. -->
-    <string name="fork_app_label" translatable="false">xDrip+ Fork</string>
+    <string name="fork_app_label" translatable="false">GlucoMate</string>
+    <!-- Fork: the food and dose screens, now that GlucoMate is the whole app's name. -->
+    <string name="dose_feature_label" translatable="false">Food and dose</string>
     <string name="reading_graph_description" translatable="false">Glucose over the last 3 hours</string>
     <string name="title_fork_reading_new_style" translatable="false">New-style reading notification</string>
     <string name="summary_fork_reading_new_style" translatable="false">Coloured reading, change, insulin on board and a 3-hour graph. Turn off for the classic layout.</string>

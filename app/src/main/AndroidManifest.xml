@@ -984,7 +984,7 @@
         <activity
             android:name=".glucomate.GlucoMateActivity"
             android:exported="false"
-            android:label="@string/glucomate_app_name"
+            android:label="@string/dose_feature_label"
             android:theme="@style/Theme.GlucoMate" />
     </application>
 

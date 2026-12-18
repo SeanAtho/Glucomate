@@ -11,7 +11,7 @@
 
     <!-- Fork: GlucoMate's dose, food and settings screens -->
     <item android:id="@+id/open_glucomate"
-        android:title="@string/glucomate_app_name"
+        android:title="@string/dose_feature_label"
         android:checkable="false"
         android:orderInCategory="0"
         android:visible="true"
