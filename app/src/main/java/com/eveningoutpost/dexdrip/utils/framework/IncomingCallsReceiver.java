@@ -158,7 +158,7 @@ public class IncomingCallsReceiver extends BroadcastReceiver {
             }
 
         } catch (SecurityException e) {
-            JoH.static_toast_long("xDrip needs contacts permission to get names from numbers");
+            JoH.static_toast_long("GlucoMate needs contacts permission to get names from numbers");
         }
         return name;
     }

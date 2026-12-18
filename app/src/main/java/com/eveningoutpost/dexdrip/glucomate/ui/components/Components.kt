@@ -121,7 +121,7 @@ fun SyncBadge(synced: Boolean, label: String? = null) {
     Row(Modifier.clip(RoundedCornerShape(8.dp)).background(bg).border(1.dp, fg.copy(alpha = 0.15f), RoundedCornerShape(8.dp)).padding(horizontal = 10.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Box(Modifier.size(5.dp).clip(CircleShape).background(fg))
-        Text(label ?: if (synced) "Synced to xDrip+" else "Not synced", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = fg)
+        Text(label ?: if (synced) "Saved" else "Not saved", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = fg)
     }
 }
 

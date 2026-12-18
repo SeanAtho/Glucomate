@@ -130,7 +130,7 @@
         <activity
             android:name=".HealthPrivacy"
             android:exported="true"
-            android:label="xDrip Privacy Policy">
+            android:label="GlucoMate privacy">
             <intent-filter>
                 <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
             </intent-filter>
@@ -504,7 +504,7 @@
         <activity
             android:name=".NFCFilterX"
             android:configChanges="orientation|screenSize"
-            android:label="xDrip NFC"
+            android:label="GlucoMate NFC"
             android:launchMode="singleTask">
             <intent-filter>
                 <action android:name="android.nfc.action.TECH_DISCOVERED" />

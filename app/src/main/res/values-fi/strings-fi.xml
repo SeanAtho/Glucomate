@@ -70,7 +70,7 @@
     <string name="wifi_recievers_dialog_title">Anna IP-osoitteet ja vastaanottimien portit (mukaan lukien MongoDB osoitteet tarvittaessa)</string>
     <!-- Location Settings -->
     <string name="location_not_found_title">Sijainti ei ole käytössä</string>
-    <string name="location_not_found_message">Käyttääksesi Bluetooth-laitteita xDripin kanssa, tulee sinun laittaa puhelimen paikannuspalvelu päälle. xDrip ei seuraa sijaintiasi, ellet käytä valinnaista hätäviesti ominaisuutta</string>
+    <string name="location_not_found_message">Käyttääksesi Bluetooth-laitteita xDripin kanssa, tulee sinun laittaa puhelimen paikannuspalvelu päälle. GlucoMate ei seuraa sijaintiasi, ellet käytä valinnaista hätäviesti ominaisuutta</string>
     <string name="location_yes">Käytä</string>
     <!-- broadcast settings -->
     <string name="pref_title_broadcast_enabled">Kuuluta paikallisesti</string>
@@ -218,7 +218,7 @@
     <string name="calibration_alerts">Kalibroinnin hälytykset</string>
     <string name="missed_reading_alert">Puuttuvan lukeman hälytys</string>
     <string name="other_alerts">Muut hälytykset</string>
-    <string name="extra_alerts_xdrip_plus">Lisähälytykset (xDrip+)</string>
+    <string name="extra_alerts_xdrip_plus">Lisähälytykset (GlucoMate)</string>
     <string name="persistent_high_alert">Pitkäaikainen korkea hälytys</string>
     <string name="persistent_high_alert_enable">Käytä</string>
     <string name="title_persistent_high_threshold">Kynnysarvo</string>
@@ -231,7 +231,7 @@
     <string name="extrapolate_data_to_try_to_predict_lows">Matalat ennustetaan tiedoista päättelemällä</string>
     <string name="alarm_at_forecasted_low_mins">Hälytä, kun matala ennustettu minuuteissa</string>
     <string name="title_forecast_low_threshold">Kynnysarvo</string>
-    <string name="other_xdrip_plus_alerts">Muut xDrip+ hälytykset</string>
+    <string name="other_xdrip_plus_alerts">Muut GlucoMate hälytykset</string>
     <string name="xdrip_plus_display_settings">xDrip+ Näytön asetukset</string>
     <string name="display_customisations">Näytön mukautukset</string>
     <string name="insulin_carb_ratios_etc_for_models">Insuliini, hiilihydraattisuhteet jne malleille</string>
@@ -342,7 +342,7 @@
     <string name="speak_your_treatment">Puhu hoitotapahtuma, esim:\nxx yksikköä insuliinia / xx grammaa hiilihydraatteja</string>
     <string name="speech_recognition_is_not_supported">Puheentunnistusta ei tueta</string>
     <string name="treatment_note">Hoitoa koskeva merkintä</string>
-    <string name="accessibility_description">xDrip käyttää Esteettömyysominaisuutta vain säätääksesi näyttöä, kun laite on lukittu. Tämä on todennäköisesti hyödyllistä vain, jos sinulla on puhelin \"Always On Display\"-ominaisuudella ja olet ottanut sen käyttöön. xDrip ei anna tietoja Androidille muulla tavoin.</string>
+    <string name="accessibility_description">GlucoMate käyttää Esteettömyysominaisuutta vain säätääksesi näyttöä, kun laite on lukittu. Tämä on todennäköisesti hyödyllistä vain, jos sinulla on puhelin \"Always On Display\"-ominaisuudella ja olet ottanut sen käyttöön. GlucoMate ei anna tietoja Androidille muulla tavoin.</string>
     <string name="could_not_export_database">Tietokantaa ei voitu tallentaa :(</string>
     <string name="exported_to">"Tallennetaan kohteeseen "</string>
     <string name="default_to_voice_input_next_time">Käytä ensi kerralla puhesyöttöä</string>
@@ -401,7 +401,7 @@
     <string name="settings_on_external_storage">Asetukset ulkoisella tallennusmedialla</string>
     <string name="get_notified_of_new_apk_releases">Ota vastaan ilmoitus uusista APK-versioista</string>
     <string name="choose_stable_beta_or_alpha_releases">Valitse Vakaa, Beta tai Alpha versio</string>
-    <string name="web_feedback_form_for_sending_messages">Web palautelomake viestien lähettämiseen  xDrip+ kehittäjille</string>
+    <string name="web_feedback_form_for_sending_messages">Web palautelomake viestien lähettämiseen  GlucoMate kehittäjille</string>
     <string name="be_master_for_followers">Aseta päälaitteeksi seuraajia varten</string>
     <string name="this_device_will_send_data_to_followers">Tämä laite lähettää tiedot seuraajille</string>
     <string name="disable_all_sync_features">Poista kaikki synkronointiominaisuudet käytöstä</string>
@@ -641,7 +641,7 @@
     <string name="summary_libre_one_minute_interval">Hyväksy tietojen siirto Librestä yhden minuutin välein. Käynnistä puhelin uudelleen, jotta muutokset tulevat voimaan.</string>
     <string name="title_libre_one_minute_interval">Libre 1 minuutti</string>
     <string name="retrieve_blukon_history_summary">Kerää puuttuvat vanhemmat tiedot Bluconista, kun muodostat yhteyden sensoriin uudelleen.</string>
-    <string name="interpret_share_raw">Jos käytät Share-palvelua, xDrip näyttää arvot, jotka on tavallisesti piilotettu vastaanottimeen.</string>
+    <string name="interpret_share_raw">Jos käytät Share-palvelua, GlucoMate näyttää arvot, jotka on tavallisesti piilotettu vastaanottimeen.</string>
     <string name="interpret_raw">Tulkitse raaka-arvot</string>
     <string name="use_infrequent_calibrations">Tarvittaessa käytä vanhempia kalibrointeja, jos kalibroit harvoin.</string>
     <string name="infrequent_calibrations">Harva kalibrointi</string>
@@ -703,11 +703,11 @@
     <string name="show_expiry_time">Näytä sensorin loppumisaika 14,5 päivän käyttöiän mukaan</string>
     <string name="show_sensor_age">Näytä sensorin ikä aloitusnäkymässä</string>
     <string name="change_sensor_total_days">Muuta sensorin käyttöaikaa</string>
-    <string name="nfc_scanning_xdrip_open">NFC-skannaus tehdään vain kun xDrip+ on näkyvissä</string>
+    <string name="nfc_scanning_xdrip_open">NFC-skannaus tehdään vain kun GlucoMate on näkyvissä</string>
     <string name="nfc_scanning_launcher">NFC-skannaus onnistuu myös puhelimen kotinäkymästä</string>
-    <string name="scan_when_app_closed">Skannaa kun xDrip+ ei ole avoinna</string>
+    <string name="scan_when_app_closed">Skannaa kun GlucoMate ei ole avoinna</string>
     <string name="vibrate_scanning_status">Täristä skannauksen onnistuttua</string>
-    <string name="beep_when_scanning_within_app">Anna äänimerkki kun skannaat xDrip+ apilla</string>
+    <string name="beep_when_scanning_within_app">Anna äänimerkki kun skannaat GlucoMate apilla</string>
     <string name="use_multi_block">Käytä nopeampaa useiden kenttien lukutapaa</string>
     <string name="use_any_tag">Käytä kaikille tageille yhteensopivaa lukutapaa</string>
     <string name="low_level_value">Matalan tason diagnostiikka/prototyyppi-arvo</string>
@@ -752,7 +752,7 @@
     <string name="glucose_meters">Verensokerimittarit</string>
     <string name="glucose_meter_options">Langattomien VS-mittareiden valinnat</string>
     <string name="auto_connect_to_meter">Yhdistä ja hae tiedot automaattisesti standardeista VS-mittareista, kuten Contour Next One</string>
-    <string name="summary_use_nfc_meter">Lataa glukoosiarvot NFC:tä käyttävästä mittarista kun xDrip on käynnissä</string>
+    <string name="summary_use_nfc_meter">Lataa glukoosiarvot NFC:tä käyttävästä mittarista kun GlucoMate on käynnissä</string>
     <string name="title_use_nfc_meter">Käytä NFC:tä tukevaa mittaria</string>
     <string name="use_bluetooth_meter">Käytä Bluetooth-mittaria</string>
     <string name="scan_for_bluetooth_meter">Etsi Bluetooth-mittaria</string>
@@ -816,7 +816,7 @@
     <string name="force_english_text">Käytä englannin kieltä</string>
     <string name="using_local_language">Laitteesi paikallinen kieli käytössä</string>
     <string name="forcing_alternate_language">Toinen kieli pakotettu käyttöön</string>
-    <string name="need_alternate_language">Jos tarvitset toisen kielen käännöstä xDrip+ applikaatiossa</string>
+    <string name="need_alternate_language">Jos tarvitset toisen kielen käännöstä GlucoMate applikaatiossa</string>
     <string name="chosse_language">Valitse kieli</string>
     <string name="widget_range_lines">Tavoiteviivat widgetissä</string>
     <string name="show_range_on_widget">Näytä korkean ja matalan rajat widgetissä.</string>
@@ -896,7 +896,7 @@
     <string name="forget_device">Unohda laite</string>
     <string name="re_read_transmitter">Lue uudelleen</string>
     <string name="tx_reread_confirmation_title">Päivitä lähettimen tiedot</string>
-    <string name="tx_reread_confirmation_message">Pakottaa xDrip:n lukemaan lähettimen tiedot uudelleen. to reeread transmitter ominaisuuksia. Ei vaikutusta, mikäli lähetin ei ole vaihtunut. Status-sivun väliaikaisia muutoksia voi esiintyä. Toimii parhaiten sensoria vaihdettaessa.</string>
+    <string name="tx_reread_confirmation_message">Pakottaa GlucoMate:n lukemaan lähettimen tiedot uudelleen. to reeread transmitter ominaisuuksia. Ei vaikutusta, mikäli lähetin ei ole vaihtunut. Status-sivun väliaikaisia muutoksia voi esiintyä. Toimii parhaiten sensoria vaihdettaessa.</string>
     <string name="other_notes">Muut merkinnät:</string>
     <string name="delete_future_data">Poista tulevat tiedot</string>
     <string name="show_only_untranslated">Näytä vain kääntämättömät</string>
@@ -939,7 +939,7 @@
     <string name="eng_mode_is_on">Engineering-tila on käytössä. Poista se käytöstä, ellet ole varma, että tarvitset sitä. Engineering-tila voi aiheuttaa odottamattomia seuraamuksia.</string>
     <string name="yes">Kyllä</string>
     <string name="enable">Käytä</string>
-    <string name="xdrip_compatible_features">xDrip+ %s ominaisuudet</string>
+    <string name="xdrip_compatible_features">GlucoMate %s ominaisuudet</string>
     <string name="garmin">Garmin</string>
     <string name="fitbit">Fitbit</string>
     <string name="enable_local_web_server_feature">Ota käyttöön paikallinen web-palvelin Garminin kellotaulua varten?</string>
@@ -976,13 +976,13 @@
     <string name="enable_update_checks">Otetaanko käyttöön päivitystarkistukset?</string>
     <string name="you_can_easily_roll_back_dialog_msg">XDripin voi palauttaa helposti vanhempaan versioon asentamalla sen APK-tiedoston puhelimen Lataukset-kansiosta, jos et pidä uudesta versiosta.\n\nHaluaisitko ottaa päivitystarkistukset käyttöön?</string>
     <string name="hey_fam">Hei Fam...</string>
-    <string name="you_have_update_checks_off">Päivitystarkistukset on kytketty pois päältä!\n\nYritämme jatkuvasti korjata vikoja ja lisätä uusia ominaisuuksia xDrip+ sovellukseen.\n\nTämä muistutus päivitystarkistusten käyttöönotosta toistetaan 60 päivän välein.</string>
+    <string name="you_have_update_checks_off">Päivitystarkistukset on kytketty pois päältä!\n\nYritämme jatkuvasti korjata vikoja ja lisätä uusia ominaisuuksia GlucoMate sovellukseen.\n\nTämä muistutus päivitystarkistusten käyttöönotosta toistetaan 60 päivän välein.</string>
     <string name="update_checking_enabled">Päivitystarkistukset otettu käyttöön!</string>
     <string name="cancel_alarm">Peruuta hälytys?</string>
     <string name="please_confirm_to_cancel_the_alert">Vahvista, perutaanko hälytys?</string>
     <string name="yes_cancel">Kyllä, peru</string>
     <string name="warning_no_alert_will_be_played_in_silent_mode">Varoitus, hälytysääntä ei soiteta, kun puhelin on asetettu \'älä häiritse\'- tai värinätilaan!!!</string>
-    <string name="automatic_message_from_xdrip">Automaattinen viesti xDrip+:sta</string>
+    <string name="automatic_message_from_xdrip">Automaattinen viesti GlucoMate:sta</string>
     <string name="zero_zero_zero_zero">0000</string>
     <string name="emergency_messages">Viestit hätätilanteessa</string>
     <string name="emergency_message_feature">Viestit hätätilanteessa -ominaisuus</string>
@@ -1180,7 +1180,7 @@
     <string name="need_permission_to_access_audio_files">Tarvitaan oikeudet äänitiedostojen käyttämiseen</string>
     <string name="need_contacts_permission_to_select_message_recipients">Tarvitaan yhteystietojen käyttöoikeudet viestien vastaanottajien valitsemiseksi</string>
     <string name="need_storage_permission_to_access_all_ringtones">Tarvitaan tallennustilan käyttöoikeudet kaikkien soittoäänien käyttämiseksi</string>
-    <string name="xdrip_needs_whitelisting_for_proper_performance">xDrip+ tarvitsee hyväksyttyjen luettelon toimiakseen kunnolla</string>
+    <string name="xdrip_needs_whitelisting_for_proper_performance">GlucoMate tarvitsee hyväksyttyjen luettelon toimiakseen kunnolla</string>
     <string name="overwrite_slope_engineering_only">Korvaa kalibrointikulma (vain ohjelmistokehittäjille!)</string>
     <string name="overwrite_intercept_engineering_only">Korvaa Y-akselin leikkauspiste (vain ohjelmistokehittäjille!)</string>
     <string name="manual_overwrite_not_possible">Muutoksia ei voi tehdä käsin!</string>
@@ -1204,7 +1204,7 @@
     <string name="title_send_treatments_to_nightscout">Lähetä hoidot</string>
     <string name="summary_warn_nightscout_failures">Näytä ilmoitus ja anna äänimerkki, jos lähetys Nightscoutiin ei onnistu.</string>
     <string name="title_warn_nightscout_failures">Hälytä virheistä</string>
-    <string name="summary_warn_nightscout_multi_site_upload_failure">xDrip tyhjentää lähetysjonon, vaikka lähetys onnistuu vain yhteen palveluun ja muut jäävät keskeneräisiksi. Tämä ilmoittaa sinulle tilanteesta, jotta voit tarvittaessa täydentää puuttuvat tiedot.</string>
+    <string name="summary_warn_nightscout_multi_site_upload_failure">GlucoMate tyhjentää lähetysjonon, vaikka lähetys onnistuu vain yhteen palveluun ja muut jäävät keskeneräisiksi. Tämä ilmoittaa sinulle tilanteesta, jotta voit tarvittaessa täydentää puuttuvat tiedot.</string>
     <string name="title_warn_nightscout_multi_site_upload_failure">Hälytys: tietojen lataaminen joihinkin palveluihin epäonnistui</string>
     <string name="summary_nightscout_device_append_source_info">Lähettää G5:n kerääjän tyypin (esim. OB1) ja täydennettyjen lukemien tilan (natiivina) Nightscoutiin.</string>
     <string name="title_nightscout_device_append_source_info">Lisää tietolähteen info laitteen nimeen</string>
@@ -1442,7 +1442,7 @@
     <string name="summary_aod_use_bottom">Käytä näytön alinta viidennestä AOD Widgetissä</string>
     <string name="title_aod_use_bottom">Käytä alaosaa</string>
     <string name="summary_show_home_on_boot">Avaa xDripin automaattisesti laitteen käynnistyksen jälkeen</string>
-    <string name="title_show_home_on_boot">Näytä xDrip kun puhelin käynnistetään</string>
+    <string name="title_show_home_on_boot">Näytä GlucoMate kun puhelin käynnistetään</string>
     <string name="eula">KÄYTTÖOIKEUSSOPIMUS</string>
     <string name="summary_plus_accept_follower_actions">Hyväksy seuraajien tekemät hoitomerkinnät ja kalibroinnit</string>
     <string name="title_plus_accept_follower_actions">Hyväksy seuraajien toimenpiteet</string>
@@ -1600,7 +1600,7 @@
     <string name="calibrate">Kalibroi</string>
     <string name="confirm_delete">Vahvista poistaminen</string>
     <string name="are_you_sure_you_want_to_delete_this_treatment">Oletko varma että haluat poistaa tämän hoidon?</string>
-    <string name="toast_treatment_more_than_one_hour_in_the_future">xDrip ei voi hyväksyä hoitotietoja, jotka ovat yli tunnin tulevaisuudessa.</string>
+    <string name="toast_treatment_more_than_one_hour_in_the_future">GlucoMate ei voi hyväksyä hoitotietoja, jotka ovat yli tunnin tulevaisuudessa.</string>
     <string name="no_data_received_from_master_yet">Päälaitteelta ei ole vielä saatu tietoja</string>
     <string name="last_from_master_">Viimeisin tieto päälaitteelta: </string>
     <string name="prepare_to_test">Valmistaudu testaamaan!</string>
@@ -1608,8 +1608,8 @@
     <string name="running_test_with_number_123">Testi käynnistetään numerolla: 123</string>
     <string name="unusual_internal_context_problem__please_report">Harvinainen sisäinen ongelma kohdattu - raportoi sovelluskehittäjille</string>
     <string name="cannot_start__please_report_context_problem">Ei voida käynnistää - ilmoita ongelmasta</string>
-    <string name="xdrip_will_not_work_below_android_version_42">xDrip+ toimii vain Android 4.2:ssa tai uudemmissa</string>
-    <string name="xdrip_oop2_not_installed">xDrip+ tarvitsee OOP2-sovellusta lukeakseen Libre2- tai LibreUS -sensoria.</string>
+    <string name="xdrip_will_not_work_below_android_version_42">GlucoMate toimii vain Android 4.2:ssa tai uudemmissa</string>
+    <string name="xdrip_oop2_not_installed">GlucoMate tarvitsee OOP2-sovellusta lukeakseen Libre2- tai LibreUS -sensoria.</string>
     <string name="this_app_needs_battery_optimization_whitelisting_or_it_will_not_work_well_please_reset_app_preferences">Tämä sovellus tarvitsee virrankäyttöoikeuden myös taustalla, muuten se ei toimi oikein. Poista sovelluksen akkukäytön optimointi puhelimen asetuksista</string>
     <string name="setting_disabled_">Asetus poistettu käytöstä :)</string>
     <string name="yes_please">KYLLÄ, kiitos</string>
@@ -1692,8 +1692,8 @@
     <string name="title_widget_hide_graph">Piilota widgetin kuvaaja</string>
     <string name="summary_illustrate_remote_data">Näytä ulkopuolelta vastaanotettu data (vain diagnostiikka)</string>
     <string name="title_illustrate_remote_data">Illustroi ulkopuolinen data</string>
-    <string name="summary_show_accessibility_settings">Jos puhelimessasi on Always On Display -toiminto, voit ottaa xDrip -widgetin käyttöön valitsemalla xDrip accessibity palvelun käyttöön Android-järjestelmän asetuksista.</string>
-    <string name="title_show_accessibility_settings">Ota xDrip Accessibility käyttöön</string>
+    <string name="summary_show_accessibility_settings">Jos puhelimessasi on Always On Display -toiminto, voit ottaa GlucoMate -widgetin käyttöön valitsemalla GlucoMate accessibity palvelun käyttöön Android-järjestelmän asetuksista.</string>
+    <string name="title_show_accessibility_settings">Ota GlucoMate Accessibility käyttöön</string>
     <string name="title_multiple_insulin_types_settings">Useita Insuliinityyppejä</string>
     <string name="summary_multiple_insulin_types_settings">Usean insuliinityypin käyttöön liittyvät asetukset</string>
     <string name="title_multiple_insulin_types">Useita Insuliinityyppejä</string>
@@ -1717,7 +1717,7 @@
     <string name="close">Sulje</string>
     <string name="data_source">Tietolähde:</string>
     <string name="reraise_alerts_before_snooze_time">Toista hälytykset ennen torkkuaikaa</string>
-    <string name="scan_with_xdrip_settings_auto_configure"><![CDATA[Skannaa \nxDrip Asetukset -> Automaattinen määritys]]></string>
+    <string name="scan_with_xdrip_settings_auto_configure"><![CDATA[Skannaa \nGlucoMate Asetukset -> Automaattinen määritys]]></string>
     <string name="could_not_create_qr_code">QR-koodia ei voitu luoda</string>
     <string name="alert_warning">Varoitus!</string>
     <string name="no_active_low_alert_warning">Matala-hälytys ei ole aktiivinen. Et saa ilmoituksia alhaisesta verensokerista. Lisää tai aktivoi hälytys.</string>
@@ -1742,7 +1742,7 @@
     <string name="default_xdrip_sound">xDrip-oletusääni</string>
     <string name="error_with_value">Virheellinen arvo</string>
     <string name="turn_feature_off_on">Aseta ominaisuus pois/päälle</string>
-    <string name="glupro_activity_title">xDrip+ GluPro</string>
+    <string name="glupro_activity_title">GluPro</string>
     <string name="glupro_status">Glukoosiprofiilin Tila</string>
     <string name="sending_blood_tests_to_transmitter">Lähetetään verensokeriarvoja lähettimeen</string>
     <string name="glupro_bluetooth_scanning">Bluetooth skannaus</string>

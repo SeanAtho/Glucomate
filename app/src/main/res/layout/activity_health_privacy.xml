@@ -11,7 +11,7 @@
         android:padding="15dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="xDrip is very privacy focused and xDrip developers do not have any access to your data.\n\nYour data is only sent where you specifically choose for that to happen.\n\nIn the case of the Health Connect feature, if you opt to upload data, this data will be synced and Google and other Health Connect applications will be able to access it. (For example Google Fit)\n\nThat is the point of the Health Connect application.\n\nGoogle provide facilities to delete that data later if you wish."
+        android:text="Your data stays on your phone. GlucoMate has no account and no server of its own, and its developer has no access to your readings, doses or settings.\n\nData only leaves your phone where you turn that on: for example Nightscout, Tidepool, follower sync, backups, or Health Connect. If you upload to Health Connect, Google and the other Health Connect apps you allow can read that data (for example Google Fit), and Google lets you delete it later.\n\nEvery few days GlucoMate asks GitHub whether a newer version exists; that request carries no health data. Problem reports are only sent when you choose to open one on GitHub, where they are public."
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

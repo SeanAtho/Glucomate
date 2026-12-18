@@ -65,7 +65,7 @@
     <string name="wifi_recievers_dialog_title">输入接收方的 ip 地址和端口 (如果需要, 包括 mongodb 地址)</string>
     <!-- Location Settings -->
     <string name="location_not_found_title">手机的定位功能没有启用</string>
-    <string name="location_not_found_message">为了蓝牙能发现新的设备，手机定位功能必须被启用， xDrip 不会追踪你的位置，你可以在配对成功后禁用定位.</string>
+    <string name="location_not_found_message">为了蓝牙能发现新的设备，手机定位功能必须被启用， GlucoMate 不会追踪你的位置，你可以在配对成功后禁用定位.</string>
     <string name="location_yes">启用</string>
     <!-- broadcast settings -->
     <string name="pref_title_broadcast_enabled">本地(手机)广播</string>
@@ -215,13 +215,13 @@
     <string name="calibration_alerts">校准警报</string>
     <string name="missed_reading_alert">无法读取到数据警报</string>
     <string name="other_alerts">其他警报</string>
-    <string name="extra_alerts_xdrip_plus">额外警报 (xDrip+)</string>
+    <string name="extra_alerts_xdrip_plus">额外警报 (GlucoMate)</string>
     <string name="persistent_high_alert">血糖持续高警报</string>
     <string name="persistent_high_alert_enable">启用</string>
     <string name="forecasted_low_alert">预测低血糖警报</string>
     <string name="extrapolate_data_to_try_to_predict_lows">推断数据以尝试预测低点</string>
     <string name="alarm_at_forecasted_low_mins">预测血糖低了多少分钟报警</string>
-    <string name="other_xdrip_plus_alerts">其他的 xDrip+ 警报</string>
+    <string name="other_xdrip_plus_alerts">其他的 GlucoMate 警报</string>
     <string name="xdrip_plus_display_settings">xDrip+ 显示设置</string>
     <string name="display_customisations">显示自定义</string>
     <string name="insulin_carb_ratios_etc_for_models">胰岛素, 比率等 for models</string>
@@ -243,7 +243,7 @@
     <string name="shows_a_persistent_notification">显示一个持久的通知图，在锁定屏幕后可见，并防止Android杀死服务。</string>
     <string name="list_of_receivers">接收器列表</string>
     <string name="extra_tags_for_logging">用于记录的额外标签</string>
-    <string name="extra_tags_dialog_message">此处输入的标记将被记录到 xDrip。格式为标记: 级别。级别可以是 v, d, i。例如 bgreading: i, DexCollectionService: v. 此标记将以低优先级记录到错误和事件列表。</string>
+    <string name="extra_tags_dialog_message">此处输入的标记将被记录到 GlucoMate。格式为标记: 级别。级别可以是 v, d, i。例如 bgreading: i, DexCollectionService: v. 此标记将以低优先级记录到错误和事件列表。</string>
     <string name="extra_tags_dialog_title">输入更多要记录的标签</string>
     <string name="data_source_settings">数据源设置</string>
     <string name="smart_watch_features">智能手表功能</string>
@@ -323,7 +323,7 @@
     <string name="speak_your_treatment">说出你的治疗内容, 比如: \n x 单位胰岛素/xx 克碳水化合物</string>
     <string name="speech_recognition_is_not_supported">不支持语音识别</string>
     <string name="treatment_note">治疗备注</string>
-    <string name="accessibility_description">xDrip 使用辅助功能，只是在设备锁定时调整屏幕。 这可能只有在您拥有总是显示功能并启用的手机时才会有用。 xDrip 不会以任何其他方式与 Android 交互。</string>
+    <string name="accessibility_description">GlucoMate 使用辅助功能，只是在设备锁定时调整屏幕。 这可能只有在您拥有总是显示功能并启用的手机时才会有用。 GlucoMate 不会以任何其他方式与 Android 交互。</string>
     <string name="could_not_export_database">不能导出数据库:(</string>
     <string name="exported_to">"导出到 "</string>
     <string name="default_to_voice_input_next_time">下次默认为语音输入</string>
@@ -382,7 +382,7 @@
     <string name="settings_on_external_storage">在外部存储上的设置</string>
     <string name="get_notified_of_new_apk_releases">有新的APK版本发出通知</string>
     <string name="choose_stable_beta_or_alpha_releases">选择稳定的，测试版，开发版本</string>
-    <string name="web_feedback_form_for_sending_messages">Web反馈表，用于向开发人员发送xDrip +的消息和评级</string>
+    <string name="web_feedback_form_for_sending_messages">Web反馈表，用于向开发人员发送GlucoMate +的消息和评级</string>
     <string name="be_master_for_followers">是设备主人还是远程接收者</string>
     <string name="this_device_will_send_data_to_followers">这个设备将会发送数据到远程的接收者</string>
     <string name="send_parakeet_map_location_to_followers">发送学习模式地图位置给远程接收者</string>
@@ -625,7 +625,7 @@
     <string name="libre_use_smoothed_data_title">平滑瞬感数据</string>
     <string name="retrieve_blukon_history_title">检索瞬感历史记录</string>
     <string name="retrieve_blukon_history_summary">重新连接到传感器时, 从 Blukon 设备获取遗漏的历史记录。</string>
-    <string name="interpret_share_raw">如果使用dexcom share, xDrip 将显示通常隐藏在接收器上的值,。</string>
+    <string name="interpret_share_raw">如果使用dexcom share, GlucoMate 将显示通常隐藏在接收器上的值,。</string>
     <string name="interpret_raw">解析原始值</string>
     <string name="use_infrequent_calibrations">如果需要, 请使用较早的校准, 例如, 如果不经常提供校准。</string>
     <string name="infrequent_calibrations">不频繁校准</string>
@@ -689,9 +689,9 @@
     <string name="change_sensor_total_days">改变传感器总天数</string>
     <string name="nfc_scanning_xdrip_open">只有打开Xdrip+ app的时候NFC扫描才会起作用</string>
     <string name="nfc_scanning_launcher">NFC扫描也会在Xdrip+ App启动时可用</string>
-    <string name="scan_when_app_closed">当没在xDrip+界面时也可以扫描</string>
+    <string name="scan_when_app_closed">当没在GlucoMate界面时也可以扫描</string>
     <string name="vibrate_scanning_status">通过震动提示扫描状态</string>
-    <string name="beep_when_scanning_within_app">在xDrip + App 扫描时发出提示音</string>
+    <string name="beep_when_scanning_within_app">在GlucoMate + App 扫描时发出提示音</string>
     <string name="use_multi_block">使用更快的多块(multi-block) 读取方法</string>
     <string name="use_any_tag">使用任意标记优化的读取方法</string>
     <string name="low_level_value">低电级别诊断/原型值</string>
@@ -716,7 +716,7 @@
     <string name="skip_local_lan">对于 192.168.x.x IP地址的本地服务器, 当没有本地连接时，忽略上传</string>
     <string name="skip_lan_uploads">忽略局域网上传</string>
     <string name="mongo_load_transmitter_data_title">上传瞬感发射器数据</string>
-    <string name="mongo_load_transmitter_data_summary">允许多个xDrip 连接到蓝牙设备并存储它们在云端接收的数据。这应该允许所有房间覆盖带有喵喵的瞬感, 或2个父母 同时使用同一个蓝牙设备。</string>
+    <string name="mongo_load_transmitter_data_summary">允许多个GlucoMate 连接到蓝牙设备并存储它们在云端接收的数据。这应该允许所有房间覆盖带有喵喵的瞬感, 或2个父母 同时使用同一个蓝牙设备。</string>
     <string name="influxdb_sync">启用 InfluxDB 同步</string>
     <string name="influxdb_uri">InfluxDB Uri</string>
     <string name="influxdb_database_name">InfluxDB 数据库名称</string>
@@ -912,12 +912,12 @@
     <string name="bluereader_position">检查传感器上的 blueReader 位置, 因为无法读取到数据!</string>
     <string name="bluereaderuglystate">The blueReader was found in an ugly state! It will be now turn off now, and you turn it back to on (short press of the button). After that the blueReader should work as expectet!</string>
     <string name="offical_msg">官方app</string>
-    <string name="aggressive_power_manager">您所用设备的电源管理程序较为严格，请通过系统设置允许xDrip后台运行。</string>
+    <string name="aggressive_power_manager">您所用设备的电源管理程序较为严格，请通过系统设置允许GlucoMate后台运行。</string>
     <string name="use_conflict_msg">可能也在尝试访问发射器, 两个app同时连发射器，这可能有问题</string>
     <string name="use_confict_msg_glimp">您可以调整 Glimp 设置: 选项-&gt; 设备-&gt; 取消选择蓝牙选项</string>
     <string name="eng_mode_is_on">已启用开发者模式。如无必要请勿开启，否则可能导致意外情况。</string>
     <string name="yes">是的</string>
-    <string name="xdrip_compatible_features">xDrip + %s 功能</string>
+    <string name="xdrip_compatible_features">GlucoMate + %s 功能</string>
     <string name="garmin">Garmin</string>
     <string name="fitbit">Fitbit</string>
     <string name="enable_local_web_server_feature">是否为 Garmin手表的表盘启用本地 web 服务器功能？</string>
@@ -954,15 +954,15 @@
     <string name="g6_sensor_code">G6 传感器代码(code)</string>
     <string name="please_enter_printed_calibration_code">请输入包装上的的校准代码, 4 位数, 例如: 5678</string>
     <string name="enable_update_checks">是否启用更新检查？</string>
-    <string name="you_can_easily_roll_back_dialog_msg">使用 xDrip, 如果您不喜欢新版本, 则只需重新运行下载文件夹中旧版本的 APK 安装程序, 就可以轻松地回滚到以前的版本. \n\n 您喜欢启用更新检查吗？</string>
+    <string name="you_can_easily_roll_back_dialog_msg">使用 GlucoMate, 如果您不喜欢新版本, 则只需重新运行下载文件夹中旧版本的 APK 安装程序, 就可以轻松地回滚到以前的版本. \n\n 您喜欢启用更新检查吗？</string>
     <string name="hey_fam">嘿, 伙计..。</string>
-    <string name="you_have_update_checks_off">您已关闭了更新检查! \n\n 我们尝试修复 bug, 并在一段时间内将新功能添加到 xDrip +. \n\n每隔60 天此提醒将出现并要求您打开更新检查。</string>
+    <string name="you_have_update_checks_off">您已关闭了更新检查! \n\n 我们尝试修复 bug, 并在一段时间内将新功能添加到 GlucoMate +. \n\n每隔60 天此提醒将出现并要求您打开更新检查。</string>
     <string name="update_checking_enabled">已启用更新检查!</string>
     <string name="cancel_alarm">取消报警？</string>
     <string name="please_confirm_to_cancel_the_alert">请确认是否真的要取消警报？</string>
     <string name="yes_cancel">是的取消</string>
     <string name="warning_no_alert_will_be_played_in_silent_mode">警告, 当电话处于静音/震动模式时, 不会播放任何警报!!!</string>
-    <string name="automatic_message_from_xdrip">来自 xDrip+ 的自动消息</string>
+    <string name="automatic_message_from_xdrip">来自 GlucoMate 的自动消息</string>
     <string name="zero_zero_zero_zero">0000</string>
     <string name="emergency_messages">紧急消息</string>
     <string name="emergency_message_feature">紧急消息功能</string>
@@ -1203,7 +1203,7 @@
     <string name="view_old_error_log">查看旧的错误日志</string>
     <string name="return_to_home_screen">回到主屏幕</string>
     <string name="title_broadcast_service_api">数据广播服务API</string>
-    <string name="summary_broadcast_service_api">通过使用新的 API 启用xDrip 与第三方应用程序的通信</string>
+    <string name="summary_broadcast_service_api">通过使用新的 API 启用GlucoMate 与第三方应用程序的通信</string>
     <string name="title_miband">小米手环</string>
     <string name="summary_miband_enable">与小米手环同步数据</string>
     <string name="title_miband_enable">使用小米手环</string>
@@ -1340,7 +1340,7 @@
     <string name="summary_number_icon_large_arrow">在大图标中显示趋势箭头</string>
     <string name="title_number_icon_large_arrow">在大图标中显示箭头</string>
     <string name="summary_show_home_on_boot">在设备启动后自动显示Xdrip屏幕</string>
-    <string name="title_show_home_on_boot">在启动时显示xDrip</string>
+    <string name="title_show_home_on_boot">在启动时显示GlucoMate</string>
     <string name="eula">最终用户许可协议</string>
     <string name="summary_plus_accept_follower_actions">接受来自分享者的治疗和校准数据</string>
     <string name="title_plus_accept_follower_actions">接受分享者的操作</string>
@@ -1485,8 +1485,8 @@
     <string name="running_test_with_number_123">运行测试编号：123</string>
     <string name="unusual_internal_context_problem__please_report">不常见的内部环境问题 - 请报告</string>
     <string name="cannot_start__please_report_context_problem">无法启动 - 请报告上下文问题</string>
-    <string name="xdrip_will_not_work_below_android_version_42">xDrip+ 无法在低于安卓4.2版本以下工作</string>
-    <string name="xdrip_oop2_not_installed">xDrip+需要安装OOP2来支持Libre2和Libre US 14 天版本传感器</string>
+    <string name="xdrip_will_not_work_below_android_version_42">GlucoMate 无法在低于安卓4.2版本以下工作</string>
+    <string name="xdrip_oop2_not_installed">GlucoMate需要安装OOP2来支持Libre2和Libre US 14 天版本传感器</string>
     <string name="this_app_needs_battery_optimization_whitelisting_or_it_will_not_work_well_please_reset_app_preferences">这个应用需要电池优化白名单否则将无法正常工作，请重置应用设置</string>
     <string name="setting_disabled_">设置已禁用 :)</string>
     <string name="yes_please">是的，请继续</string>

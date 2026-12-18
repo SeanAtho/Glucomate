@@ -115,7 +115,7 @@ private fun AlertItem(row: AlertRow, unit: String, color: androidx.compose.ui.gr
             }
             Text((if (off) "Off · " else "") + details.joinToString(" · "), fontSize = Type.caption, color = c.textSecondary,
                 maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (row.locked) Text("xDrip's built-in urgent low", fontSize = Type.captionSm, color = c.textDim)
+            if (row.locked) Text("Built-in urgent low", fontSize = Type.captionSm, color = c.textDim)
         }
         Text("›", fontSize = 22.sp, color = c.textDim, modifier = Modifier.padding(start = Space.sm))
     }

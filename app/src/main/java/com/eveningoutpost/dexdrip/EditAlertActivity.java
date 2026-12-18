@@ -94,13 +94,13 @@ public class EditAlertActivity extends ComponentActivity {
         return ringtone != null;
     }
 
-    /** A short name for an alert's sound: "xDrip Default", a ringtone's title or a file name. */
+    /** A short name for an alert's sound: "GlucoMate default", a ringtone's title or a file name. */
     public static String shortPath(final String path) {
         if (path == null) {
             return "";
         }
         if (path.length() == 0) {
-            return "xDrip Default";
+            return "GlucoMate default";
         }
         if (path.startsWith("content:")) {
             final String result = getDisplayNameFromURI(Uri.parse(path));

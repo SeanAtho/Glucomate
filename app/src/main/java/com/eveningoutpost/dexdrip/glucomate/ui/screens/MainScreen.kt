@@ -106,7 +106,7 @@ fun MainScreen(vm: GlucoMateViewModel = viewModel()) {
                         Text("%.1fu".format(iob), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, fontFamily = Mono, color = c.insulin) }
                     Row(Modifier.clip(RoundedCornerShape(20.dp)).background(if (settings.syncToXdrip) c.syncDim else c.inRangeDim).padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         Box(Modifier.size(5.dp).clip(CircleShape).background(if (settings.syncToXdrip) c.sync else c.inRange))
-                        Text("xDrip+ ${if (settings.syncToXdrip) "↔" else "→"}", fontSize = 9.sp, fontWeight = FontWeight.SemiBold, color = if (settings.syncToXdrip) c.sync else c.inRange) }
+                        Text(if (settings.syncToXdrip) "Synced" else "Read only", fontSize = 9.sp, fontWeight = FontWeight.SemiBold, color = if (settings.syncToXdrip) c.sync else c.inRange) }
                 }
             }
             // ═══ CONTENT — fills remaining space ═══

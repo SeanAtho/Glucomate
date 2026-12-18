@@ -341,7 +341,7 @@
                 android:defaultValue="true"
                 android:dependency="bluejay_enabled"
                 android:key="bluejay_send_alarms"
-                android:summary="Send xDrip generated alarms to the watch"
+                android:summary="Send GlucoMate alarms to the watch"
                 android:switchTextOff="@string/short_off_text_for_switches"
                 android:switchTextOn="@string/short_on_text_for_switches"
                 android:title="Send Alarms" />
@@ -442,7 +442,7 @@
                     android:defaultValue="false"
                     android:dependency="bluejay_enabled"
                     android:key="bluejay_send_status_line"
-                    android:summary="Show xDrip extra status line on X2 display"
+                    android:summary="Show the GlucoMate extra status line on X2 display"
                     android:title="Send Status Line" />
 
                 <CheckBoxPreference

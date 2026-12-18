@@ -65,7 +65,7 @@
     <string name="wifi_recievers_dialog_title">Unesi ip adrese i portove prijamnika (uključujući mongodb adresu ukoliko je potrebno)</string>
     <!-- Location Settings -->
     <string name="location_not_found_title">Lokacija nije omogućena</string>
-    <string name="location_not_found_message">Da bi Bluetooth pronalaženje radilo na novijim uređajima, lokacija mora biti omogućena. xDrip ne prati vašu lokaciju i ova postavka može biti onemogućeno nakon uspješnog uparivanja.</string>
+    <string name="location_not_found_message">Da bi Bluetooth pronalaženje radilo na novijim uređajima, lokacija mora biti omogućena. GlucoMate ne prati vašu lokaciju i ova postavka može biti onemogućeno nakon uspješnog uparivanja.</string>
     <string name="location_yes">Omogući</string>
     <!-- broadcast settings -->
     <string name="pref_title_broadcast_enabled">Lokalno odašiljanje</string>
@@ -209,13 +209,13 @@
     <string name="calibration_alerts">Upozorenja baždarenja</string>
     <string name="missed_reading_alert">Upozorenje propuštenog očitanja</string>
     <string name="other_alerts">Ostala upozorenja</string>
-    <string name="extra_alerts_xdrip_plus">Dodatna upozorenja (xDrip+)</string>
+    <string name="extra_alerts_xdrip_plus">Dodatna upozorenja (GlucoMate)</string>
     <string name="persistent_high_alert">Upozorenje za dugotrajno Visoko</string>
     <string name="persistent_high_alert_enable">Omogući</string>
     <string name="forecasted_low_alert">Upozorenje za prognozirano Nisko</string>
     <string name="extrapolate_data_to_try_to_predict_lows">Ekstrapoliraj podatke u cilju prognoziranja Niskih</string>
     <string name="alarm_at_forecasted_low_mins">Alarm za prognozirano Nisko u min</string>
-    <string name="other_xdrip_plus_alerts">Ostala xDrip+ upozorenja</string>
+    <string name="other_xdrip_plus_alerts">Ostala GlucoMate upozorenja</string>
     <string name="xdrip_plus_display_settings">xDrip+ postavke prikaza</string>
     <string name="display_customisations">Prilagodbe prikaza</string>
     <string name="insulin_carb_ratios_etc_for_models">Inzulin, ugljikohidratni omjeri itd. za modele</string>
@@ -237,7 +237,7 @@
     <string name="shows_a_persistent_notification">Prikazuje trajan graf obavijesti, vidljiv na zaključanom ekranu te sprečava android da ugasi ovaj servis.</string>
     <string name="list_of_receivers">Lista primača (receivera)</string>
     <string name="extra_tags_for_logging">Dodatni tagovi za zapise</string>
-    <string name="extra_tags_dialog_message">Ovdje uneseni tagovi biti će zapisani u xDrip. Format je tag:razina. Razina može biti v,d,i. Kao primjer bgreading:i,DexCollectionService:v. Ovi tagovi će biti zapisani kao niski prioritet u listu grešaka i događaja.</string>
+    <string name="extra_tags_dialog_message">Ovdje uneseni tagovi biti će zapisani u GlucoMate. Format je tag:razina. Razina može biti v,d,i. Kao primjer bgreading:i,DexCollectionService:v. Ovi tagovi će biti zapisani kao niski prioritet u listu grešaka i događaja.</string>
     <string name="extra_tags_dialog_title">Unesite više tagova koje želite da budu zapisivani</string>
     <string name="data_source_settings">Postavke izvora podataka</string>
     <string name="smart_watch_features">Značajke pametnog sata</string>
@@ -317,7 +317,7 @@
     <string name="speak_your_treatment">Govori svoj tretman npr.:\nx.x jedinica inzulina / xx grama ugljikohidrata</string>
     <string name="speech_recognition_is_not_supported">Prepoznavanje govora nije podržano</string>
     <string name="treatment_note">Bilješka tretmana</string>
-    <string name="accessibility_description">xDrip koristi značajku pristupačnosti samo za podešavanje zaslona kada je uređaj zaključan. Ovo je vjerojatno korisno samo ako imate telefon sa značajkom Always On Display i ako je imate omogućenu. xDrip ne komunicira s Androidom ni na koji drugi način.</string>
+    <string name="accessibility_description">GlucoMate koristi značajku pristupačnosti samo za podešavanje zaslona kada je uređaj zaključan. Ovo je vjerojatno korisno samo ako imate telefon sa značajkom Always On Display i ako je imate omogućenu. GlucoMate ne komunicira s Androidom ni na koji drugi način.</string>
     <string name="could_not_export_database">Nije moguć izvoz baze :(</string>
     <string name="exported_to">"Izvezeno u "</string>
     <string name="default_to_voice_input_next_time">Početne postavke za glasovni unos sljedeći puta</string>
@@ -376,7 +376,7 @@
     <string name="settings_on_external_storage">Postavke na eksternoj memoriji za pohranu</string>
     <string name="get_notified_of_new_apk_releases">Obavijesti me o novim apk izdanjima</string>
     <string name="choose_stable_beta_or_alpha_releases">Odaberite Stable, Beta ili Alpha izdanja</string>
-    <string name="web_feedback_form_for_sending_messages">Web forma za davanje povratnre informacije u svrhu slanja programerima poruka i rejtinga za xDrip+</string>
+    <string name="web_feedback_form_for_sending_messages">Web forma za davanje povratnre informacije u svrhu slanja programerima poruka i rejtinga za GlucoMate</string>
     <string name="be_master_for_followers">Budi glavni (master) za sljedbenike (followers)</string>
     <string name="this_device_will_send_data_to_followers">Ovaj uređaj će slati podatke sljedbenicima (followers)</string>
     <string name="disable_all_sync_features">Onemoguće svu sinkronizaciju</string>
@@ -612,7 +612,7 @@
     <string name="libre_use_smoothed_data_title">Glatki Libre podaci.</string>
     <string name="retrieve_blukon_history_title">Dohvaćanje Libre povijesti</string>
     <string name="retrieve_blukon_history_summary">Dohvaćanje propuštene povijesti s Blukon uređaja pri ponovnom spajanju sa senzorom.</string>
-    <string name="interpret_share_raw">Ukoliko se koristi Share, xDrip će prikazati vrijednosti koje su uobičajeno skrivene na primaču (receiveru).</string>
+    <string name="interpret_share_raw">Ukoliko se koristi Share, GlucoMate će prikazati vrijednosti koje su uobičajeno skrivene na primaču (receiveru).</string>
     <string name="interpret_raw">Interpretiraj sirove vrijednosti</string>
     <string name="use_infrequent_calibrations">Ukoliko je potrebno, kolisti baždarenja iz prijeašnjeg vremena, npr. ako su baždarenja rijetko rađena.</string>
     <string name="infrequent_calibrations">Rijetka baždarenja</string>
@@ -674,11 +674,11 @@
     <string name="show_expiry_time">Prikaži vrijeme isteka senzora bazirano na 14.5 dana</string>
     <string name="show_sensor_age">Prikaži starost senzora na glavnom ekranu</string>
     <string name="change_sensor_total_days">Izmjeni ukupne dane senzora</string>
-    <string name="nfc_scanning_xdrip_open">NFC skeniranje će se pojaviti samo kada je xDrip+ aplikacija vidljiva</string>
+    <string name="nfc_scanning_xdrip_open">NFC skeniranje će se pojaviti samo kada je GlucoMate aplikacija vidljiva</string>
     <string name="nfc_scanning_launcher">NFC skeniranje će također raditi na ekranu za pokretanje aplikacija</string>
-    <string name="scan_when_app_closed">Skeniranje i kada nismo u xDrip+</string>
+    <string name="scan_when_app_closed">Skeniranje i kada nismo u GlucoMate</string>
     <string name="vibrate_scanning_status">Vibriraj za označavanje status skeniranja</string>
-    <string name="beep_when_scanning_within_app">Zvučni signal kod skeniranja unutar xDrip+ aplikacije</string>
+    <string name="beep_when_scanning_within_app">Zvučni signal kod skeniranja unutar GlucoMate aplikacije</string>
     <string name="use_multi_block">Koristi bržu multi-block metodu čitanja</string>
     <string name="use_any_tag">Koristi any-tag optimiziranu metodu čitanja</string>
     <string name="low_level_value">Dijagnostika/prototip vrijednosti duboke razine</string>
@@ -785,7 +785,7 @@
     <string name="force_english_text">Prisili engleski tekst</string>
     <string name="using_local_language">Trenutno se koristi lokalni jezik vašeg uređaja</string>
     <string name="forcing_alternate_language">Trenutno se prisiljava upotreba alternativnog jezika</string>
-    <string name="need_alternate_language">Ukoliko trebate prijevod za alternativni jezik u sklopu xDrip+</string>
+    <string name="need_alternate_language">Ukoliko trebate prijevod za alternativni jezik u sklopu GlucoMate</string>
     <string name="chosse_language">Odaberite određeni jezik</string>
     <string name="widget_range_lines">Linije u rasponu na widgetu</string>
     <string name="show_range_on_widget">Prikaži linje Visoko i Nisko na widgetu.</string>
@@ -899,13 +899,13 @@
     <string name="bluereader_position">provjerite položaj blueReader-a na senzoru, jer nije mogao očitati!</string>
     <string name="bluereaderuglystate">BlueReader je pronađen u neispravnom stanju! Sada će se sada isključiti, a vi ga ponovno uključite (kratki pritisak na tipku). Nakon toga blueReader bi trebao raditi kako se očekuje!</string>
     <string name="offical_msg">Službena aplikacija</string>
-    <string name="aggressive_power_manager">Vaš uređaj ima agresivnu aplikaciju za upravljanje potrošnjom baterije. U principu je ona dostupna kroz postavke sustava. Molimo osigurajte da je xDrip izuzet od restrikcija.</string>
+    <string name="aggressive_power_manager">Vaš uređaj ima agresivnu aplikaciju za upravljanje potrošnjom baterije. U principu je ona dostupna kroz postavke sustava. Molimo osigurajte da je GlucoMate izuzet od restrikcija.</string>
     <string name="use_conflict_msg">može pokušati pristupiti i uređaju odašiljača i to može uzrokovati probleme s obje aplikacije</string>
     <string name="use_confict_msg_glimp">Možete prilagoditi Glimp postavke: opcije -&gt; uređaji -&gt; poništite odabir opcije Bluetooth</string>
     <string name="eng_mode_is_on">Omogućen je inženjerski način rada. Onemogućite ga osim ako niste sigurni da vam je potreban jer može uzrokovati neočekivano ponašanje.</string>
     <string name="yes">Da</string>
     <string name="enable">Omogući</string>
-    <string name="xdrip_compatible_features">xDrip + %s značajke</string>
+    <string name="xdrip_compatible_features">GlucoMate + %s značajke</string>
     <string name="garmin">Garmin</string>
     <string name="fitbit">Fitbit</string>
     <string name="enable_local_web_server_feature">Omogućiti značajku lokalnog web poslužitelja za Garmin watchface?</string>
@@ -940,15 +940,15 @@
     <string name="g6_sensor_code">G6 senzor kod</string>
     <string name="please_enter_printed_calibration_code">Molimo unesite otisnuti kalibracijski kod, 4 znamenke, npr. 5678</string>
     <string name="enable_update_checks">Omogućiti provjere ažuriranja?</string>
-    <string name="you_can_easily_roll_back_dialog_msg">Ukoliko niste zadovoljni sa novom verzijom aplikacije xDrip, možete se jednostavno vratiti na prijašnje verzije jednostavno ponovno pokrečući APK instalaciju za prijašnju verziju iz vašeg Downloads foldera.\n\nŽelite li omogućiti provjeru ažuriranja?</string>
+    <string name="you_can_easily_roll_back_dialog_msg">Ukoliko niste zadovoljni sa novom verzijom aplikacije GlucoMate, možete se jednostavno vratiti na prijašnje verzije jednostavno ponovno pokrečući APK instalaciju za prijašnju verziju iz vašeg Downloads foldera.\n\nŽelite li omogućiti provjeru ažuriranja?</string>
     <string name="hey_fam">Hej Fam...</string>
-    <string name="you_have_update_checks_off">Provjere ažuriranja su isključenje!\n\nTrudimo se kroz vrijeme popraviti bugove i greške te dodati nove značajke xDrip+ aplikacije.\n\nSvakih 60 dana ovaj podsjetnik će se pojaviti kako bi vas pitao želite li uključiti provjere ažuriranja.</string>
+    <string name="you_have_update_checks_off">Provjere ažuriranja su isključenje!\n\nTrudimo se kroz vrijeme popraviti bugove i greške te dodati nove značajke GlucoMate aplikacije.\n\nSvakih 60 dana ovaj podsjetnik će se pojaviti kako bi vas pitao želite li uključiti provjere ažuriranja.</string>
     <string name="update_checking_enabled">Provjera ažuriranja je uključena!</string>
     <string name="cancel_alarm">Otkazati alarm?</string>
     <string name="please_confirm_to_cancel_the_alert">Molimo potvrdite otkazivanje upozorenja?</string>
     <string name="yes_cancel">Da, otkaži</string>
     <string name="warning_no_alert_will_be_played_in_silent_mode">Upozorenje, neće se čuti niti jedno upozorenje kada je telefon u tiho/vibracija načinu rada!!!</string>
-    <string name="automatic_message_from_xdrip">automatska poruka od xDrip+</string>
+    <string name="automatic_message_from_xdrip">automatska poruka od GlucoMate</string>
     <string name="zero_zero_zero_zero">0000</string>
     <string name="emergency_messages">Hitne poruke</string>
     <string name="emergency_message_feature">Značajke hitnih poruka</string>
@@ -997,7 +997,7 @@
     <!-- NocturneConnectActivity (deep link receiver) -->
     <!-- NocturneConnectHelper (device flow UI) -->
     <string name="title_broadcast_service_api">API usluge emitiranja</string>
-    <string name="summary_broadcast_service_api">Omogućuje xDrip komunikaciju s aplikacijama trećih strana pomoću novog API-ja</string>
+    <string name="summary_broadcast_service_api">Omogućuje GlucoMate komunikaciju s aplikacijama trećih strana pomoću novog API-ja</string>
     <!-- Maybe we can use them later?
     <string name="title_clfollow_user">CareLink Username</string>
     <string name="summary_clfollow_user">CareLink login username</string>
@@ -1074,13 +1074,13 @@
     <string name="output_error">Greška izlaza:</string>
     <string name="security_error">Sigurnosna pogreška:</string>
     <string name="please_grant_permission">Molimo dajte dopuštenje</string>
-    <string name="drive_permission_blurb">Za automatsko sigurnosno kopiranje xDrip treba dopuštenje za korištenje vašeg Google diska.\n\nxDrip programeri ne mogu pristupiti vašim datotekama niti vidjeti vaše osobne podatke.</string>
+    <string name="drive_permission_blurb">Za automatsko sigurnosno kopiranje GlucoMate treba dopuštenje za korištenje vašeg Google diska.\n\nGlucoMate programeri ne mogu pristupiti vašim datotekama niti vidjeti vaše osobne podatke.</string>
     <string name="cloud_backup">Sigurnosna kopija u oblaku</string>
-    <string name="select_automatic_or_select_alternate">Odaberite Automatski za xDrip za upravljanje datotekama na Google disku ili odaberite alternativnu određenu datoteku za korištenje ako je trebate vratiti s drugog mjesta.</string>
+    <string name="select_automatic_or_select_alternate">Odaberite Automatski za GlucoMate za upravljanje datotekama na Google disku ili odaberite alternativnu određenu datoteku za korištenje ako je trebate vratiti s drugog mjesta.</string>
     <string name="restoring_backup_will_erase_warning">Vraćanje sigurnosne kopije izbrisat će vaše trenutne postavke i podatke s njima iz sigurnosne kopije.\n\nJeste li potpuno sigurni da to želite učiniti?</string>
     <string name="this_backup_looks_like_came_from_different_format_string">Ova sigurnosna kopija izgleda kao da je došla s drugog uređaja:\n%s\nJeste li sigurni da želite vratiti iz ove sigurnosne kopije?</string>
     <string name="megabyte_format_string">%.1f MB</string>
-    <string name="manual_selection_google_drive_file_warning">Odabrali ste datoteku s Google diska, ali njome ne upravlja automatski xDrip pa se može koristiti samo za ručno sigurnosno kopiranje i vraćanje.\n\nNeće se dogoditi automatsko sigurnosno kopiranje ove datoteke.\n\nNastaviti?
+    <string name="manual_selection_google_drive_file_warning">Odabrali ste datoteku s Google diska, ali njome ne upravlja automatski GlucoMate pa se može koristiti samo za ručno sigurnosno kopiranje i vraćanje.\n\nNeće se dogoditi automatsko sigurnosno kopiranje ove datoteke.\n\nNastaviti?
 CONTEXTREQUEST?</string>
     <string name="alternate_file_selected_warning">Odabrali ste alternativnu datoteku. Obično bi to bilo samo vraćanje iz lokalno pohranjene sigurnosne kopije.\n\nNeće se dogoditi automatsko sigurnosno kopiranje ove datoteke.\n\nNastaviti?</string>
     <string name="use_background_scans">Koristite skeniranje u pozadini</string>

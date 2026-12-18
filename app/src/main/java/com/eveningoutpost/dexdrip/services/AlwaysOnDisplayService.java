@@ -67,7 +67,7 @@ public class AlwaysOnDisplayService extends AccessibilityService {
         }
 
         layoutParams.format = TRANSLUCENT;
-        layoutParams.setTitle("xDrip Always On");
+        layoutParams.setTitle("GlucoMate Always On");
         layoutParams.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
         layoutParams.verticalMargin = 0f;
 

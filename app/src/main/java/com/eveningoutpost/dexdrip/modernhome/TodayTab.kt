@@ -298,8 +298,8 @@ private fun SetupCard(snapshot: HomeSnapshot, onFix: (HomeFormat.SetupItem) -> U
                 HomeFormat.SetupItem.BLUETOOTH_OFF -> NavRow("Turn on Bluetooth",
                     detail = "Your sensor can't send readings while it's off.", accent = c.urgentLow) { onFix(item) }
                 HomeFormat.SetupItem.BLUETOOTH_PERMISSION -> NavRow("Allow location for Bluetooth",
-                    detail = "Android needs it before xDrip can find your sensor.", accent = c.high) { onFix(item) }
-                HomeFormat.SetupItem.BACKGROUND -> NavRow("Let xDrip run in the background",
+                    detail = "Android needs it before GlucoMate can find your sensor.", accent = c.high) { onFix(item) }
+                HomeFormat.SetupItem.BACKGROUND -> NavRow("Let GlucoMate run in the background",
                     detail = "Without this, Android can pause readings and alarms.", accent = c.high) { onFix(item) }
                 HomeFormat.SetupItem.FIRST_READING -> {}
             }

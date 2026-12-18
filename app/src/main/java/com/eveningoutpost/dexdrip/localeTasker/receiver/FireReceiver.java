@@ -269,7 +269,7 @@ public final class FireReceiver extends BroadcastReceiver {
                                         JoH.static_toast_long("Collector restarted by Tasker");
                                         break;
                                     case "APP":
-                                        JoH.static_toast_long("xDrip restarted by Tasker");
+                                        JoH.static_toast_long("GlucoMate restarted by Tasker");
                                         JoH.hardReset();
                                         break;
                                     default:

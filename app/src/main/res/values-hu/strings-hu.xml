@@ -70,7 +70,7 @@
     <string name="wifi_recievers_dialog_title">Vevői IP-címek és portok megadása (MongoDB címe is, ha szükséges)</string>
     <!-- Location Settings -->
     <string name="location_not_found_title">Helymeghatározás nincs engedélyezve</string>
-    <string name="location_not_found_message">A Bluetooth keresés használatához a helymeghatározás engedélyezése szükséges az újabb készülékeken. Az xDrip nem használja ezeket az adatokat, kivéve a Vészhelyzeti üzenet készítésekor</string>
+    <string name="location_not_found_message">A Bluetooth keresés használatához a helymeghatározás engedélyezése szükséges az újabb készülékeken. Az GlucoMate nem használja ezeket az adatokat, kivéve a Vészhelyzeti üzenet készítésekor</string>
     <string name="location_yes">Bekapcsol</string>
     <!-- broadcast settings -->
     <string name="pref_title_broadcast_enabled">Helyi adatszórás</string>
@@ -216,7 +216,7 @@
     <string name="calibration_alerts">Kalibrációs emlékeztető</string>
     <string name="missed_reading_alert">Elmulasztott VC-érték riasztás</string>
     <string name="other_alerts">További riasztások</string>
-    <string name="extra_alerts_xdrip_plus">További riasztások (xDrip+)</string>
+    <string name="extra_alerts_xdrip_plus">További riasztások (GlucoMate)</string>
     <string name="persistent_high_alert">Folyamatos magas érték</string>
     <string name="persistent_high_alert_enable">Bekapcsol</string>
     <string name="title_persistent_high_threshold">Határérték</string>
@@ -229,7 +229,7 @@
     <string name="extrapolate_data_to_try_to_predict_lows">Megpróbálja kiszámolni az esetleges hypot</string>
     <string name="alarm_at_forecasted_low_mins">Riasztás várható hypo előtt ennyi perccel</string>
     <string name="title_forecast_low_threshold">Határérték</string>
-    <string name="other_xdrip_plus_alerts">További xDrip+ riasztások</string>
+    <string name="other_xdrip_plus_alerts">További GlucoMate riasztások</string>
     <string name="xdrip_plus_display_settings">xDrip+ kijelző</string>
     <string name="display_customisations">Képernyő testreszabása</string>
     <string name="insulin_carb_ratios_etc_for_models">Inzulin, CH arány stb. modellezéshez</string>
@@ -253,7 +253,7 @@
     <string name="summary_compact_ongoing_notification">Engedélyezi a grafikon elrejtését az értesítésben, és csak az aktuális VC-értéket mutassa.</string>
     <string name="list_of_receivers">Vevők listája</string>
     <string name="extra_tags_for_logging">További naplózandó adatok</string>
-    <string name="extra_tags_dialog_message">Az xDrip naplózza az itt megadott tag-eket. Formája: tag:level (adat:szint). A szint lehet v, d vagy i. Például bgreading:i, DexCollectionService:v. Ezeket az adatok alacsony prioritással kerülnek rögzítésre a Hiba- és eseménynaplóban.</string>
+    <string name="extra_tags_dialog_message">Az GlucoMate naplózza az itt megadott tag-eket. Formája: tag:level (adat:szint). A szint lehet v, d vagy i. Például bgreading:i, DexCollectionService:v. Ezeket az adatok alacsony prioritással kerülnek rögzítésre a Hiba- és eseménynaplóban.</string>
     <string name="extra_tags_dialog_title">Adja meg a naplózandó adatokat (tag)</string>
     <string name="data_source_settings">Adatforrás beállítások</string>
     <string name="smart_watch_features">Okosórák</string>
@@ -337,7 +337,7 @@
     <string name="speak_your_treatment">Kezelés felolvasása pl.:\nx.x egység inzulin / xx gram szénhidrát</string>
     <string name="speech_recognition_is_not_supported">Beszédfelismerés nem támogatott</string>
     <string name="treatment_note">Jegyzet kezelésről</string>
-    <string name="accessibility_description">Az xDrip a lezárt képernyőn való megjelenítésre a kisegítő lehetőségeket használja. Ez akkor hasznos, ha a telefonja Always On Display funkcióval rendelkezik és azt be is kapcsolta. Az xDrip más módon nem használja az Androidot.</string>
+    <string name="accessibility_description">Az GlucoMate a lezárt képernyőn való megjelenítésre a kisegítő lehetőségeket használja. Ez akkor hasznos, ha a telefonja Always On Display funkcióval rendelkezik és azt be is kapcsolta. Az GlucoMate más módon nem használja az Androidot.</string>
     <string name="could_not_export_database">Sikertelen az Adatbázis exportálása :(</string>
     <string name="exported_to">"Exportálás ide "</string>
     <string name="default_to_voice_input_next_time">Alapértelmezetten beszédfelismeréssel</string>
@@ -396,7 +396,7 @@
     <string name="settings_on_external_storage">Beállítások mentése/betöltése</string>
     <string name="get_notified_of_new_apk_releases">Értesítés új xDrip verzióról</string>
     <string name="choose_stable_beta_or_alpha_releases">Stabli, béta vagy alfa verziók választása</string>
-    <string name="web_feedback_form_for_sending_messages">Üzenet és app értékelés küldése az xDrip fejlesztőjének</string>
+    <string name="web_feedback_form_for_sending_messages">Üzenet és app értékelés küldése az GlucoMate fejlesztőjének</string>
     <string name="be_master_for_followers">Master-ként beállítás</string>
     <string name="this_device_will_send_data_to_followers">Ez a készülék fog adatot küldeni a Követőknek</string>
     <string name="disable_all_sync_features">Minden szinkronizáció szüneteltetése</string>
@@ -635,7 +635,7 @@
     <string name="libre_use_smoothed_data_title">Adatgörbe simítása.</string>
     <string name="retrieve_blukon_history_title">Historikus adatok</string>
     <string name="retrieve_blukon_history_summary">A Blukonhoz visszacsatlakozásakor a kihagyott időszak adatainak visszatöltése.</string>
-    <string name="interpret_share_raw">Ha a Share-t használja, az xDrip azokat az értékeket is mutatja, amelyek normál esetben a vevő elől rejtve maradnak.</string>
+    <string name="interpret_share_raw">Ha a Share-t használja, az GlucoMate azokat az értékeket is mutatja, amelyek normál esetben a vevő elől rejtve maradnak.</string>
     <string name="interpret_raw">Nyers adatok értelmezése</string>
     <string name="use_infrequent_calibrations">Szükség esetén használjon régebbi kalibrációkat, pl. ha ritkán kalibrál.</string>
     <string name="infrequent_calibrations">Ritka kalibráció</string>
@@ -696,11 +696,11 @@
     <string name="show_expiry_time">Szenzorlejárat megjelenítése 14,5 nappal számítva</string>
     <string name="show_sensor_age">Szenzor életkor megjelenítése a főképernyőn</string>
     <string name="change_sensor_total_days">Szenzor élettartam (nap) beállítása</string>
-    <string name="nfc_scanning_xdrip_open">NFC szkennelés csak akkor, ha xDrip+ előtérben van</string>
+    <string name="nfc_scanning_xdrip_open">NFC szkennelés csak akkor, ha GlucoMate előtérben van</string>
     <string name="nfc_scanning_launcher">NFC szkennelés az android kezdőképernyőről is</string>
-    <string name="scan_when_app_closed">NFC szkennelés, ha xDrip nem fut</string>
+    <string name="scan_when_app_closed">NFC szkennelés, ha GlucoMate nem fut</string>
     <string name="vibrate_scanning_status">Szkennelés állapotjelzése rezgéssel</string>
-    <string name="beep_when_scanning_within_app">Csippanás xDrip app-pal szkenneléskor</string>
+    <string name="beep_when_scanning_within_app">Csippanás GlucoMate app-pal szkenneléskor</string>
     <string name="use_multi_block">Használja a gyorsabb multi-blokk olvasást</string>
     <string name="use_any_tag">Any-tag optimalizált olvasás</string>
     <string name="low_level_value">Rendszerrel kapcsolatos diagnosztikai/prototípus érték</string>
@@ -725,7 +725,7 @@
     <string name="skip_local_lan">Ne legyen feltöltés, ha nincsen helyi hálózati kapcsolat 192.168.x.x címzésű helyi kiszolgálók esetén.</string>
     <string name="skip_lan_uploads">LAN-feltöltés mellőzése</string>
     <string name="mongo_load_transmitter_data_title">Libre távadó adatok feltöltése</string>
-    <string name="mongo_load_transmitter_data_summary">Engedély arra, hogy több xDrip app is csatlakozhasson ugyanahhoz a BT eszközhöz. Ez lehetővé teszi a MiaoMiao távadó Libre rendszer teljes lefedettségét vagy hogy egyszerre két személy csatlakozzon ugyanahhoz a BT eszközhöz.</string>
+    <string name="mongo_load_transmitter_data_summary">Engedély arra, hogy több GlucoMate app is csatlakozhasson ugyanahhoz a BT eszközhöz. Ez lehetővé teszi a MiaoMiao távadó Libre rendszer teljes lefedettségét vagy hogy egyszerre két személy csatlakozzon ugyanahhoz a BT eszközhöz.</string>
     <string name="influxdb_sync">Bekapcsolás</string>
     <string name="influxdb_uri">InfluxDB URI</string>
     <string name="influxdb_database_name">InfluxDB adatbázis neve</string>
@@ -927,7 +927,7 @@
     <string name="eng_mode_is_on">Fejlesztői mód aktiválva. Kapcsolja ki, kivéve, ha biztos benne, hogy szüksége van rá, mert az app váratlan működését okozhatja.</string>
     <string name="yes">Igen</string>
     <string name="enable">Bekapcsol</string>
-    <string name="xdrip_compatible_features">xDrip+ %s beállítások</string>
+    <string name="xdrip_compatible_features">GlucoMate %s beállítások</string>
     <string name="garmin">Garmin</string>
     <string name="fitbit">Fitbit</string>
     <string name="enable_local_web_server_feature">Engedélyezi webszerver indítását a Garmin óralaphoz?</string>
@@ -962,7 +962,7 @@
     <string name="g6_sensor_code">G6 szenzor kód</string>
     <string name="please_enter_printed_calibration_code">Adja meg a nyomtatott kalibrációs kód értéket (4 számjegy, pl. 5678)</string>
     <string name="enable_update_checks">Engedélyezi a frissítések keresését?</string>
-    <string name="you_can_easily_roll_back_dialog_msg">Ha nem tetszik az új xDrip verzió, visszatérhet az előzőhöz, ha újratelepíti a régi APK-t.\n\nEngedélyezi a frissítések keresését?</string>
+    <string name="you_can_easily_roll_back_dialog_msg">Ha nem tetszik az új GlucoMate verzió, visszatérhet az előzőhöz, ha újratelepíti a régi APK-t.\n\nEngedélyezi a frissítések keresését?</string>
     <string name="hey_fam">Kapcsolatfelvétel és frissítés</string>
     <string name="you_have_update_checks_off">Kikapcsolta a frissítések keresését!\n\nIgyekszünk a hibákat javítani és új funkciókat adni az xDrip-hez.\n\nEz az emlékeztető 60 naponta jelenik meg.</string>
     <string name="update_checking_enabled">Frissítéskeresés bekapcsolva!</string>
@@ -970,7 +970,7 @@
     <string name="please_confirm_to_cancel_the_alert">Erősítse meg a riasztás leállítását!</string>
     <string name="yes_cancel">Igen, leállítom</string>
     <string name="warning_no_alert_will_be_played_in_silent_mode">Figyelmeztetés! A telefonja Néma üzemmódjában nem kap riasztást!!!</string>
-    <string name="automatic_message_from_xdrip">automatikus üzenet xDrip+-ból</string>
+    <string name="automatic_message_from_xdrip">automatikus üzenet GlucoMate+-ból</string>
     <string name="zero_zero_zero_zero">0000</string>
     <string name="emergency_messages">Vészhelyzeti üzenet</string>
     <string name="emergency_message_feature">Vészhelyzeti üzenetek bekapcsolása</string>
@@ -1163,7 +1163,7 @@
     <string name="need_permission_to_access_audio_files">Engedély szükséges a hangfájlok eléréséhez</string>
     <string name="need_contacts_permission_to_select_message_recipients">Névjegyek engedélyezése szükséges a címzettek kiválasztásához</string>
     <string name="need_storage_permission_to_access_all_ringtones">Tárhely engedély szükséges a csengőhangok eléréséhez</string>
-    <string name="xdrip_needs_whitelisting_for_proper_performance">Az xDrip megfelelő működéséhez engedélyek szükségesek</string>
+    <string name="xdrip_needs_whitelisting_for_proper_performance">Az GlucoMate megfelelő működéséhez engedélyek szükségesek</string>
     <string name="overwrite_slope_engineering_only">Meredekség felülírása (csak fejlesztői módban!)</string>
     <string name="overwrite_intercept_engineering_only">Metszéspont felülírása (csak fejlesztői módban!)</string>
     <string name="manual_overwrite_not_possible">Nem lehet kézileg felülírni!</string>
@@ -1187,7 +1187,7 @@
     <string name="title_send_treatments_to_nightscout">Kezelések</string>
     <string name="summary_warn_nightscout_failures">Értesítés és hangjelzés, ha a Nightscout feltöltés sikertelen.</string>
     <string name="title_warn_nightscout_failures">Hibajelzés</string>
-    <string name="summary_warn_nightscout_multi_site_upload_failure">Az xDrip akkor is törli a feltöltési listát, ha csak az egyik oldal feltöltése sikeres, a többit pedig befejezetlenül hagyja. Ez azt jelenti, szükség van a korábbi adatok feltöltésére.</string>
+    <string name="summary_warn_nightscout_multi_site_upload_failure">Az GlucoMate akkor is törli a feltöltési listát, ha csak az egyik oldal feltöltése sikeres, a többit pedig befejezetlenül hagyja. Ez azt jelenti, szükség van a korábbi adatok feltöltésére.</string>
     <string name="title_warn_nightscout_multi_site_upload_failure">Riasztás több NS oldalra történő feltöltési hiba esetén</string>
     <string name="summary_nightscout_device_append_source_info">G5 esetén küldi a kollektor típusát (pl. OB1) és a visszatöltés állapotát Nightscout-ba</string>
     <string name="title_nightscout_device_append_source_info">Adatforrás jellemzői</string>
@@ -1223,7 +1223,7 @@
     <string name="view_old_error_log">Régi naplóforma</string>
     <string name="return_to_home_screen">Vissza a kezdőképernyőre</string>
     <string name="title_broadcast_service_api">Adattovábbitási API</string>
-    <string name="summary_broadcast_service_api">Lehetővé teszi az xDrip adatcseréjét harmadik féltől származó applikációkkal</string>
+    <string name="summary_broadcast_service_api">Lehetővé teszi az GlucoMate adatcseréjét harmadik féltől származó applikációkkal</string>
     <string name="title_enable_iob_in_api_endpoint">IoB-érték API-n küldése</string>
     <string name="summary_enable_iob_in_api_endpoint">Aktív inzulin (IoB) értékjelentés engedélyezése egyes okosórák által használt Web Service API végpontban</string>
     <string name="title_fetch_iob_from_companion_app">IoB érték lekérése a Companion App-ból</string>
@@ -1417,8 +1417,8 @@
     <string name="title_aod_use_center_bottom">Középen alul legyen</string>
     <string name="summary_aod_use_bottom">AOD Widget-et a képernyő utolsó ötödén mutassa</string>
     <string name="title_aod_use_bottom">Alul legyen</string>
-    <string name="summary_show_home_on_boot">xDrip kezdőképernyő mutatása bootolás után automatikusan</string>
-    <string name="title_show_home_on_boot">xDrip mutatása bootolás után</string>
+    <string name="summary_show_home_on_boot">GlucoMate kezdőképernyő mutatása bootolás után automatikusan</string>
+    <string name="title_show_home_on_boot">GlucoMate mutatása bootolás után</string>
     <string name="eula">Végfelhasználói licencszerződés</string>
     <string name="summary_plus_accept_follower_actions">Kezelések és kalibrációk engedélyezése a követőktől</string>
     <string name="title_plus_accept_follower_actions">Követőről vezérlés engedélyezése</string>
@@ -1566,7 +1566,7 @@
     <string name="calibrate">Kalibrálás</string>
     <string name="confirm_delete">Törlés megerősítése</string>
     <string name="are_you_sure_you_want_to_delete_this_treatment">Biztosan törölni akarja ezt a kezelési jegyzetet?</string>
-    <string name="toast_treatment_more_than_one_hour_in_the_future">Az xDrip nem fogad el a jelenidőnél egy órával későbbi kezeléseket.</string>
+    <string name="toast_treatment_more_than_one_hour_in_the_future">Az GlucoMate nem fogad el a jelenidőnél egy órával későbbi kezeléseket.</string>
     <string name="no_data_received_from_master_yet">Még nem érkezett adat a Master-től</string>
     <string name="last_from_master_">Utolsó a Mastertől: </string>
     <string name="prepare_to_test">Felkészülni a tesztre!</string>
@@ -1574,7 +1574,7 @@
     <string name="running_test_with_number_123">Tesztelés ezzel a számmal: 123</string>
     <string name="unusual_internal_context_problem__please_report">Szokatlan belső programhiba - kérem, jelentse</string>
     <string name="cannot_start__please_report_context_problem">Nem lehet indítani - kérem jelentse</string>
-    <string name="xdrip_will_not_work_below_android_version_42">Legalább Android 4.2 szükséges az xDrip használatához</string>
+    <string name="xdrip_will_not_work_below_android_version_42">Legalább Android 4.2 szükséges az GlucoMate használatához</string>
     <string name="xdrip_oop2_not_installed">Libre 2/Libre US szenzorok használatához szükséges az oop2 app.</string>
     <string name="this_app_needs_battery_optimization_whitelisting_or_it_will_not_work_well_please_reset_app_preferences">Az akkuhasználat optimalizálását kapcsolja ki az xDrip esetében. Állítsa be!</string>
     <string name="setting_disabled_">Beállítás nem aktív :)</string>
@@ -1654,8 +1654,8 @@
     <string name="title_widget_hide_graph">Widget grafikon elrejtése</string>
     <string name="summary_illustrate_remote_data">Kapott távoli adatok megjelenítése (csak diagnosztika)</string>
     <string name="title_illustrate_remote_data">Távoli adatok eltérő jelölése</string>
-    <string name="summary_show_accessibility_settings">Ha telefonja rendelkezik Always On Display funkcióval, akkor az xDrip widgetet ott engedélyezheti az xDrip szolgáltatás engedélyezésével az Android rendszerbeállítások oldalon.</string>
-    <string name="title_show_accessibility_settings">xDrip AOD-n (kisegítő szolgáltatásként)</string>
+    <string name="summary_show_accessibility_settings">Ha telefonja rendelkezik Always On Display funkcióval, akkor az GlucoMate widgetet ott engedélyezheti az GlucoMate szolgáltatás engedélyezésével az Android rendszerbeállítások oldalon.</string>
+    <string name="title_show_accessibility_settings">GlucoMate AOD-n (kisegítő szolgáltatásként)</string>
     <string name="title_multiple_insulin_types_settings">Többféle inzulin</string>
     <string name="summary_multiple_insulin_types_settings">Beállítások többféle inzulin használatakor</string>
     <string name="title_multiple_insulin_types">Többféle inzulin</string>
@@ -1707,7 +1707,7 @@
     <string name="Dose">Adag</string>
     <string name="choose_type">Válasszon típust</string>
     <string name="invalid_serial">Érvénytelen szériaszám</string>
-    <string name="allow_do_not_disturb_text">Adjon Ne zavarjanak-engedélyt az xDrip-nek a rendszerbeállításokban a következő oldalon, hogy akkor is tudjon figyelmeztetni az xDrip, ha az Androidban a Ne zavarjanak funkció aktív</string>
+    <string name="allow_do_not_disturb_text">Adjon Ne zavarjanak-engedélyt az xDrip-nek a rendszerbeállításokban a következő oldalon, hogy akkor is tudjon figyelmeztetni az GlucoMate, ha az Androidban a Ne zavarjanak funkció aktív</string>
     <string name="graphical_editor_for_pump_basal">Pumpák bázisinzulin-profiljának szerkesztése</string>
     <string name="basal_profile_editor">Bázisinzulin-profil szerkesztő</string>
     <string name="import_sounds">Hangok importálása</string>
@@ -1782,15 +1782,15 @@
     <string name="output_error">Kimeneti hiba:</string>
     <string name="security_error">Biztonsági hiba:</string>
     <string name="please_grant_permission">Alkalmazásengedély adása</string>
-    <string name="drive_permission_blurb">Az automatikus biztonsági mentéshez az xDrip-nek engedélyre van szüksége a Google Drive használatához.\n\nAz xDrip fejlesztői nem férhetnek hozzá a fájljaihoz, és nem láthatják a személyes adatait.</string>
+    <string name="drive_permission_blurb">Az automatikus biztonsági mentéshez az xDrip-nek engedélyre van szüksége a Google Drive használatához.\n\nAz GlucoMate fejlesztői nem férhetnek hozzá a fájljaihoz, és nem láthatják a személyes adatait.</string>
     <string name="cloud_backup">Biztonsági mentés felhőbe</string>
     <string name="restoring_backup_will_erase_warning">A visszaállítás lecseréli a készüléken levő beállításokat a mentettekre.\n\nBiztos, hogy ezt szeretné?</string>
     <string name="you_cannot_undo_delete_alert">A döntés nem visszafordítható!\n\nBiztos, hogy törölni akarja a riasztást?</string>
     <string name="this_backup_looks_like_came_from_different_format_string">Ez a mentés egy másik készülékről való:\n%s\nBiztos, hogy a visszaállítását választja?</string>
     <string name="megabyte_format_string">%.1f MB</string>
-    <string name="manual_selection_google_drive_file_warning">Kiválasztott egy fájlt a Google Drive-ról, de ezt nem kezeli automatikusan az xDrip, így csak manuális biztonsági mentéshez és visszaállításhoz használható.\n\nNem történik automatikus biztonsági mentés ezzel a fájllal.\n\nFolytatja?</string>
+    <string name="manual_selection_google_drive_file_warning">Kiválasztott egy fájlt a Google Drive-ról, de ezt nem kezeli automatikusan az GlucoMate, így csak manuális biztonsági mentéshez és visszaállításhoz használható.\n\nNem történik automatikus biztonsági mentés ezzel a fájllal.\n\nFolytatja?</string>
     <string name="alternate_file_selected_warning">Egy alternatív fájlt választott. Ez általában csak egy helyileg tárolt biztonsági másolatból történő visszaállításra való.\n\nNem történik automatikus biztonsági mentés ezzel a fájllal.\n\nFolytatja?</string>
-    <string name="backup_file_security_error_advice">A biztonsági másolat fájl biztonsági hibát jelez. Általában ez azt jelenti, hogy újra ki kell választania, hogy továbbra is engedélyezze az xDrip hozzáférést.</string>
+    <string name="backup_file_security_error_advice">A biztonsági másolat fájl biztonsági hibát jelez. Általában ez azt jelenti, hogy újra ki kell választania, hogy továbbra is engedélyezze az GlucoMate hozzáférést.</string>
     <string name="invalid_time">Érvénytelen idő</string>
     <string name="none">semmi</string>
     <string name="format_string_ago">%s ezelőtt</string>
@@ -1816,7 +1816,7 @@
     <string name="title_Lib2_show_sense_on_status">Szenzoradatok</string>
     <string name="summary_Lib2_show_sense_on_status">Libre 2 szenzor adatainak mutatása az Állapot lapon.</string>
     <string name="import_qr_code_warning">Csak megbízható forrásokból importáljon beállításokat!\n\nKérjük, erősítse meg a következő beállítások importálását:\n\n</string>
-    <string name="scan_to_load_xdrip_settings">Szkenneljen az xDrip beállítások betöltéséhez</string>
+    <string name="scan_to_load_xdrip_settings">Szkenneljen az GlucoMate beállítások betöltéséhez</string>
     <string name="manage_permissions">Engedélyek kezelése</string>
     <string name="open_health_connect_settings_to_manually_manage_permissions">Health Connect megnyitása, kézi beállításokhoz</string>
     <string name="send_data_to_health_connect">Adatok küldése Health Connect-hez</string>
@@ -1875,7 +1875,7 @@
     <string name="first_successful_connection_to_transmitter_em">"Elso sikeres kapcsolódás a %1$s transzmitterhez a %2$s MAC-címen"</string>
     <string name="sensor_expiring">Szenzor lejárat</string>
     <string name="sensor_will_expire_in">Szenzor lejár: %1$s múlva</string>
-    <string name="xdrip_update">xDrip+ frissítés</string>
+    <string name="xdrip_update">GlucoMate frissítés</string>
     <string name="a_new_version_on_channel_1_s_is_available">A %1$s csatornán új verzió érhető el</string>
     <string name="today">Ma</string>
     <string name="yesterday">Tegnap</string>
@@ -1899,7 +1899,7 @@
     <string name="what_type_of_alert">Milyen típusú hang?</string>
     <string name="system_sound_alarm">Rendszerhang</string>
     <string name="custom_sound_alarm">Saját hang fájlból</string>
-    <string name="default_xdrip_sound">Alapértelmezett xDrip hang</string>
+    <string name="default_xdrip_sound">Alapértelmezett GlucoMate hang</string>
     <string name="glupro_bluetooth_scanning">Bluetooth keresés</string>
     <string name="need_bluetooth_permissions">Bluetooth engedély kell</string>
     <string name="glupro_disconnected">Szétkapcsolva</string>

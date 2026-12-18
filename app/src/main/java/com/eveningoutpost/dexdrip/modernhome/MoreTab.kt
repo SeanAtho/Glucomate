@@ -51,7 +51,7 @@ private data class SettingGroup(val title: String, val links: List<SettingLink>)
  */
 private val groups = listOf(
     SettingGroup("Sensor and data source", listOf(
-        SettingLink("Data source and hardware", "Which sensor or app xDrip reads from", null),
+        SettingLink("Data source and hardware", "Which sensor or app GlucoMate reads from", null),
         SettingLink("Dexcom settings", "G6, G7 and transmitter options", "xdrip_plus_g5_extra_settings"),
         SettingLink("Calibration", null, "xdrip_plus_calibration_settings"),
         SettingLink("Bluetooth", null, "xdrip_bluetooth_adv_settings"),
@@ -101,7 +101,7 @@ fun MoreTab(
 
         HomeCard("Dosing") {
             NavRow("Dose calculator settings", "Carb ratios, sensitivity, target, insulin duration, limits") { onDosingSettings() }
-            NavRow("xDrip insulin profiles and predictions", null) { onOpen(HomeIntents.settings(context, "xdrip_plus_profile_settings")) }
+            NavRow("Insulin profiles and predictions", null) { onOpen(HomeIntents.settings(context, "xdrip_plus_profile_settings")) }
         }
 
         groups.forEach { group ->
@@ -117,12 +117,12 @@ fun MoreTab(
 
         HomeCard("Tools") {
             snapshot?.toolActions?.forEach { action -> NavRow(action.label, enabled = action.enabled) { action.intent?.let(onOpen) } }
-            NavRow("Event log", "What xDrip has been doing") { onOpen(HomeIntents.screen(context, EventLogActivity::class.java)) }
+            NavRow("Event log", "What GlucoMate has been doing") { onOpen(HomeIntents.screen(context, EventLogActivity::class.java)) }
             NavRow("All settings") { onOpen(HomeIntents.settings(context)) }
         }
 
         HomeCard("Home screen") {
-            NavRow("Open the classic xDrip screen", "Every original feature and menu, including backup, import and export") { onClassicOnce() }
+            NavRow("Open the classic screen", "Every original xDrip+ feature and menu, including backup, import and export") { onClassicOnce() }
             NavRow("Always use the classic screen", "Switch back here from the classic screen's menu") { onClassicAlways() }
         }
 

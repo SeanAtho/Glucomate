@@ -69,7 +69,7 @@
     <string name="wifi_recievers_dialog_title">Εισάγετε τις διευθύνσεις IP και τις θύρες των δεκτών (συμπεριλαμβάνοντας τις διευθύνσεις MongoDB εάν χρειάζονται)</string>
     <!-- Location Settings -->
     <string name="location_not_found_title">Τοποθεσία μη ενεργοποιημένη</string>
-    <string name="location_not_found_message">Για να λειτουργήσει η ανακάλυψη Bluetooth σε νεότερες συσκευές, η τοποθεσία πρέπει να είναι ενεργοποιημένη. Το xDrip δεν παρακολουθεί την τοποθεσία σας παρά μόνο με την προαιρετική δυνατότητα μηνύματος έκτακτης ανάγκης</string>
+    <string name="location_not_found_message">Για να λειτουργήσει η ανακάλυψη Bluetooth σε νεότερες συσκευές, η τοποθεσία πρέπει να είναι ενεργοποιημένη. Το GlucoMate δεν παρακολουθεί την τοποθεσία σας παρά μόνο με την προαιρετική δυνατότητα μηνύματος έκτακτης ανάγκης</string>
     <string name="location_yes">Ενεργό</string>
     <!-- broadcast settings -->
     <string name="pref_title_broadcast_enabled">Τοπική μετάδοση</string>
@@ -211,13 +211,13 @@
     <string name="calibration_alerts">Προειδοποιήσεις Βαθμονόμησης</string>
     <string name="missed_reading_alert">Προειδοποίηση χαμένης ανάγνωσης</string>
     <string name="other_alerts">Άλλες Ειδοποιήσεις</string>
-    <string name="extra_alerts_xdrip_plus">Επιπλέον Ειδοποιήσεις (xDrip+)</string>
+    <string name="extra_alerts_xdrip_plus">Επιπλέον Ειδοποιήσεις (GlucoMate)</string>
     <string name="persistent_high_alert">Προειδοποίηση Επίμονου Υψηλού</string>
     <string name="persistent_high_alert_enable">Ενεργό</string>
     <string name="forecasted_low_alert">Προβλεπόμενη Χαμηλή Ειδοποίηση</string>
     <string name="extrapolate_data_to_try_to_predict_lows">Προέκταση δεδομένων για την προσπάθεια πρόβλεψης χαμηλών τιμών</string>
     <string name="alarm_at_forecasted_low_mins">Συναγερμός σε προβλέψιμες χαμηλές τιμές</string>
-    <string name="other_xdrip_plus_alerts">Άλλες ειδοποιήσεις xDrip+</string>
+    <string name="other_xdrip_plus_alerts">Άλλες ειδοποιήσεις GlucoMate</string>
     <string name="xdrip_plus_display_settings">Ρυθμίσεις προβολής xDrip+</string>
     <string name="display_customisations">Προσαρμογές εμφάνισης</string>
     <string name="insulin_carb_ratios_etc_for_models">Αναλογίες ινσουλίνης-υδατανθράκων, κ.λπ. για μοντέλα</string>
@@ -310,7 +310,7 @@
     <string name="settings_on_external_storage">Φόρτωση / Αποθήκευση ρυθμίσεων</string>
     <string name="get_notified_of_new_apk_releases">Ειδοποίηση για νέες κυκλοφορίες εφαρμογής</string>
     <string name="choose_stable_beta_or_alpha_releases">Επιλέξτε τύπο κυκλοφορίας: Σταθερό, Beta ή Alpha</string>
-    <string name="web_feedback_form_for_sending_messages">Διαδικτυακή φόρμα ανατροφοδότησης για την αποστολή μηνυμάτων και αξιολογήσεων του xDrip+ στους προγραμματιστές</string>
+    <string name="web_feedback_form_for_sending_messages">Διαδικτυακή φόρμα ανατροφοδότησης για την αποστολή μηνυμάτων και αξιολογήσεων του GlucoMate στους προγραμματιστές</string>
     <string name="this_device_will_send_data_to_followers">Αυτή η συσκευή θα στείλει δεδομένα στους οπαδούς</string>
     <string name="disable_all_sync_features">Απενεργοποίηση όλων των δυνατοτήτων συγχρονισμού</string>
     <string name="temporary_work_around_disable_all_sync_detail">Προσωρινή λύση, σταματά πλήρως το συγχρονισμό. Μπορεί να χρειαστεί επανεκκίνηση μετά την επανενεργοποίηση. Χρησιμοποιήστε το με προσοχή!</string>
@@ -462,7 +462,7 @@
     <string name="title_pick_numberwall_start">Ενεργοποίηση</string>
     <string name="title_pick_numberwall_stop">Απενεργοποίηση Ώρας</string>
     <string name="title_number_icon_large_arrow">Εμφάνιση βέλους στο μεγάλο εικονίδιο</string>
-    <string name="title_show_home_on_boot">Εμφάνιση xDrip κατά την εκκίνηση</string>
+    <string name="title_show_home_on_boot">Εμφάνιση GlucoMate κατά την εκκίνηση</string>
     <string name="eula">Άδεια Χρήσης Τελικού Χρήστη (EULA) </string>
     <string name="title_libre_whole_house_collector">Libre σε ολόκληρο το σπίτι</string>
     <string name="title_desert_use_https">Χρήση HTTPS</string>

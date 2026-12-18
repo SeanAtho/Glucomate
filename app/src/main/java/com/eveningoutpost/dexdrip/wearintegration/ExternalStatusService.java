@@ -47,7 +47,7 @@ public class ExternalStatusService extends android.app.Service {
         Notification.Builder builder = new Notification.Builder(this,
                 NotificationChannels.ONGOING_CHANNEL);
 
-        builder.setContentTitle("xDrip External Status")
+        builder.setContentTitle("GlucoMate external status")
                 .setSmallIcon(com.eveningoutpost.dexdrip.R.drawable.ic_launcher);
 
         startForeground(124, builder.build());

@@ -70,7 +70,7 @@
     <string name="wifi_recievers_dialog_title">Zadať IP adresu a port prijímačov (vrátane MongoDB adresy ak je to potrebné)</string>
     <!-- Location Settings -->
     <string name="location_not_found_title">Zisťovanie polohy nie je povolené</string>
-    <string name="location_not_found_message">Pre nájdenie Bluetooth zariadení je nutné na najnovších telefónoch povoliť zisťovanie polohy. xDrip ťa nesleduje (s výnimkou prípadnej Emergency Message funkcie) a po vykonaní párovania môžeš povolenie opäť odobrať.</string>
+    <string name="location_not_found_message">Pre nájdenie Bluetooth zariadení je nutné na najnovších telefónoch povoliť zisťovanie polohy. GlucoMate ťa nesleduje (s výnimkou prípadnej Emergency Message funkcie) a po vykonaní párovania môžeš povolenie opäť odobrať.</string>
     <string name="location_yes">Povoliť</string>
     <!-- broadcast settings -->
     <string name="pref_title_broadcast_enabled">Lokálne ohlasovať dáta</string>
@@ -177,7 +177,7 @@
     <string name="libre_last_x_minutes_graph">Graf Libre za posledných %d minút</string>
     <string name="share_config_via_qr_code">Zdieľať konfiguráciu cez QR kód</string>
     <string name="check_for_updated_version">Skontrolovať novú verziu</string>
-    <string name="current_version_is_up_to_date">Používate najnovšiu verziu xDrip.</string>
+    <string name="current_version_is_up_to_date">Používate najnovšiu verziu GlucoMate.</string>
     <string name="title_dialog_check_for_update">Nieje dostupná žiadna aktualizácia v %1$s kanáli</string>
     <string name="message_dialog_check_for_update">V iných kanáloch môže byť dostupná novšia verzia.</string>
     <string name="send_feedback_to_developer">Odoslať autorom správu o skúsenostiach</string>
@@ -218,7 +218,7 @@
     <string name="calibration_alerts">Výstrahy kalibrácie</string>
     <string name="missed_reading_alert">Výstraha vynechaného čítania hodnoty</string>
     <string name="other_alerts">Iné výstrahy</string>
-    <string name="extra_alerts_xdrip_plus">Ďalšie výstrahy (xDrip+)</string>
+    <string name="extra_alerts_xdrip_plus">Ďalšie výstrahy (GlucoMate)</string>
     <string name="persistent_high_alert">Výstraha trvale vysokej glykémie</string>
     <string name="persistent_high_alert_enable">Povoliť</string>
     <string name="title_persistent_high_threshold">Hranica</string>
@@ -231,7 +231,7 @@
     <string name="extrapolate_data_to_try_to_predict_lows">Extrapolovať dáta pre predpoveď nízkej glykémie</string>
     <string name="alarm_at_forecasted_low_mins">Výstraha pri prognóze nízkej glykémie</string>
     <string name="title_forecast_low_threshold">Hranica</string>
-    <string name="other_xdrip_plus_alerts">Iné xDrip+ výstrahy</string>
+    <string name="other_xdrip_plus_alerts">Iné GlucoMate výstrahy</string>
     <string name="xdrip_plus_display_settings">Nastavenie xDrip+ obrazovky</string>
     <string name="display_customisations">Prispôsobenie obrazovky</string>
     <string name="insulin_carb_ratios_etc_for_models">Insulínové, sacharidové koeficienty v modeloch</string>
@@ -282,7 +282,7 @@
     <string name="pref_summary_show_treatments">Zobraziť v grafe body ošetrení</string>
     <string name="pref_use_wear_health">Používať zdravotné údaje z hodinek Wear</string>
     <string name="pref_summary_use_wear_health">Zbierať a zobrazovať údaje o počte krokov, pokiaľ sú dostupné</string>
-    <string name="summary_enable_wear_auto_update">Po povolení tejto možnosti sa aplikácia xDrip v hodinkách automaticky aktualizuje tak, aby zodpovedala verzii v telefóne.</string>
+    <string name="summary_enable_wear_auto_update">Po povolení tejto možnosti sa aplikácia GlucoMate v hodinkách automaticky aktualizuje tak, aby zodpovedala verzii v telefóne.</string>
     <string name="title_enable_wear_auto_update">Automatická aktualizácia v hodinkách</string>
     <string name="pebble_integration">Integrácia s Pebble</string>
     <string name="send_data_to_pebble_watchface">Odoslať dáta na Pebble hodinky.</string>
@@ -342,7 +342,7 @@
     <string name="speak_your_treatment">Nadiktuj liečbu napr.:\nx.x units insulin / xx grams carbs</string>
     <string name="speech_recognition_is_not_supported">Rozoznávanie hlasu nie je podporované</string>
     <string name="treatment_note">Poznámka ošetrenia</string>
-    <string name="accessibility_description">xDrip používa funkciu zjednodušenia vstupu iba na úpravy obrazovky, keď je zaradenie uzamknuté. Toto je pravdepodobne zmysluplné iba ak máš telefón s funkciou displeja \"Always On\" a máš ju aktivovanú. xDrip žiadnym iným spôsobom neinteraguje s Androidom.</string>
+    <string name="accessibility_description">GlucoMate používa funkciu zjednodušenia vstupu iba na úpravy obrazovky, keď je zaradenie uzamknuté. Toto je pravdepodobne zmysluplné iba ak máš telefón s funkciou displeja \"Always On\" a máš ju aktivovanú. GlucoMate žiadnym iným spôsobom neinteraguje s Androidom.</string>
     <string name="could_not_export_database">Nepodarilo sa exportovať databázu :(</string>
     <string name="exported_to">"Exportované do "</string>
     <string name="default_to_voice_input_next_time">Od teraz používať hlasový vstup</string>
@@ -404,7 +404,7 @@
     <string name="settings_on_external_storage">Nastavenie na externom úložisku</string>
     <string name="get_notified_of_new_apk_releases">Dostávať upozornenia o nových verziách</string>
     <string name="choose_stable_beta_or_alpha_releases">Zvoliť si stabilnú, beta alebo alfa verziu</string>
-    <string name="web_feedback_form_for_sending_messages">Zasielanie správ a hodnotenia aplikácie xDrip+ vývojárom cez web</string>
+    <string name="web_feedback_form_for_sending_messages">Zasielanie správ a hodnotenia aplikácie GlucoMate vývojárom cez web</string>
     <string name="be_master_for_followers">Byť veliacim zariadením pre nasledovníkov</string>
     <string name="this_device_will_send_data_to_followers">Toto zariadenie bude odosielať dáta nasledovníkom</string>
     <string name="disable_all_sync_features">Zakázať všetky synchronizačné funkcie</string>
@@ -648,7 +648,7 @@
     <string name="summary_nsfollow_sample_period">Predvolené: 5min\nAktuálne: %s</string>
     <string name="title_sample_period">Interval merania</string>
     <string name="retrieve_blukon_history_summary">Načítať chýbajúce dáta z Blukon zariadenia, keď sa senzor pripojí.</string>
-    <string name="interpret_share_raw">Pri použití Share, xDrip bude zobrazovať hodnoty bežne na prijímači skryté.</string>
+    <string name="interpret_share_raw">Pri použití Share, GlucoMate bude zobrazovať hodnoty bežne na prijímači skryté.</string>
     <string name="interpret_raw">Interpretovať raw hodnoty</string>
     <string name="use_infrequent_calibrations">Použiť aj staršie kalibrácie, ak je to potrebné. Napr. ak sú zadávané nepravidelne.</string>
     <string name="infrequent_calibrations">Nepravidelné kalibrácie</string>
@@ -710,11 +710,11 @@
     <string name="show_expiry_time">Zobrazovať dátum expirácie senzora na báze 14,5 dní</string>
     <string name="show_sensor_age">Zobrazovať vek senzoru na hlavnej obrazovke</string>
     <string name="change_sensor_total_days">Zmeniť počet dní senzora</string>
-    <string name="nfc_scanning_xdrip_open">Načítanie cez NFC sa zrealizuje len keď je xDrip+ viditeľný</string>
+    <string name="nfc_scanning_xdrip_open">Načítanie cez NFC sa zrealizuje len keď je GlucoMate viditeľný</string>
     <string name="nfc_scanning_launcher">Načitanie cez NFC bude aj z hlavnej obrazovky Androidu</string>
-    <string name="scan_when_app_closed">Načítavať z NFC ak nie si v xDrip+</string>
+    <string name="scan_when_app_closed">Načítavať z NFC ak nie si v GlucoMate</string>
     <string name="vibrate_scanning_status">Vibrovat při skenování</string>
-    <string name="beep_when_scanning_within_app">Zvukové upozornenie pri NFC čítaní z xDrip+</string>
+    <string name="beep_when_scanning_within_app">Zvukové upozornenie pri NFC čítaní z GlucoMate</string>
     <string name="use_multi_block">Používať rýchlejšiu viac blokovú metódu čítania</string>
     <string name="use_any_tag">Používať any-tag metódu čítania</string>
     <string name="low_level_value">Nízka úroveň diagnostickej/prototypovej hodnoty</string>
@@ -759,7 +759,7 @@
     <string name="glucose_meters">Glukomery</string>
     <string name="glucose_meter_options">Nastavenia pre bezdrôtové glukomery</string>
     <string name="auto_connect_to_meter">Automaticky sťahovať dáta zo štandardizovaných glukomerov ako je Contour Next One</string>
-    <string name="summary_use_nfc_meter">Stiahnuť záznamy glykémie z NFC glukomera, keď je aplikácia xDrip+ otvorená</string>
+    <string name="summary_use_nfc_meter">Stiahnuť záznamy glykémie z NFC glukomera, keď je aplikácia GlucoMate otvorená</string>
     <string name="title_use_nfc_meter">Používať NFC glukomer</string>
     <string name="use_bluetooth_meter">Používať BT glukomery</string>
     <string name="scan_for_bluetooth_meter">Vyhľadať BT glukomer</string>
@@ -824,7 +824,7 @@
     <string name="force_english_text">Vynútiť anglické texty</string>
     <string name="using_local_language">Používa sa nastavenie jazyka podľa nastavenia telefónu</string>
     <string name="forcing_alternate_language">Nastavenie jazyka odlišné od jazyka telefónu</string>
-    <string name="need_alternate_language">Pokiaľ požaduješ inú jazykovú verziu v aplikácii xDrip+</string>
+    <string name="need_alternate_language">Pokiaľ požaduješ inú jazykovú verziu v aplikácii GlucoMate</string>
     <string name="chosse_language">Výber jazyka</string>
     <string name="widget_range_lines">Linky rozsahu vo widgete</string>
     <string name="show_range_on_widget">Zobrazí linku dolnej a hornej hranice vo widgete.</string>
@@ -904,7 +904,7 @@
     <string name="forget_device">Zabudnúť toto zariadenie</string>
     <string name="re_read_transmitter">Opätovne načítať údaje z vysielača</string>
     <string name="tx_reread_confirmation_title">Aktualizovať informácie o vysielači</string>
-    <string name="tx_reread_confirmation_message">Vynúti opätovné načítanie vlastností vysielača v xDrip. Ak sa vysielač nezmenil nebude to mať žiaden efekt. Dočasne sa môžu zmeniť informácie na stavovej obrazovke. Najvhodnejšie je použiť túto funkciu medzi reláciami senzora.</string>
+    <string name="tx_reread_confirmation_message">Vynúti opätovné načítanie vlastností vysielača v GlucoMate. Ak sa vysielač nezmenil nebude to mať žiaden efekt. Dočasne sa môžu zmeniť informácie na stavovej obrazovke. Najvhodnejšie je použiť túto funkciu medzi reláciami senzora.</string>
     <string name="other_notes">Iné poznámky:</string>
     <string name="delete_future_data">Odstrániť budúce údaje</string>
     <string name="show_only_untranslated">Zobraziť len nepreložené</string>
@@ -941,13 +941,13 @@
     <string name="bluereader_position">Skontrolujte umiestnenie zariadenia blueReader na senzore pretože sa nepodarilo načítať údaje zo senzora</string>
     <string name="bluereaderuglystate">blueReader nefunguje správne! Bude vypnutý a vy ho zapnite (krátkym stlačením tlačítka). Potom by blueReader mal pracovať správne!</string>
     <string name="offical_msg">Oficiálna aplikácia</string>
-    <string name="aggressive_power_manager">Vaše zariadenie používa agresívnu správu napájania. Túto funkciu zvyčajne nájdete v systémových nastaveniach. Uistite sa, že aplikácia xDrip nie je obmedzovaná pri behu na pozadí</string>
+    <string name="aggressive_power_manager">Vaše zariadenie používa agresívnu správu napájania. Túto funkciu zvyčajne nájdete v systémových nastaveniach. Uistite sa, že aplikácia GlucoMate nie je obmedzovaná pri behu na pozadí</string>
     <string name="use_conflict_msg">Môže sa tiež pokúsiť pristupovať k vysielaču, čo môže spôsobiť problémy v oboch aplikáciách</string>
     <string name="use_confict_msg_glimp">Nastavenia aplikácie Glimp môžete zmeniť cez: nastavenia &gt; zariadenia &gt; vypnúť možnosť Bluetooth</string>
     <string name="eng_mode_is_on">Vývojársky mód je povolený. Ak si nie ste istí, že ho potrebujete, odporúčame ho vypnúť, pretože môže spôsobiť neočakávané správanie aplikácie.</string>
     <string name="yes">Áno</string>
     <string name="enable">Povoliť</string>
-    <string name="xdrip_compatible_features">Vlastnosti xDrip+ %s</string>
+    <string name="xdrip_compatible_features">Vlastnosti GlucoMate %s</string>
     <string name="garmin">Garmin</string>
     <string name="fitbit">Fitbit</string>
     <string name="enable_local_web_server_feature">Zapnúť lokálny web server pre Garmin watchface?</string>
@@ -982,15 +982,15 @@
     <string name="g6_sensor_code">Kód senzoru G6</string>
     <string name="please_enter_printed_calibration_code">Prosím vložte vytlačený číselný kalibračný kód, 4 číslice, napr: 5678</string>
     <string name="enable_update_checks">Povoliť kontrolu aktualizácií?</string>
-    <string name="you_can_easily_roll_back_dialog_msg">S xDrip sa jednoducho viete vrátiť k predchádzajúcej verzii spustením pôvodného APK súboru vo vašich stiahnutých súboroch, ak sa vám nepáči terajšia verzia.\n\nChcete zapnúť automatickú kontrolu aktualizácií?</string>
+    <string name="you_can_easily_roll_back_dialog_msg">S GlucoMate sa jednoducho viete vrátiť k predchádzajúcej verzii spustením pôvodného APK súboru vo vašich stiahnutých súboroch, ak sa vám nepáči terajšia verzia.\n\nChcete zapnúť automatickú kontrolu aktualizácií?</string>
     <string name="hey_fam">Dobrý deň všetkým...</string>
-    <string name="you_have_update_checks_off">Automatická kontrola aktualizácií je vypnutá!\n\nV xDrip+ pridávame nové funkcie a opravujeme chyby pravidelne.\n\nKaždých 60 dní vás zažiadame o zapnutie automatických aktualizácií.</string>
+    <string name="you_have_update_checks_off">Automatická kontrola aktualizácií je vypnutá!\n\nV GlucoMate pridávame nové funkcie a opravujeme chyby pravidelne.\n\nKaždých 60 dní vás zažiadame o zapnutie automatických aktualizácií.</string>
     <string name="update_checking_enabled">Kontola aktualizácií je zapnutá!</string>
     <string name="cancel_alarm">Zrušiť výstrahu?</string>
     <string name="please_confirm_to_cancel_the_alert">Naozaj zrušiť výstrahu?</string>
     <string name="yes_cancel">Áno, zrušiť</string>
     <string name="warning_no_alert_will_be_played_in_silent_mode">Pozor! Žiadne výstrahy nebudú signalizované, keď je telefón v tichom/vibračnom móde!!!</string>
-    <string name="automatic_message_from_xdrip">automatická správa z xDrip+</string>
+    <string name="automatic_message_from_xdrip">automatická správa z GlucoMate</string>
     <string name="zero_zero_zero_zero">0000</string>
     <string name="emergency_messages">Núdzové správy</string>
     <string name="emergency_message_feature">Funkcia núdzových správ</string>
@@ -1164,7 +1164,7 @@
     <string name="need_permission_to_access_audio_files">Vyžaduje sa oprávnenie pre prístup k zvukovým súborom</string>
     <string name="need_contacts_permission_to_select_message_recipients">Vyžaduje sa oprávnenie pre prístup k adresátom správ</string>
     <string name="need_storage_permission_to_access_all_ringtones">Vyžaduje sa prístup k úložisku pre prístup ku všetkým zvoneniam</string>
-    <string name="xdrip_needs_whitelisting_for_proper_performance">xDrip+ potrebuje pre svoju prácu bežať na pozadí. Povoľte mu to Androide.</string>
+    <string name="xdrip_needs_whitelisting_for_proper_performance">GlucoMate potrebuje pre svoju prácu bežať na pozadí. Povoľte mu to Androide.</string>
     <string name="manual_overwrite_not_possible">Ručné prepísanie nie je možné!</string>
     <string name="upload_even_when_using_mobile_data">Nahrať údaje cez mobilné dáta</string>
     <string name="use_mobile_data">Používať mobilné dáta</string>
@@ -1248,7 +1248,7 @@
     <string name="view_old_error_log">Zobraziť starý protokol chýb</string>
     <string name="return_to_home_screen">Návrat na hlavnú obrazovku</string>
     <string name="title_broadcast_service_api">Komunikácia prostredníctvom služby API</string>
-    <string name="summary_broadcast_service_api">Umožnuje komunikáciu aplikácie xDrip s aplikáciami tretích strán pomocou nového API</string>
+    <string name="summary_broadcast_service_api">Umožnuje komunikáciu aplikácie GlucoMate s aplikáciami tretích strán pomocou nového API</string>
     <string name="title_enable_iob_in_api_endpoint">Povoliť odosielanie IoB cez API</string>
     <string name="summary_enable_iob_in_api_endpoint">Povoliť odosielanie hodnôt IoB do koncového bodu webovej služby API používanej niektorými chytrými hodinkami</string>
     <string name="title_fetch_iob_from_companion_app">Načítať IoB zo sprievodnej aplikácie</string>
@@ -1399,8 +1399,8 @@ Je nutné zakázať v prípade, že chcete používať xdrip cifreník. (Požado
     <string name="title_aod_use_center_bottom">Použi spodok obrazovky AOD v strede</string>
     <string name="summary_aod_use_bottom">Použi poslednú pätinu obr. AOD widgetu</string>
     <string name="title_aod_use_bottom">Použi spodok obrazovky AOD</string>
-    <string name="summary_show_home_on_boot">Automaticky zobraz obrazovku xDrip hneď po štarte zariadenia</string>
-    <string name="title_show_home_on_boot">Zobraz xDrip po štarte zariadenia</string>
+    <string name="summary_show_home_on_boot">Automaticky zobraz obrazovku GlucoMate hneď po štarte zariadenia</string>
+    <string name="title_show_home_on_boot">Zobraz GlucoMate po štarte zariadenia</string>
     <string name="eula">EULA</string>
     <string name="summary_plus_accept_follower_actions">Ošetrenia, kalibrácie a iné akcie sledujúcich budú prijaté aj na tomto zariadení</string>
     <string name="title_plus_accept_follower_actions">Prijať akcie sledujúceho</string>
@@ -1519,7 +1519,7 @@ Je nutné zakázať v prípade, že chcete používať xdrip cifreník. (Požado
     <string name="calibrate">Kalibrovať</string>
     <string name="confirm_delete">Potvrď zmazanie</string>
     <string name="are_you_sure_you_want_to_delete_this_treatment">Si si istý, že chceš zmazať túto liečbu?</string>
-    <string name="toast_treatment_more_than_one_hour_in_the_future">xDrip nemôže prijať ošetrenie naplánované viac ako hodinu dopredu.</string>
+    <string name="toast_treatment_more_than_one_hour_in_the_future">GlucoMate nemôže prijať ošetrenie naplánované viac ako hodinu dopredu.</string>
     <string name="no_data_received_from_master_yet">Zatiaľ neboli prijaté dáta z veliaceho mobilu</string>
     <string name="last_from_master_">Naposledy prijaté: </string>
     <string name="prepare_to_test">Pripravte sa na test!</string>
@@ -1527,8 +1527,8 @@ Je nutné zakázať v prípade, že chcete používať xdrip cifreník. (Požado
     <string name="running_test_with_number_123">Prebieha test s číslom: 123</string>
     <string name="unusual_internal_context_problem__please_report">Zistená neobvyklá interná kontextová chyba - prosím nahláste</string>
     <string name="cannot_start__please_report_context_problem">Nemožno spustit - prosím nahláste problém</string>
-    <string name="xdrip_will_not_work_below_android_version_42">xDrip+ vyžaduje verziu Android 4.2 a vyššiu</string>
-    <string name="xdrip_oop2_not_installed">xDrip+ potrebuje inštaláciu oop2 pre libre2/libre senzory.</string>
+    <string name="xdrip_will_not_work_below_android_version_42">GlucoMate vyžaduje verziu Android 4.2 a vyššiu</string>
+    <string name="xdrip_oop2_not_installed">GlucoMate potrebuje inštaláciu oop2 pre libre2/libre senzory.</string>
     <string name="this_app_needs_battery_optimization_whitelisting_or_it_will_not_work_well_please_reset_app_preferences">Táto aplikácia musí byť pridaná medzi výnimky optimalizácie batérie, inak nemusí fungovať spoľahlivo. Obnovte predvoľby aplikácií</string>
     <string name="setting_disabled_">Nastavenie vypnuté</string>
     <string name="yes_please">ÁNO, prosím</string>
@@ -1579,14 +1579,14 @@ Je nutné zakázať v prípade, že chcete používať xdrip cifreník. (Požado
     <string name="enable_streaming_dialog_yes">pripojiť sa k tomuto Libre 2 senzoru</string>
     <string name="enable_streaming_dialog_no">Nepripojiť sa k tomuto Libre 2 senzoru </string>
     <string name="enable_streaming_dialog_dont_ask_again">Viac sa na to nepýtať</string>
-    <string name="enable_streaming_dialog_text">Chcete pripojiť xDrip k senzoru? Toto znemožní čítačke Libre a LibreLinku prijímať výstrahy. Stlač áno a znova oscanuj senzor (nepripoj sa ak chceš používať xDrip cez patchnutú LibreLink aplikáciu)</string>
+    <string name="enable_streaming_dialog_text">Chcete pripojiť GlucoMate k senzoru? Toto znemožní čítačke Libre a LibreLinku prijímať výstrahy. Stlač áno a znova oscanuj senzor (nepripoj sa ak chceš používať GlucoMate cez patchnutú LibreLink aplikáciu)</string>
     <string name="enable_streaming_dialog_title">Pripájanie Libre senzora cez bluetooth</string>
     <string name="summary_create_missing_filtered">Vytvor podľa potreby chýbajúce filtrované dáta</string>
     <string name="title_create_missing_filtered">Vytvor chýbajúce filtrované hodnoty</string>
     <string name="summary_widget_hide_graph">Skryje graf vo widgetoch (aplikuje sa pri ďalšom prenose)</string>
     <string name="title_widget_hide_graph">Nezobraz graf vo widgete</string>
-    <string name="summary_show_accessibility_settings">Ak váš telefón podporuje Always On displej, môžete na ňom zobraziť xDrip widget zapnutím služby xDrip Accessibility v nastavení vášho Android systému.</string>
-    <string name="title_show_accessibility_settings">Služba xDrip Accessibility</string>
+    <string name="summary_show_accessibility_settings">Ak váš telefón podporuje Always On displej, môžete na ňom zobraziť GlucoMate widget zapnutím služby GlucoMate Accessibility v nastavení vášho Android systému.</string>
+    <string name="title_show_accessibility_settings">Služba GlucoMate Accessibility</string>
     <string name="title_multiple_insulin_types_settings">Viac druhov inzulínu</string>
     <string name="summary_multiple_insulin_types_settings">Nastavenia viac druhov inzulínov</string>
     <string name="title_multiple_insulin_types">Viac druhov inzulínu</string>

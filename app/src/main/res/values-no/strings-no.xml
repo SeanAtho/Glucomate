@@ -65,7 +65,7 @@
     <string name="wifi_recievers_dialog_title">Skriv inn IP-adresser og porter mottakere (inkludert mongodb adresser hvis nødvendig)</string>
     <!-- Location Settings -->
     <string name="location_not_found_title">Stedstjenester er ikke aktivert</string>
-    <string name="location_not_found_message">For at blåtannsøk skal virke med nyere enheter, må stedstjenester være aktivert. xDrip kan ikke spore posisjonen din, og det kan deaktiveres etter at paringen er vellykket.</string>
+    <string name="location_not_found_message">For at blåtannsøk skal virke med nyere enheter, må stedstjenester være aktivert. GlucoMate kan ikke spore posisjonen din, og det kan deaktiveres etter at paringen er vellykket.</string>
     <string name="location_yes">Aktiver</string>
     <!-- broadcast settings -->
     <string name="pref_title_broadcast_enabled">Kringkaste lokalt</string>
@@ -194,13 +194,13 @@
     <string name="calibration_alerts">Kalibreringsvarsler</string>
     <string name="missed_reading_alert">Tapte avlesningsvarsel</string>
     <string name="other_alerts">Andre varsler</string>
-    <string name="extra_alerts_xdrip_plus">Ekstra varsler (xDrip+)</string>
+    <string name="extra_alerts_xdrip_plus">Ekstra varsler (GlucoMate)</string>
     <string name="persistent_high_alert">Vedvarende Høy Alarm</string>
     <string name="persistent_high_alert_enable">Aktiver</string>
     <string name="forecasted_low_alert">Antatt Lave Verdier Alarm</string>
     <string name="extrapolate_data_to_try_to_predict_lows">Ekstrapolerte data for å prøve å forutsi lave verdier</string>
     <string name="alarm_at_forecasted_low_mins">Alarm ved beregnet lave verdier minutter</string>
-    <string name="other_xdrip_plus_alerts">Andre xDrip+ varsler</string>
+    <string name="other_xdrip_plus_alerts">Andre GlucoMate varsler</string>
     <string name="xdrip_plus_display_settings">xDrip+ Skjerminnstillinger</string>
     <string name="display_customisations">Skjermtilpasninger</string>
     <string name="insulin_carb_ratios_etc_for_models">Insulin, Karbohydrat forhold etc for modeller</string>
@@ -222,7 +222,7 @@
     <string name="shows_a_persistent_notification">Viser varselgraf, synlig på låseskjermen og hindrer android i å stoppe tjenesten.</string>
     <string name="list_of_receivers">Liste over mottakere</string>
     <string name="extra_tags_for_logging">Ekstra koder for logging</string>
-    <string name="extra_tags_dialog_message">De innskrevne her kodene vil være logget inn i xDrip. Formatet er tag:nivå. Nivå kan være v, d, i. For eksempel bgreading:i,DexCollectionService:v. Disse kodene vil bli logget med lav prioritet til Feil og hendelseslisten.</string>
+    <string name="extra_tags_dialog_message">De innskrevne her kodene vil være logget inn i GlucoMate. Formatet er tag:nivå. Nivå kan være v, d, i. For eksempel bgreading:i,DexCollectionService:v. Disse kodene vil bli logget med lav prioritet til Feil og hendelseslisten.</string>
     <string name="extra_tags_dialog_title">Skriv inn flere koder som skal logges</string>
     <string name="data_source_settings">Innstillinger for Datakilde</string>
     <string name="smart_watch_features">Smartklokke Funksjoner</string>
@@ -300,7 +300,7 @@
     <string name="speak_your_treatment">Snakk inn behandlingen f.eks:\nx.x enheter insulin / xx gram karbohydrater</string>
     <string name="speech_recognition_is_not_supported">Talegjenkjenning er ikke støttet</string>
     <string name="treatment_note">Behandlingnotat</string>
-    <string name="accessibility_description">xDrip bruker funksjonen Tilgjengelighet bare for å justere skjermen når enheten er låst. Dette er sannsynligvis nyttig hvis du har en telefon med funksjonen \"Alltid på\" og har den aktivert. xDrip samhandler ikke med Android på noen annen måte.</string>
+    <string name="accessibility_description">GlucoMate bruker funksjonen Tilgjengelighet bare for å justere skjermen når enheten er låst. Dette er sannsynligvis nyttig hvis du har en telefon med funksjonen \"Alltid på\" og har den aktivert. GlucoMate samhandler ikke med Android på noen annen måte.</string>
     <string name="could_not_export_database">Kunne ikke eksportere Database :(</string>
     <string name="exported_to">"Eksportert til "</string>
     <string name="default_to_voice_input_next_time">Bruk talegjenkjenning neste gang</string>
@@ -359,7 +359,7 @@
     <string name="settings_on_external_storage">Innstillinger på ekstern lagring</string>
     <string name="get_notified_of_new_apk_releases">Bli varslet når ny apk er tilgjengelig</string>
     <string name="choose_stable_beta_or_alpha_releases">Velg Stabil, Beta eller Alpha utgivelser</string>
-    <string name="web_feedback_form_for_sending_messages">Web tilbakemeldingsskjema for å sende meldinger og vurderinger av xDrip+ til utviklerne</string>
+    <string name="web_feedback_form_for_sending_messages">Web tilbakemeldingsskjema for å sende meldinger og vurderinger av GlucoMate til utviklerne</string>
     <string name="be_master_for_followers">Vær leder for følgere</string>
     <string name="this_device_will_send_data_to_followers">Denne enheten vil sende data til følgere</string>
     <string name="disable_all_sync_features">Deaktiver alle synkroniseringsfunksjoner</string>
@@ -584,7 +584,7 @@
     <string name="aggressive_service_restarts">Aggressiv omstart av tjeneste</string>
     <string name="predictive_readings_old">Gammel metode - ikke anbefalt! Forsøker å forutse avlesninger hvert minutt basert på de forrige verdiene.</string>
     <string name="display_predictive_values">Vis antatte verdier</string>
-    <string name="interpret_share_raw">xDrip vil vise verdiene når de normalt er skjult på mottakeren vhis du bruker Share.</string>
+    <string name="interpret_share_raw">GlucoMate vil vise verdiene når de normalt er skjult på mottakeren vhis du bruker Share.</string>
     <string name="interpret_raw">Tolk rådata</string>
     <string name="use_infrequent_calibrations">Bruk eldre kalibreringer hvis nødvendig, for eksempel hvis kalibrering ikke blir lagt inn regelmessig.</string>
     <string name="infrequent_calibrations">Ikke regelmessig kalibrering</string>
@@ -644,11 +644,11 @@
     <string name="show_expiry_time">Vis sensorens utløpstid basert på 14.5 dager</string>
     <string name="show_sensor_age">Vis sensoralder på hovedskjerm</string>
     <string name="change_sensor_total_days">Endre totale dager for sensor</string>
-    <string name="nfc_scanning_xdrip_open">NFC-basert skanning vil kun bli utført når xDrip+ er synlig</string>
+    <string name="nfc_scanning_xdrip_open">NFC-basert skanning vil kun bli utført når GlucoMate er synlig</string>
     <string name="nfc_scanning_launcher">NFC-basert skanning vil også virke fra din hvoedskjerm</string>
-    <string name="scan_when_app_closed">Skan uten å være i xDrip+</string>
+    <string name="scan_when_app_closed">Skan uten å være i GlucoMate</string>
     <string name="vibrate_scanning_status">Vibrer for å indikere skannestatus</string>
-    <string name="beep_when_scanning_within_app">Pip når det skannes inni xDrip+</string>
+    <string name="beep_when_scanning_within_app">Pip når det skannes inni GlucoMate</string>
     <string name="use_multi_block">Bruk rask multi-blokk lesemetode</string>
     <string name="use_any_tag">Bruk \"any-tag\" optimalisert lesemetode</string>
     <string name="low_level_value">Lavnivå diagnose/prototype verdi</string>
@@ -749,7 +749,7 @@
     <string name="force_english_text">Tving engelsk språk</string>
     <string name="using_local_language">Bruker din enhets lokale språk</string>
     <string name="forcing_alternate_language">Nå brukes et alternativt språk i xDrip+</string>
-    <string name="need_alternate_language">Hvis du trenger oversettelse til et alternativt språk i xDrip+</string>
+    <string name="need_alternate_language">Hvis du trenger oversettelse til et alternativt språk i GlucoMate</string>
     <string name="chosse_language">Velg språk</string>
     <string name="widget_range_lines">Grenselinjer for modul</string>
     <string name="show_range_on_widget">Vis høy og lav linje på widget.</string>

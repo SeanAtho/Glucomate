@@ -46,7 +46,7 @@ fun GlucoseScreen(latestReading: GlucoseReading?, readings: List<GlucoseReading>
         }
         Spacer(Modifier.height(12.dp))
         if (!hasData) {
-            GMCard { Text("Waiting for xDrip+ data...", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = c.textSecondary); Spacer(Modifier.height(8.dp))
+            GMCard { Text("Waiting for a sensor reading…", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = c.textSecondary); Spacer(Modifier.height(8.dp))
                 Text("• Broadcast Locally = ON\n• Compatible Broadcast = ON\n• Identify receiver = your package name", fontSize = 12.sp, color = c.textDim, lineHeight = 20.sp)
                 Spacer(Modifier.height(8.dp)); Text("Use the Dose tab for manual entry.", fontSize = 11.sp, color = c.inRange) }
         } else {

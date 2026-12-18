@@ -65,7 +65,7 @@
     <string name="wifi_recievers_dialog_title">Introduza os endereços IP e portas de recetores (incluindo endereços MongoDB se necessário)</string>
     <!-- Location Settings -->
     <string name="location_not_found_title">Localização Não Está Activada</string>
-    <string name="location_not_found_message">Para que a descoberta do Bluetooth funcione em dispositivos mais recentes, a localização tem que ser activada. O xDrip não rastreia a sua localização excepto na função de Mensagem de Emergência</string>
+    <string name="location_not_found_message">Para que a descoberta do Bluetooth funcione em dispositivos mais recentes, a localização tem que ser activada. O GlucoMate não rastreia a sua localização excepto na função de Mensagem de Emergência</string>
     <string name="location_yes">Activar</string>
     <!-- broadcast settings -->
     <string name="pref_title_broadcast_enabled">Transmissão local</string>
@@ -209,13 +209,13 @@
     <string name="calibration_alerts">Alertas de Calibração</string>
     <string name="missed_reading_alert">Alerta de Leituras Perdidas</string>
     <string name="other_alerts">Outros Alertas</string>
-    <string name="extra_alerts_xdrip_plus">Alertas Extra (xDrip+)</string>
+    <string name="extra_alerts_xdrip_plus">Alertas Extra (GlucoMate)</string>
     <string name="persistent_high_alert">Alerta de Hiper Persistente</string>
     <string name="persistent_high_alert_enable">Activar</string>
     <string name="forecasted_low_alert">Alerta de previsão de Hipo</string>
     <string name="extrapolate_data_to_try_to_predict_lows">Extrapolar dados para tentar prever Hipos</string>
     <string name="alarm_at_forecasted_low_mins">Alarme para Previsões de Baixa em mins</string>
-    <string name="other_xdrip_plus_alerts">Outros Alertas xDrip+</string>
+    <string name="other_xdrip_plus_alerts">Outros Alertas GlucoMate</string>
     <string name="xdrip_plus_display_settings">Definições de Visualização xDrip+</string>
     <string name="display_customisations">Personalizações de visualização</string>
     <string name="insulin_carb_ratios_etc_for_models">Insulina, Rácios de Hidratos etc para modelos</string>
@@ -237,7 +237,7 @@
     <string name="shows_a_persistent_notification">Mostra uma notificação persistente com um gráfico, visivel no ecrã de bloqueio e previne que o Android mate o serviço.</string>
     <string name="list_of_receivers">Lista de receptores</string>
     <string name="extra_tags_for_logging">Etiquetas extra para registo</string>
-    <string name="extra_tags_dialog_message">As etiquetas inseridas aqui serão registadas no xDrip. O formato é etiqueta: nível. Nível pode ser v,d,i. Por exemplo bgreading:i,DexCollectionService:v. Estas etiquetas serão registadas com baixa prioridade ao Erro e lista de eventos.</string>
+    <string name="extra_tags_dialog_message">As etiquetas inseridas aqui serão registadas no GlucoMate. O formato é etiqueta: nível. Nível pode ser v,d,i. Por exemplo bgreading:i,DexCollectionService:v. Estas etiquetas serão registadas com baixa prioridade ao Erro e lista de eventos.</string>
     <string name="extra_tags_dialog_title">Introduza mais etiquetas para serem registadas</string>
     <string name="data_source_settings">Definições da Fonte de Dados</string>
     <string name="smart_watch_features">Funções Smart Watch</string>
@@ -317,7 +317,7 @@
     <string name="speak_your_treatment">Fale o seu tratamento ex:\nx.x unidades insulina / xx gramas hidratos</string>
     <string name="speech_recognition_is_not_supported">Reconhecimento de fala não suportado</string>
     <string name="treatment_note">Nota de Tratamento</string>
-    <string name="accessibility_description">O xDrip usa o recurso Acessibilidade apenas para ajustar o ecrã quando o dispositivo está bloqueado. Isso provavelmente só é útil se tiver um telefone com o recurso Always On Display e ele estiver activado. O xDrip não interage com o Android de outra forma.</string>
+    <string name="accessibility_description">O GlucoMate usa o recurso Acessibilidade apenas para ajustar o ecrã quando o dispositivo está bloqueado. Isso provavelmente só é útil se tiver um telefone com o recurso Always On Display e ele estiver activado. O GlucoMate não interage com o Android de outra forma.</string>
     <string name="could_not_export_database">Impossível exportar base de dados :(</string>
     <string name="exported_to">"Exportada para "</string>
     <string name="default_to_voice_input_next_time">Pré-definir introdução por voz para a próxima vez</string>
@@ -376,7 +376,7 @@
     <string name="settings_on_external_storage">Definições em armazenamento externo</string>
     <string name="get_notified_of_new_apk_releases">Seja notificado de lançamento de novos APK</string>
     <string name="choose_stable_beta_or_alpha_releases">Escolha lançamentos Estável, Beta ou Alpha</string>
-    <string name="web_feedback_form_for_sending_messages">Formulário para enviar mensagens para os programadores do xDrip+</string>
+    <string name="web_feedback_form_for_sending_messages">Formulário para enviar mensagens para os programadores do GlucoMate</string>
     <string name="be_master_for_followers">Ser mestre de seguidores</string>
     <string name="this_device_will_send_data_to_followers">Este dispositivo vai enviar dados para os seguidores</string>
     <string name="disable_all_sync_features">Desactivar todas as sincronizações</string>
@@ -612,7 +612,7 @@
     <string name="libre_use_smoothed_data_title">Suavizar dados Libre.</string>
     <string name="retrieve_blukon_history_title">Recuperar histórico do Libre</string>
     <string name="retrieve_blukon_history_summary">Recuperar as leituras perdidas do Blucon ao ligar-se novamente ao sensor.</string>
-    <string name="interpret_share_raw">Se estiver a usar Partilha, o xDrip irá mostrar os valores que normalmente estão escondidos no receptor.</string>
+    <string name="interpret_share_raw">Se estiver a usar Partilha, o GlucoMate irá mostrar os valores que normalmente estão escondidos no receptor.</string>
     <string name="interpret_raw">Interpretar Valores em Bruto</string>
     <string name="use_infrequent_calibrations">Se necessário, usar calibrações antigas, por exemplo se as calibrações forem efectuadas com pouca frequência.</string>
     <string name="infrequent_calibrations">Calibração pouco frequente</string>
@@ -674,11 +674,11 @@
     <string name="show_expiry_time">Mostrar caducidade do sensor baseada em 14.5 dias</string>
     <string name="show_sensor_age">Mostrar idade do sensor no ecrã principal</string>
     <string name="change_sensor_total_days">Alterar Total de Dias do Sensor</string>
-    <string name="nfc_scanning_xdrip_open">Leitura NFC é feita apenas quando a app xDrip+ estiver visível</string>
+    <string name="nfc_scanning_xdrip_open">Leitura NFC é feita apenas quando a app GlucoMate estiver visível</string>
     <string name="nfc_scanning_launcher">Leitura NFC também funcionará através do ecrã principal da app</string>
-    <string name="scan_when_app_closed">Ler quando xDrip+ estiver fechado</string>
+    <string name="scan_when_app_closed">Ler quando GlucoMate estiver fechado</string>
     <string name="vibrate_scanning_status">Vibrar para indicar o estado de leitura</string>
-    <string name="beep_when_scanning_within_app">Sinal sonoro quando leitura é feita dentro da app xDrip+</string>
+    <string name="beep_when_scanning_within_app">Sinal sonoro quando leitura é feita dentro da app GlucoMate</string>
     <string name="use_multi_block">Usar o método mais rápido de leitura de vários blocos</string>
     <string name="use_any_tag">Usar método de leitura any-tag</string>
     <string name="low_level_value">Valor baixo diagnóstico/protótipo</string>
@@ -703,7 +703,7 @@
     <string name="skip_local_lan">Para servidores locais com endereços 192.168.x.x, não fazer uploads quando não há nenhuma conectividade de rede local.</string>
     <string name="skip_lan_uploads">Ignorar envios na LAN</string>
     <string name="mongo_load_transmitter_data_title">Enviar dados dos transmissores Libre</string>
-    <string name="mongo_load_transmitter_data_summary">Permitir que mais de um xDrip se ligue a dispositivos Bluetooth e armazene os dados recebidos na Cloud. Isto deve permitir cobertura em toda a casa para libre com miaomiao ou para 2 pais usando o mesmo dispositivo BT.</string>
+    <string name="mongo_load_transmitter_data_summary">Permitir que mais de um GlucoMate se ligue a dispositivos Bluetooth e armazene os dados recebidos na Cloud. Isto deve permitir cobertura em toda a casa para libre com miaomiao ou para 2 pais usando o mesmo dispositivo BT.</string>
     <string name="influxdb_sync">Activar sincronização InfluxDB</string>
     <string name="influxdb_uri">InfluxDB URL</string>
     <string name="influxdb_database_name">Base de Dados InfluxDB</string>
@@ -785,7 +785,7 @@
     <string name="force_english_text">Forçar Texto em Inglês</string>
     <string name="using_local_language">Actualmente a usar o idioma local do seu dispositivo</string>
     <string name="forcing_alternate_language">Actualmente a forçar utilização de idioma alternativo</string>
-    <string name="need_alternate_language">Se precisar de uma tradução de idioma alternativo dentro de xDrip +</string>
+    <string name="need_alternate_language">Se precisar de uma tradução de idioma alternativo dentro de GlucoMate +</string>
     <string name="chosse_language">Escolher um Idioma específico</string>
     <string name="widget_range_lines">Linhas do Intervalo no Widget</string>
     <string name="show_range_on_widget">Mostrar linha de hiper e hipo no widget.</string>
@@ -904,7 +904,7 @@
     <string name="eng_mode_is_on">O modo de engenharia está ativado. Desative-o, a menos que tenha a certeza que precisa, pois pode causar um comportamento inesperado.</string>
     <string name="yes">Sim</string>
     <string name="enable">Activar</string>
-    <string name="xdrip_compatible_features">xDrip+ %s Funções</string>
+    <string name="xdrip_compatible_features">GlucoMate %s Funções</string>
     <string name="garmin">Garmin</string>
     <string name="fitbit">Fitbit</string>
     <string name="enable_local_web_server_feature">Activar função servidor local web para Garmin watchface?</string>
@@ -939,15 +939,15 @@
     <string name="g6_sensor_code">Código do Sensor G6</string>
     <string name="please_enter_printed_calibration_code">Introduza o código de calibração impresso, 4 dígitos, ex: 5678</string>
     <string name="enable_update_checks">Activar verificação de actualização?</string>
-    <string name="you_can_easily_roll_back_dialog_msg">Com o xDrip consegue facilmente voltar a versões anteriores basta correr a instalação da versão antiga na pasta Downloads se não gostar da nova versão.\n\nQuer ativar a verificação de novas versões?</string>
+    <string name="you_can_easily_roll_back_dialog_msg">Com o GlucoMate consegue facilmente voltar a versões anteriores basta correr a instalação da versão antiga na pasta Downloads se não gostar da nova versão.\n\nQuer ativar a verificação de novas versões?</string>
     <string name="hey_fam">Olá Fam...</string>
-    <string name="you_have_update_checks_off">Tem a verificação de actualização desligada!\n\nTentamos corrigir bugs e adicionar novas funções no xDrip+ com o passar do tempo.\n\nTodos os 60 dias este alerta vai surgir para ativar a verificação de actualização.</string>
+    <string name="you_have_update_checks_off">Tem a verificação de actualização desligada!\n\nTentamos corrigir bugs e adicionar novas funções no GlucoMate com o passar do tempo.\n\nTodos os 60 dias este alerta vai surgir para ativar a verificação de actualização.</string>
     <string name="update_checking_enabled">Verificação de actualização activada!</string>
     <string name="cancel_alarm">Cancelar Alarme?</string>
     <string name="please_confirm_to_cancel_the_alert">Confirme para cancelar o alerta? </string>
     <string name="yes_cancel">Sim, Cancelar</string>
     <string name="warning_no_alert_will_be_played_in_silent_mode">Atenção, nenhum alarme será tocado quando o telemóvel estiver em modo silêncio/vibração!!!</string>
-    <string name="automatic_message_from_xdrip">mensagem automática do xDrip+</string>
+    <string name="automatic_message_from_xdrip">mensagem automática do GlucoMate</string>
     <string name="zero_zero_zero_zero">0000</string>
     <string name="emergency_messages">Mensagens de Emergência</string>
     <string name="emergency_message_feature">Função de Mensagem de Emergência</string>
@@ -1144,7 +1144,7 @@
     <string name="need_permission_to_access_audio_files">Requer permissão para acesso ficheiros áudio</string>
     <string name="need_contacts_permission_to_select_message_recipients">Requer permissão de contactos para seleccionar destinatários da mensagem</string>
     <string name="need_storage_permission_to_access_all_ringtones">Requer permissão de armazenamento para aceder a todos os toques</string>
-    <string name="xdrip_needs_whitelisting_for_proper_performance">xDrip+ requer lista de permissões para desempenho adequado</string>
+    <string name="xdrip_needs_whitelisting_for_proper_performance">GlucoMate requer lista de permissões para desempenho adequado</string>
     <string name="overwrite_slope_engineering_only">Sobrescrever Inclinação (apenas engenharia!)</string>
     <string name="overwrite_intercept_engineering_only">Sobrescrever Interceptação (apenas engenharia!)</string>
     <string name="manual_overwrite_not_possible">Substituição manual não é possível!</string>
@@ -1192,7 +1192,7 @@
     <string name="view_old_error_log">Ver Registo de Erro antigo</string>
     <string name="return_to_home_screen">Voltar ao Ecrã Inicial</string>
     <string name="title_broadcast_service_api">API do Serviço de Transmissão</string>
-    <string name="summary_broadcast_service_api">Permite a comunicação de xDrip com aplicações de terceiros usando a nova API</string>
+    <string name="summary_broadcast_service_api">Permite a comunicação de GlucoMate com aplicações de terceiros usando a nova API</string>
     <string name="title_miband">MiBand</string>
     <string name="summary_miband_enable">Sincronizar Dados com as bandas fitness MiBand</string>
     <string name="title_miband_enable">Usar banda MiBand</string>
@@ -1355,8 +1355,8 @@
     <string name="title_use_number_icon_large">Usar Ícone de Número Grande</string>
     <string name="summary_number_icon_large_arrow">Mostra Seta de Tendência em Ícone Grande</string>
     <string name="title_number_icon_large_arrow">Mostrar Seta em Ícone Grande</string>
-    <string name="summary_show_home_on_boot">Abrir Automaticamente o Ecrã do xDrip após Arranque do Dispositivo.</string>
-    <string name="title_show_home_on_boot">Mostrar xDrip no Arranque</string>
+    <string name="summary_show_home_on_boot">Abrir Automaticamente o Ecrã do GlucoMate após Arranque do Dispositivo.</string>
+    <string name="title_show_home_on_boot">Mostrar GlucoMate no Arranque</string>
     <string name="eula">Condições de Utilização</string>
     <string name="summary_plus_accept_follower_actions">Tratamentos e Calibrações de seguidores serão aceites</string>
     <string name="title_plus_accept_follower_actions">Aceitar acções do seguidor</string>
@@ -1506,8 +1506,8 @@
     <string name="running_test_with_number_123">A executar teste com número: 123</string>
     <string name="unusual_internal_context_problem__please_report">Problema de contexto interno incomum - reporte-o</string>
     <string name="cannot_start__please_report_context_problem">Não pode iniciar - reporte o problema de contexto</string>
-    <string name="xdrip_will_not_work_below_android_version_42">xDrip+ não funcionará em versões inferiores a Android 4.2</string>
-    <string name="xdrip_oop2_not_installed">xDrip+ precisa do oop2 para lidar com sensores Libre2/LibreUS.</string>
+    <string name="xdrip_will_not_work_below_android_version_42">GlucoMate não funcionará em versões inferiores a Android 4.2</string>
+    <string name="xdrip_oop2_not_installed">GlucoMate precisa do oop2 para lidar com sensores Libre2/LibreUS.</string>
     <string name="this_app_needs_battery_optimization_whitelisting_or_it_will_not_work_well_please_reset_app_preferences">Esta aplicação precisa da permissão de otimização de bateria ou não funcionará bem. Por favor, redefina as preferências da aplicação</string>
     <string name="setting_disabled_">Configuração desactivada :)</string>
     <string name="yes_please">SIM, Por Favor</string>
@@ -1576,7 +1576,7 @@
     <string name="enable_streaming_dialog_yes">ligar a este sensor Libre 2</string>
     <string name="enable_streaming_dialog_no">Não ligar a este sensor libre 2 </string>
     <string name="enable_streaming_dialog_dont_ask_again">Não voltar a perguntar</string>
-    <string name="enable_streaming_dialog_text">Deseja ligar o xDrip com este sensor?  Isto impedirá o leitor do Libre e app LibreLink de receber alertas. Pressione sim e faça leitura por NFC novamente para ligar (escolha não ligar se quiser executar o xDrip com a Libre 2 Patched app)</string>
+    <string name="enable_streaming_dialog_text">Deseja ligar o GlucoMate com este sensor?  Isto impedirá o leitor do Libre e app LibreLink de receber alertas. Pressione sim e faça leitura por NFC novamente para ligar (escolha não ligar se quiser executar o GlucoMate com a Libre 2 Patched app)</string>
     <string name="enable_streaming_dialog_title">A ligar o sensor Libre ao bluetooth</string>
     <string name="without_camera_permission_cannot_scan_barcode">Sem permissão de câmara não podemos digitalizar um código de barras</string>
     <string name="summary_create_missing_filtered">Criar dados filtrados conforme necessário</string>
@@ -1585,8 +1585,8 @@
     <string name="title_widget_hide_graph">Ocultar gráfico do widget</string>
     <string name="summary_illustrate_remote_data">Mostrar dados recebidos remotamente (somente diagnóstico)</string>
     <string name="title_illustrate_remote_data">Ilustrar dados remotos</string>
-    <string name="summary_show_accessibility_settings">Se o seu telefone tiver Always On Display pode ativar o widget xDrip, ativando o serviço de acessibilidade do xDrip na página Configurações do Sistema Android.</string>
-    <string name="title_show_accessibility_settings">Ativar Acessibilidade xDrip</string>
+    <string name="summary_show_accessibility_settings">Se o seu telefone tiver Always On Display pode ativar o widget GlucoMate, ativando o serviço de acessibilidade do GlucoMate na página Configurações do Sistema Android.</string>
+    <string name="title_show_accessibility_settings">Ativar Acessibilidade GlucoMate</string>
     <string name="title_multiple_insulin_types_settings">Múltiplos Tipos de Insulina</string>
     <string name="summary_multiple_insulin_types_settings">Opções para trabalhar com vários tipos de insulina</string>
     <string name="title_multiple_insulin_types">Múltiplos Tipos de Insulina</string>
@@ -1648,7 +1648,7 @@
     <string name="invalid_serial">Número de série inválido</string>
     <string name="set_pen_to_format">Define a Caneta %s para %s</string>
     <string name="pen_contains_which_insulin_type">PEN %s contém qual tipo de insulina?</string>
-    <string name="allow_do_not_disturb_text">Para poder ter a capacidade opcional de alertar mesmo quando o Android Não-Incomodar está ativo, por favor permita ao xDrip essa permissão nas configurações do sistema na próxima página</string>
+    <string name="allow_do_not_disturb_text">Para poder ter a capacidade opcional de alertar mesmo quando o Android Não-Incomodar está ativo, por favor permita ao GlucoMate essa permissão nas configurações do sistema na próxima página</string>
     <string name="graphical_editor_for_pump_basal">Editor gráfico para perfis de basal de bomba</string>
     <string name="basal_profile_editor">Editor de Perfil de Basal</string>
     <string name="import_sounds">Importar sons</string>

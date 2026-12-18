@@ -49,7 +49,7 @@
     <string name="call">Call</string>
 
     <string name="appwidget_text" translatable="false">EXAMPLE</string>
-    <string name="plugin_name" translatable="false">xDrip</string>
+    <string name="plugin_name" translatable="false">GlucoMate</string>
     <string name="pref_default_mongodb_collection" translatable="false">entries</string>
     <string name="pref_default_mongodb_device_status_collection" translatable="false">devicestatus</string>
     <string name="p_in_circle" translatable="false">Ⓟ</string>

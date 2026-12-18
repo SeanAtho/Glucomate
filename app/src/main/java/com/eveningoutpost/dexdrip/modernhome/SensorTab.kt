@@ -103,7 +103,7 @@ fun SensorTab(snapshot: HomeSnapshot?, onOpen: (Intent) -> Unit) {
                     }
                     life.startedAt > 0 -> {
                         Text("Started ${HomeFormat.ago(now - life.startedAt)}", fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = c.textPrimary)
-                        Text("This data source doesn't tell xDrip the sensor's lifetime, so this is when xDrip's session began.",
+                        Text("This data source doesn't tell GlucoMate the sensor's lifetime, so this is when GlucoMate's session began.",
                             fontSize = Type.caption, color = c.textSecondary)
                     }
                     else -> Text("No sensor session", fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = c.textPrimary)
@@ -157,7 +157,7 @@ private fun NightscoutCard(ns: UploadStatus, now: Long, onOpen: (Intent) -> Unit
     val errorSinceSuccess = ns.lastErrorAt > ns.lastSuccess && !ns.lastError.isNullOrBlank()
     val level = HomeFormat.uploadLevel(ns.pending, sinceSuccess, errorSinceSuccess)
     HomeCard("Nightscout", titleColor = if (level >= HomeFormat.Level.BAD) levelColor(level, c) else null) {
-        StatusRow("Last upload", sinceSuccess?.let { HomeFormat.ago(it) } ?: "None since xDrip started",
+        StatusRow("Last upload", sinceSuccess?.let { HomeFormat.ago(it) } ?: "None since GlucoMate started",
             if (sinceSuccess == null && ns.pending > 0) level else HomeFormat.Level.NORMAL)
         StatusRow("Waiting to send", if (ns.pending == 0) "Nothing" else "${ns.pending} item" + (if (ns.pending == 1) "" else "s"), level)
         if (errorSinceSuccess) {

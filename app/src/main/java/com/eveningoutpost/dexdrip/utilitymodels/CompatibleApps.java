@@ -350,7 +350,7 @@ public class CompatibleApps extends BroadcastReceiver {
                 }
 
             } else {
-                JoH.static_toast_long("Invalid xDrip Authorization");
+                JoH.static_toast_long("Invalid GlucoMate authorization");
             }
         }
     }

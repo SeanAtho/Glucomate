@@ -130,7 +130,7 @@ private fun QuickEntryButton(onClick: () -> Unit) {
     val c = GlucoMateTheme.colors; val haptics = rememberHaptics()
     Box(Modifier.width(112.dp).heightIn(min = Touch.min + 6.dp).clip(RoundedCornerShape(Radius.md)).background(c.card)
         .border(1.dp, c.border, RoundedCornerShape(Radius.md)).pressClickable { haptics.tick(); onClick() }
-        .semantics { role = Role.Button; contentDescription = "Quick entry: xDrip keypad for insulin and carbs" },
+        .semantics { role = Role.Button; contentDescription = "Quick entry: keypad for insulin and carbs" },
         contentAlignment = Alignment.Center) {
         Text("Quick entry", fontSize = Type.bodySm, fontWeight = FontWeight.SemiBold, color = c.textSecondary)
     }

@@ -65,7 +65,7 @@
     <string name="wifi_recievers_dialog_title">Alıcıların ip adresi ve port numarasını girin (gerekirse mongodb adreslerini de dahil edin)</string>
     <!-- Location Settings -->
     <string name="location_not_found_title">Konum Etkin Değil</string>
-    <string name="location_not_found_message">Bluetooth keşfinin daha yeni cihazlarda çalışması için, konumun etkinleştirilmesi gerekir. xDrip, isteğe bağlı Acil Durum Mesaj özelliği dışında konumunuzu takip etmez</string>
+    <string name="location_not_found_message">Bluetooth keşfinin daha yeni cihazlarda çalışması için, konumun etkinleştirilmesi gerekir. GlucoMate, isteğe bağlı Acil Durum Mesaj özelliği dışında konumunuzu takip etmez</string>
     <string name="location_yes">Etkinleştir</string>
     <!-- broadcast settings -->
     <string name="pref_title_broadcast_enabled">Yerel olarak yayınla</string>
@@ -210,13 +210,13 @@
     <string name="calibration_alerts">Kalibrasyon Uyarıları</string>
     <string name="missed_reading_alert">Kaçırılan okuma uyarısı</string>
     <string name="other_alerts">Diğer uyarılar</string>
-    <string name="extra_alerts_xdrip_plus">Ekstra uyarılar (xDrip+)</string>
+    <string name="extra_alerts_xdrip_plus">Ekstra uyarılar (GlucoMate)</string>
     <string name="persistent_high_alert">Sürekli Yüksek Uyarısı</string>
     <string name="persistent_high_alert_enable">Etkinleştir</string>
     <string name="forecasted_low_alert">Öngörülen Düşük Alarm</string>
     <string name="extrapolate_data_to_try_to_predict_lows">Düşük değerleri öngörmek için tahmin et</string>
     <string name="alarm_at_forecasted_low_mins">Öngörülen Düşük Alarmı (dk)</string>
-    <string name="other_xdrip_plus_alerts">Diğer xDrip+ uyarıları</string>
+    <string name="other_xdrip_plus_alerts">Diğer GlucoMate uyarıları</string>
     <string name="xdrip_plus_display_settings">xDrip+ Ekran Ayarları</string>
     <string name="display_customisations">Özelleştirmeleri görüntüle</string>
     <string name="insulin_carb_ratios_etc_for_models">Hesaplama modelleri için insülin ve karbonhidrat oranları</string>
@@ -238,7 +238,7 @@
     <string name="shows_a_persistent_notification">Kilit ekranında görünen kalıcı bir bildirim grafiği gösterir ve Android\'in hizmeti kapatmasını önler.</string>
     <string name="list_of_receivers">Alıcılar listesi</string>
     <string name="extra_tags_for_logging">Günlüğe kaydetme için ek etiketler</string>
-    <string name="extra_tags_dialog_message">Buraya girilen etiketler xDrip\'e kaydedilir. Biçim etiketi: seviye. Seviye v,d,i olabilir. Örneğin bgreading:i, DexCollectionService:v. Bu etiketler, Hata ve etkinlik listesi için düşük öncelikli olarak kaydedilecektir.</string>
+    <string name="extra_tags_dialog_message">Buraya girilen etiketler GlucoMate\'e kaydedilir. Biçim etiketi: seviye. Seviye v,d,i olabilir. Örneğin bgreading:i, DexCollectionService:v. Bu etiketler, Hata ve etkinlik listesi için düşük öncelikli olarak kaydedilecektir.</string>
     <string name="extra_tags_dialog_title">Günlüğe kaydedilecek daha fazla etiket girin</string>
     <string name="data_source_settings">Veri kaynağı ayarları</string>
     <string name="smart_watch_features">Akıllı Saat Özellikleri</string>
@@ -318,7 +318,7 @@
     <string name="speak_your_treatment">Tedavinizi söyleyin, örneğin:\nx.x ünite İnsülin / xx gram karbonhidrat</string>
     <string name="speech_recognition_is_not_supported">Konuşma tanıma desteklenmiyor</string>
     <string name="treatment_note">Tedavi notu</string>
-    <string name="accessibility_description">xDrip sadece telefonunuzun ekranı kilitliyken bu özelliği kullanır. Yalnızca Always On Display (AOD) özelliği olan Samsung telefonlarda AOD aktifse kullanılabilir. AOD telefonunuzda yoksa xDrip\'in bu özelliğinin bir etkisi yoktur.</string>
+    <string name="accessibility_description">GlucoMate sadece telefonunuzun ekranı kilitliyken bu özelliği kullanır. Yalnızca Always On Display (AOD) özelliği olan Samsung telefonlarda AOD aktifse kullanılabilir. AOD telefonunuzda yoksa GlucoMate\'in bu özelliğinin bir etkisi yoktur.</string>
     <string name="could_not_export_database">Veritabanı dışa aktarılamadı :(</string>
     <string name="exported_to">"Aktarılan yer "</string>
     <string name="default_to_voice_input_next_time">Bir dahaki sefere varsayılan sesli giriş</string>
@@ -377,7 +377,7 @@
     <string name="settings_on_external_storage">Harici depolamadaki ayarlar</string>
     <string name="get_notified_of_new_apk_releases">Yeni apk sürümlerinden haberdar olun</string>
     <string name="choose_stable_beta_or_alpha_releases">Kararlı, Beta veya Alfa sürümleri seçin</string>
-    <string name="web_feedback_form_for_sending_messages">Geliştiricilere xDrip+ mesajlarını ve değerlendirmelerini göndermek için web geri bildirim formu</string>
+    <string name="web_feedback_form_for_sending_messages">Geliştiricilere GlucoMate mesajlarını ve değerlendirmelerini göndermek için web geri bildirim formu</string>
     <string name="be_master_for_followers">Takipçiler için Master olun</string>
     <string name="this_device_will_send_data_to_followers">Bu cihaz takipçilere veri gönderecek</string>
     <string name="disable_all_sync_features">Tüm senkronizasyon özelliklerini devre dışı bırak</string>
@@ -613,7 +613,7 @@
     <string name="libre_use_smoothed_data_title">Pürüzsüz Libre verileri.</string>
     <string name="retrieve_blukon_history_title">Libre geçmişini al</string>
     <string name="retrieve_blukon_history_summary">Sensöre tekrar bağlanınıldığında, Blukon cihazından eksik geçmişi al.</string>
-    <string name="interpret_share_raw">Share\'i kullanırsanız, xDrip normalde alıcıda (receiverda) saklı olan değerleri görüntüler.</string>
+    <string name="interpret_share_raw">Share\'i kullanırsanız, GlucoMate normalde alıcıda (receiverda) saklı olan değerleri görüntüler.</string>
     <string name="interpret_raw">Ham değerleri yorumlama</string>
     <string name="use_infrequent_calibrations">Gerekirse daha önceki kalibrasyonları kullanın, örn. kalibrasyonlar seyrek olarak sağlanıyorsa.</string>
     <string name="infrequent_calibrations">Seyrek kalibrasyon</string>
@@ -675,11 +675,11 @@
     <string name="show_expiry_time">Sensörün son kullanma süresini 14,5 gün bazında göster</string>
     <string name="show_sensor_age">Ana ekranda sensörün yaşını göster</string>
     <string name="change_sensor_total_days">Sensörün toplam gün sayısını değiştir</string>
-    <string name="nfc_scanning_xdrip_open">NFC taraması sadece xDrip+ uygulaması görünür olduğunda gerçekleşir</string>
+    <string name="nfc_scanning_xdrip_open">NFC taraması sadece GlucoMate uygulaması görünür olduğunda gerçekleşir</string>
     <string name="nfc_scanning_launcher">NFC taraması, uygulama başlatıcısı ekranınızdan da çalışır</string>
-    <string name="scan_when_app_closed">xDrip+\'da değilken tarayın</string>
+    <string name="scan_when_app_closed">GlucoMate\'da değilken tarayın</string>
     <string name="vibrate_scanning_status">Tarama durumunu bildirmek için titreş</string>
-    <string name="beep_when_scanning_within_app">xDrip+ uygulaması içinde tararken bip sesi çıkar</string>
+    <string name="beep_when_scanning_within_app">GlucoMate uygulaması içinde tararken bip sesi çıkar</string>
     <string name="use_multi_block">Daha hızlı multi-block okuma yöntemini kullan</string>
     <string name="use_any_tag">Any-tag optimize edilmiş okuma yöntemini kullan</string>
     <string name="low_level_value">Düşük düzey tanı/prototip değeri</string>
@@ -704,7 +704,7 @@
     <string name="skip_local_lan">192.168.x.x adresli yerel sunucular için yerel ağ bağlantısı olmadığında yükleme işlemini atlayın.</string>
     <string name="skip_lan_uploads">LAN yüklemelerini atla</string>
     <string name="mongo_load_transmitter_data_title">Libre verici verilerini yükleyin</string>
-    <string name="mongo_load_transmitter_data_summary">Birden fazla xDrip\'in BT cihazlarına bağlanmasına ve aldıkları verileri bulutta depolamasına izin verin. Bu özellik, MiaoMiao kullanılıyorsa tüm evdekilere, veya aynı BT cihazını kullanan 2 ebeveyne izin verir.</string>
+    <string name="mongo_load_transmitter_data_summary">Birden fazla GlucoMate\'in BT cihazlarına bağlanmasına ve aldıkları verileri bulutta depolamasına izin verin. Bu özellik, MiaoMiao kullanılıyorsa tüm evdekilere, veya aynı BT cihazını kullanan 2 ebeveyne izin verir.</string>
     <string name="influxdb_sync">InfluxDB senkronizasyonunu etkinleştir</string>
     <string name="influxdb_uri">InfluxDB Uri Adresi</string>
     <string name="influxdb_database_name">InfluxDB Veritabanı Adı</string>
@@ -786,7 +786,7 @@
     <string name="force_english_text">İngilizce kullanmaya zorla</string>
     <string name="using_local_language">Şu anda cihazınızın yerel dilini kullanın</string>
     <string name="forcing_alternate_language">Şu anda alternatif bir dil kullanımı zorlanmaktadır</string>
-    <string name="need_alternate_language">xDrip+ \'da alternatif bir dile ihtiyacınız varsa</string>
+    <string name="need_alternate_language">GlucoMate \'da alternatif bir dile ihtiyacınız varsa</string>
     <string name="chosse_language">Belirli bir dil seçin</string>
     <string name="widget_range_lines">Widget hedef alan çizgileri</string>
     <string name="show_range_on_widget">Widget\'ta bir yüksek ve bir düşük çizgi göster.</string>
@@ -900,13 +900,13 @@
     <string name="bluereader_position">okunamadığından dolayı blueReader\'ın sensör üzerindeki konumunu kontrol edin!</string>
     <string name="bluereaderuglystate">BlueReader ugly state bulundu! O şimdi kapatılacak ve siz onu tekrar açacaksınız (tuşa kısa basın). Bundan sonra blueReader beklenildiği gibi çalışmalıdır!</string>
     <string name="offical_msg">Resmi app</string>
-    <string name="aggressive_power_manager">Cihazınızda agresif bir güç yönetimi uygulaması var. Normalde sistem ayarlarından erişilir. Lütfen xDrip\'in arka plan kısıtlamalarından hariç tutulduğundan emin olun.</string>
+    <string name="aggressive_power_manager">Cihazınızda agresif bir güç yönetimi uygulaması var. Normalde sistem ayarlarından erişilir. Lütfen GlucoMate\'in arka plan kısıtlamalarından hariç tutulduğundan emin olun.</string>
     <string name="use_conflict_msg">verici cihazına da erişmeyi deneyebilir ve bu durum her iki uygulamada da sorunlara neden olabilir</string>
     <string name="use_confict_msg_glimp">Glimp ayarlarını yapabilirsiniz: seçenekler -&gt; cihazlar -&gt; Bluetooth seçeneğini kaldır</string>
     <string name="eng_mode_is_on">Mühendislik modu etkinleştirildi. Beklenmeyen davranışlara neden olabileceğinden, ihtiyacınız olduğundan emin değilseniz lütfen devre dışı bırakın.</string>
     <string name="yes">Evet</string>
     <string name="enable">Etkinleştir</string>
-    <string name="xdrip_compatible_features">xDrip + %s özellikleri</string>
+    <string name="xdrip_compatible_features">GlucoMate + %s özellikleri</string>
     <string name="garmin">Garmin</string>
     <string name="fitbit">Fitbit</string>
     <string name="enable_local_web_server_feature">Garmin saat arayüzü için yerel web sunucu özelliği etkinleştirilsin mi?</string>
@@ -943,13 +943,13 @@
     <string name="enable_update_checks">Güncelleme kontrollerini etkinleştirilsin mi?</string>
     <string name="you_can_easily_roll_back_dialog_msg">XDrip\'ın yeni sürümünü beğenmediyseniz, eski sürüm için APK yükleyicisini Yeniden Yükleme klasörünüzde yeniden yükleyerek önceki sürümlere kolayca geri dönebilirsiniz.\n\nGüncelleme kontrollerini etkinleştirmek ister misiniz?</string>
     <string name="hey_fam">Fam.. Merhaba...</string>
-    <string name="you_have_update_checks_off">Güncelleme kontrolleri kapatıldı!\n\nHataları düzeltme ve zaman içinde xDrip+\'yı yeni özellikler eklemeye çalışacağız.\n\nHer 60 günde bir bu hatırlatıcı güncellemeyi kontrol etmenizi istemek üzere görünecektir.</string>
+    <string name="you_have_update_checks_off">Güncelleme kontrolleri kapatıldı!\n\nHataları düzeltme ve zaman içinde GlucoMate\'yı yeni özellikler eklemeye çalışacağız.\n\nHer 60 günde bir bu hatırlatıcı güncellemeyi kontrol etmenizi istemek üzere görünecektir.</string>
     <string name="update_checking_enabled">Güncelleme kontrolü etkin!</string>
     <string name="cancel_alarm">Alarm İptal?</string>
     <string name="please_confirm_to_cancel_the_alert">Uyarıyı iptal etmek için lütfen onaylayın?</string>
     <string name="yes_cancel">Evet, İptal</string>
     <string name="warning_no_alert_will_be_played_in_silent_mode">Uyarı, telefon sessiz/titreşim modundayken uyarı yapılmayacaktır!!!</string>
-    <string name="automatic_message_from_xdrip">xDrip+ dan otomatik mesaj</string>
+    <string name="automatic_message_from_xdrip">GlucoMate dan otomatik mesaj</string>
     <string name="zero_zero_zero_zero">0000</string>
     <string name="emergency_messages">Acil Durum Mesajları</string>
     <string name="emergency_message_feature">Acil Durum Mesaj Özelliği</string>
@@ -1147,7 +1147,7 @@
     <string name="need_permission_to_access_audio_files">Ses dosyalarına erişmek için izne ihtiyacınız var</string>
     <string name="need_contacts_permission_to_select_message_recipients">Mesaj alıcılarını seçmek için kişiler iznine ihtiyacınız var</string>
     <string name="need_storage_permission_to_access_all_ringtones">Tüm zil seslerine erişmek için depolama iznine ihtiyacınız var</string>
-    <string name="xdrip_needs_whitelisting_for_proper_performance">xDrip+\'ın uygun performans için beyaz listeye alınması gerekiyor</string>
+    <string name="xdrip_needs_whitelisting_for_proper_performance">GlucoMate\'ın uygun performans için beyaz listeye alınması gerekiyor</string>
     <string name="overwrite_slope_engineering_only">Eğim Üzerine Yaz (sadece mühendislik modunda!)</string>
     <string name="overwrite_intercept_engineering_only">Engellemenin Üzerine Yaz (sadece mühendislik modunda!)</string>
     <string name="manual_overwrite_not_possible">Elle üzerine yazma mümkün değil!</string>
@@ -1198,7 +1198,7 @@
     <string name="view_old_error_log">Eski Hata Günlüğünü Görüntüle</string>
     <string name="return_to_home_screen">Ana Ekrana Dön</string>
     <string name="title_broadcast_service_api">Yayın Hizmeti API\'si</string>
-    <string name="summary_broadcast_service_api">Yeni API kullanarak üçüncü taraf uygulamalarla xDrip iletişimini sağlar</string>
+    <string name="summary_broadcast_service_api">Yeni API kullanarak üçüncü taraf uygulamalarla GlucoMate iletişimini sağlar</string>
     <string name="title_enable_iob_in_api_endpoint">API\'de AKARB raporlamasını etkinleştirin</string>
     <string name="summary_enable_iob_in_api_endpoint">Bazı akıllı saatler tarafından kullanılan Web Hizmeti API uç noktasında AKARB değeri raporlamasını etkinleştirin</string>
     <string name="title_fetch_iob_from_companion_app">Tamamlayıcı uygulamadan AKARB\'ı getir</string>
@@ -1392,8 +1392,8 @@
     <string name="title_aod_use_center_bottom">Orta alt kısmı kullan</string>
     <string name="summary_aod_use_bottom">AOD Widget\'ı için ekranın beşinci beşte birini kullanın</string>
     <string name="title_aod_use_bottom">Alt kısmı kullan</string>
-    <string name="summary_show_home_on_boot">Cihaz yeniden başlatılınca xDrip ekranını otomatik olarak açar</string>
-    <string name="title_show_home_on_boot">Önyüklemede xDrip\'i Göster</string>
+    <string name="summary_show_home_on_boot">Cihaz yeniden başlatılınca GlucoMate ekranını otomatik olarak açar</string>
+    <string name="title_show_home_on_boot">Önyüklemede GlucoMate\'i Göster</string>
     <string name="eula">EULA</string>
     <string name="summary_plus_accept_follower_actions">Takipçilerden gelen tedaviler, kalibrasyonlar ve diğer işlemler kabul edilecektir</string>
     <string name="title_plus_accept_follower_actions">Takipçi işlemlerini kabul et</string>
@@ -1545,8 +1545,8 @@
     <string name="running_test_with_number_123">123 numaralı testi çalıştırma:</string>
     <string name="unusual_internal_context_problem__please_report">Olağandışı dahili sorun - lütfen bildirin</string>
     <string name="cannot_start__please_report_context_problem">Başlatılamıyor - lütfen ilgili sorunu rapor edin</string>
-    <string name="xdrip_will_not_work_below_android_version_42">xDrip+ Android 4.2 sürümünün altında çalışmayacak</string>
-    <string name="xdrip_oop2_not_installed">xDrip+ Libre2/LibreUS sensörlerini işlemek için OOP2\'ye ihtiyaç duyar.</string>
+    <string name="xdrip_will_not_work_below_android_version_42">GlucoMate Android 4.2 sürümünün altında çalışmayacak</string>
+    <string name="xdrip_oop2_not_installed">GlucoMate Libre2/LibreUS sensörlerini işlemek için OOP2\'ye ihtiyaç duyar.</string>
     <string name="this_app_needs_battery_optimization_whitelisting_or_it_will_not_work_well_please_reset_app_preferences">Bu uygulamanın pil optimizasyonu, beyaz listeye (Whitelist) alınması gerekiyor, aksi takdirde iyi çalışmayacaktır. Lütfen uygulama tercihlerini sıfırlayın</string>
     <string name="setting_disabled_">Ayar devre dışı</string>
     <string name="yes_please">Evet, Lütfen</string>
@@ -1620,7 +1620,7 @@
     <string name="enable_streaming_dialog_yes">Bu Libre2 sensörüne bağlanın</string>
     <string name="enable_streaming_dialog_no">Bu Libre2 sensörüne bağlanmayın </string>
     <string name="enable_streaming_dialog_dont_ask_again"> Bunu bir daha sorma</string>
-    <string name="enable_streaming_dialog_text">Bu sensörle xDrip\'i bağlamak istiyor musunuz? Bu, Libre okuyucunun ve LibreLink\'in uyarı almasını durduracaktır. Evet\'e basın ve bağlanmak için tekrar tarayın (xDrip\'i yamalı uygulamayla çalıştırmak istiyorsanız bağlanmayın)</string>
+    <string name="enable_streaming_dialog_text">Bu sensörle GlucoMate\'i bağlamak istiyor musunuz? Bu, Libre okuyucunun ve LibreLink\'in uyarı almasını durduracaktır. Evet\'e basın ve bağlanmak için tekrar tarayın (GlucoMate\'i yamalı uygulamayla çalıştırmak istiyorsanız bağlanmayın)</string>
     <string name="enable_streaming_dialog_title">Libre sensörü Bluetooth\'a bağlama</string>
     <string name="without_camera_permission_cannot_scan_barcode">Kamera izni olmadan barkod okunamaz</string>
     <string name="summary_create_missing_filtered">Gerektiğinde filtrelenmiş veriler yapın</string>
@@ -1629,8 +1629,8 @@
     <string name="title_widget_hide_graph">Widget grafiğini gizle</string>
     <string name="summary_illustrate_remote_data">Uzaktan alınan verileri göster (yalnızca teşhis için)</string>
     <string name="title_illustrate_remote_data">Uzak verileri göster</string>
-    <string name="summary_show_accessibility_settings">Telefonunuzda Her Zaman Açık Ekran varsa, Android Sistem Ayarları sayfasından xDrip erişilebilirlik hizmetini etkinleştirerek xDrip widget\'ını orada etkinleştirebilirsiniz.</string>
-    <string name="title_show_accessibility_settings">xDrip Erişilebilirliğini Etkinleştir</string>
+    <string name="summary_show_accessibility_settings">Telefonunuzda Her Zaman Açık Ekran varsa, Android Sistem Ayarları sayfasından GlucoMate erişilebilirlik hizmetini etkinleştirerek GlucoMate widget\'ını orada etkinleştirebilirsiniz.</string>
+    <string name="title_show_accessibility_settings">GlucoMate Erişilebilirliğini Etkinleştir</string>
     <string name="title_multiple_insulin_types_settings">Çoklu İnsülin Tipi</string>
     <string name="summary_multiple_insulin_types_settings">Çoklu insülin çeşidi ile çalışma seçenekleri</string>
     <string name="title_multiple_insulin_types">Çoklu İnsülin Tipi</string>
@@ -1692,7 +1692,7 @@
     <string name="invalid_serial">Geçersiz seri</string>
     <string name="set_pen_to_format">Kalem\'i %s\'i %s olarak ayarla</string>
     <string name="pen_contains_which_insulin_type">KALEM %s hangi insülin türünü içeriyor?</string>
-    <string name="allow_do_not_disturb_text">Android Rahatsız-Etmeyin etkinleştirildiğinde bile isteğe bağlı uyarı verme yeteneğine sahip olabilmek için lütfen bir sonraki sayfada sistem ayarlarında xDrip\'in bu iznine izin verin</string>
+    <string name="allow_do_not_disturb_text">Android Rahatsız-Etmeyin etkinleştirildiğinde bile isteğe bağlı uyarı verme yeteneğine sahip olabilmek için lütfen bir sonraki sayfada sistem ayarlarında GlucoMate\'in bu iznine izin verin</string>
     <string name="graphical_editor_for_pump_basal">Pompa bazal profilleri için grafik düzenleyici</string>
     <string name="basal_profile_editor">Bazal Profil Editörü</string>
     <string name="import_sounds">Sesleri İçe Aktar</string>
@@ -1768,15 +1768,15 @@
     <string name="output_error">Çıktı hatası:</string>
     <string name="security_error">Güvenlik hatası:</string>
     <string name="please_grant_permission">Lütfen izin ver</string>
-    <string name="drive_permission_blurb">xDrip\'in otomatik olarak yedeklenmesi için Google Drive\'ınızı kullanma izni gerekir.\n\nxDrip geliştiricileri dosyalarınızın hiçbirine erişemez veya kişisel bilgilerinizi göremez.</string>
+    <string name="drive_permission_blurb">GlucoMate\'in otomatik olarak yedeklenmesi için Google Drive\'ınızı kullanma izni gerekir.\n\nGlucoMate geliştiricileri dosyalarınızın hiçbirine erişemez veya kişisel bilgilerinizi göremez.</string>
     <string name="cloud_backup">Bulut yedekleme</string>
-    <string name="select_automatic_or_select_alternate">Google Drive\'daki dosyaları yönetmek için xDrip için Otomatik\'i seçin veya başka bir yerden geri yüklemeniz gerekiyorsa kullanmak üzere belirli bir alternatif dosya seçin.</string>
+    <string name="select_automatic_or_select_alternate">Google Drive\'daki dosyaları yönetmek için GlucoMate için Otomatik\'i seçin veya başka bir yerden geri yüklemeniz gerekiyorsa kullanmak üzere belirli bir alternatif dosya seçin.</string>
     <string name="restoring_backup_will_erase_warning">Bir yedeği geri yüklemek, mevcut ayarlarınızı ve bununla ilgili verilerinizi yedekten siler.\n\nBunu yapmak istediğinizden kesinlikle emin misiniz?</string>
     <string name="this_backup_looks_like_came_from_different_format_string">Bu yedek farklı bir cihazdan gelmiş gibi görünüyor:\n%s\nBu yedekten geri yüklemek istediğinizden emin misiniz?</string>
     <string name="megabyte_format_string">%.1f MB</string>
-    <string name="manual_selection_google_drive_file_warning">Google Drive\'dan bir dosya seçtiniz, ancak bu, xDrip tarafından otomatik olarak yönetilmediğinden, yalnızca manuel yedekleme ve geri yükleme için kullanılabilir.\n\nBu dosyayla otomatik yedekleme yapılmayacaktır.\n\nDevam edilsin mi?</string>
+    <string name="manual_selection_google_drive_file_warning">Google Drive\'dan bir dosya seçtiniz, ancak bu, GlucoMate tarafından otomatik olarak yönetilmediğinden, yalnızca manuel yedekleme ve geri yükleme için kullanılabilir.\n\nBu dosyayla otomatik yedekleme yapılmayacaktır.\n\nDevam edilsin mi?</string>
     <string name="alternate_file_selected_warning">Alternatif bir dosya seçtiniz. Genellikle bu yalnızca yerel olarak depolanan bir yedekten geri yüklemek olacaktır.\n\nBu dosyayla otomatik yedekleme yapılmayacaktır.\n\nDevam edilsin mi?</string>
-    <string name="backup_file_security_error_advice">Yedek dosya güvenlik hatası bildiriyor. Normalde bu, xDrip erişimine izin vermeye devam etmek için tekrar seçmeniz gerektiği anlamına gelir.</string>
+    <string name="backup_file_security_error_advice">Yedek dosya güvenlik hatası bildiriyor. Normalde bu, GlucoMate erişimine izin vermeye devam etmek için tekrar seçmeniz gerektiği anlamına gelir.</string>
     <string name="invalid_time">Geçersiz süre</string>
     <string name="none">hiçbiri</string>
     <string name="format_string_ago">%s önce</string>
@@ -1799,7 +1799,7 @@
     <string name="title_Lib2_show_sense_on_status">Durumda sensör bilgilerini göster</string>
     <string name="summary_Lib2_show_sense_on_status">Libre 2 sensörünün Durumunda ek bilgileri göstermek için açın.</string>
     <string name="import_qr_code_warning">Yalnızca güvendiğiniz kaynaklardan ayarları içe aktarın!\n\nLütfen aşağıdaki ayarları almayı onaylayın:\n\n</string>
-    <string name="scan_to_load_xdrip_settings">xDrip ayarlarını yüklemek için tarayın</string>
+    <string name="scan_to_load_xdrip_settings">GlucoMate ayarlarını yüklemek için tarayın</string>
     <string name="manage_permissions">İzinleri yönet</string>
     <string name="open_health_connect_settings_to_manually_manage_permissions">İzinleri manuel olarak yönetmek için Health Connect Ayarlarını açın</string>
     <string name="send_data_to_health_connect">Verileri Health Connect\'e gönder</string>

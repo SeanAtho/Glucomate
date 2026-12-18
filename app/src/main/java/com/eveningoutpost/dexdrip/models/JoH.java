@@ -1802,7 +1802,7 @@ public class JoH {
                         UserError.Log.e(TAG, "Pairing type: " + type);
                         if (type != PAIRING_VARIANT_PIN && type != PAIRING_VARIANT_PASSKEY) {
                             device.setPairingConfirmation(true);
-                            JoH.static_toast_short("xDrip Pairing");
+                            JoH.static_toast_short("GlucoMate pairing");
                             broadcastReceiver.abortBroadcast();
                         } else {
                             Log.d(TAG, "Attempting to passthrough PIN pairing");

@@ -60,7 +60,11 @@ To build locally you need JDK 17 and the Android SDK:
 
 GlucoMate is based on [NightscoutFoundation/xDrip](https://github.com/NightscoutFoundation/xDrip) and pulls in upstream changes regularly, so sensor and firmware fixes keep arriving. Changes made here are marked with `// Fork:` in the code. The [roadmap](FORK_ROADMAP.md) lists what has changed and what's next.
 
-GlucoMate is **not affiliated with or endorsed by** the xDrip+ project, the Nightscout Foundation or Dexcom. Please report GlucoMate problems [here](../../issues), not to xDrip+.
+GlucoMate is **not affiliated with or endorsed by** the xDrip+ project, the Nightscout Foundation or Dexcom. Please report GlucoMate problems [here](../../issues) (or from the app: **More › About GlucoMate › Report a problem**), not to xDrip+.
+
+## Privacy
+
+Your data stays on your phone unless you send it somewhere, and GlucoMate has no server of its own. [PRIVACY.md](PRIVACY.md) lists everything that can leave your phone, including the update check.
 
 ## Licence and credits
 

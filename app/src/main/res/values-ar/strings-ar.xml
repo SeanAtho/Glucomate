@@ -180,12 +180,12 @@
     <string name="calibration_alerts">تنبيهات المعايرة</string>
     <string name="missed_reading_alert">تنبيه القراءات المفقودة</string>
     <string name="other_alerts">تنبيهات أخرى</string>
-    <string name="extra_alerts_xdrip_plus">تنبيهات اضافية (xDrip+)</string>
+    <string name="extra_alerts_xdrip_plus">تنبيهات اضافية (GlucoMate)</string>
     <string name="persistent_high_alert">ارتفاع مستمر لـ</string>
     <string name="persistent_high_alert_enable">تفعيل</string>
     <string name="forecasted_low_alert">تنبيه انخفاض متوقع</string>
     <string name="extrapolate_data_to_try_to_predict_lows">استخراج البيانات لمحاولة التنبؤ بانخفاض</string>
-    <string name="other_xdrip_plus_alerts">تنبيهات xDrip+ الأخرى</string>
+    <string name="other_xdrip_plus_alerts">تنبيهات GlucoMate الأخرى</string>
     <string name="xdrip_plus_display_settings">إعدادات عرض xDrip+</string>
     <string name="display_customisations">تخصيصات العرض</string>
     <string name="insulin_carb_ratios_etc_for_models">إنسولين، نسب كارب إلخ للنماذج</string>

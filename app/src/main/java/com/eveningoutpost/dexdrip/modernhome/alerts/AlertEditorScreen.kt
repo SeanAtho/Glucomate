@@ -59,7 +59,7 @@ fun AlertEditorScreen(
     AlertScreenFrame(if (form.isNew) "New $kind alert" else "Edit $kind alert", onBack) {
         if (locked) {
             HomeCard("Built-in alert", tint) {
-                CardNote("This is xDrip's built-in urgent low alert. You can turn it on or off, change its snooze length, test it or snooze it. Its level and sound are fixed.")
+                CardNote("This is the built-in urgent low alert. You can turn it on or off, change its snooze length, test it or snooze it. Its level and sound are fixed.")
             }
         }
 

@@ -61,7 +61,7 @@ fun DoseScreen(latestReading: GlucoseReading?, doseResult: DoseCalculator.DoseRe
                 if (!isManualEntry && latestReading != null) Text(" ${slopeName.arrow}", fontSize = 18.sp, color = bgColor, modifier = Modifier.padding(bottom = 5.dp, start = 6.dp))
             }
             if (isManualEntry) Text("Manual entry", fontSize = 11.sp, color = c.high, modifier = Modifier.padding(top = 4.dp))
-            else if (latestReading == null) Text("No xDrip+ data — enter BG below", fontSize = 11.sp, color = c.veryHigh, modifier = Modifier.padding(top = 4.dp))
+            else if (latestReading == null) Text("No sensor reading — enter BG below", fontSize = 11.sp, color = c.veryHigh, modifier = Modifier.padding(top = 4.dp))
         }
         // Manual BG override
         Spacer(Modifier.height(12.dp)); GMCard {
@@ -104,7 +104,7 @@ fun DoseScreen(latestReading: GlucoseReading?, doseResult: DoseCalculator.DoseRe
         // Calculation breakdown
         if (doseResult != null && bg > 0) { Spacer(Modifier.height(12.dp)); val sf = doseResult.safety; val bgForCalc = doseResult.currentBG; val predicted = doseResult.predictedBG; val hasPrediction = doseResult.usedPrediction && kotlin.math.abs(predicted - bgForCalc) > 0.1
             GMCard { SectionLabel("CALCULATION BREAKDOWN")
-                BreakdownRow("Current BG", "%.1f mmol/L".format(bgForCalc), if (isManualEntry) "Manual entry" else if (latestReading != null) "xDrip+ · ${slopeName.label}" else "No data", bgColor)
+                BreakdownRow("Current BG", "%.1f mmol/L".format(bgForCalc), if (isManualEntry) "Manual entry" else if (latestReading != null) "Sensor · ${slopeName.label}" else "No data", bgColor)
                 if (hasPrediction) {
                     val trendDir = if (predicted > bgForCalc) "↗" else "↘"
                     val predColor = c.forGlucose(predicted)
@@ -138,7 +138,7 @@ fun DoseScreen(latestReading: GlucoseReading?, doseResult: DoseCalculator.DoseRe
                         if (sf.totalDose > 0) {
                             Spacer(Modifier.height(16.dp)); Text("Did you inject?", fontSize = 12.sp, color = c.textSecondary, textAlign = TextAlign.Center); Spacer(Modifier.height(10.dp))
                             SlideToConfirm("Slide to record %.1fu".format(sf.totalDose), c.insulin) { onRecordInjection(sf.totalDose, totalCarbs, if (correctionOnly) "Correction only" else "${totalCarbs}g carbs + correction") }
-                            if (settings.syncToXdrip) { Spacer(Modifier.height(8.dp)); Text("↔ Will broadcast to xDrip+", fontSize = 10.sp, color = c.textDim) }
+                            if (settings.syncToXdrip) { Spacer(Modifier.height(8.dp)); Text("↔ Will be saved as a treatment", fontSize = 10.sp, color = c.textDim) }
                         } else if (totalCarbs > 0) {
                             Spacer(Modifier.height(16.dp)); Text("No insulin needed (IOB covers it)", fontSize = 12.sp, color = c.textSecondary, textAlign = TextAlign.Center); Spacer(Modifier.height(10.dp))
                             Row(Modifier.clip(RoundedCornerShape(12.dp)).background(c.food).pressClickable { haptics.tick(); onRecordInjection(0.0, totalCarbs, "Carbs only — no insulin") }.padding(horizontal = 28.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -152,7 +152,7 @@ fun DoseScreen(latestReading: GlucoseReading?, doseResult: DoseCalculator.DoseRe
                         if (sf.totalDose > 0) Text("%.1fu logged at %s".format(sf.totalDose, timeFmt.format(Date())), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = c.inRange)
                         if (totalCarbs > 0) Text("${totalCarbs}g carbs recorded", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = c.inRange, modifier = Modifier.padding(top = if (sf.totalDose > 0) 2.dp else 0.dp))
                         if (sf.totalDose == 0.0 && totalCarbs > 0) Text("No insulin — carbs only", fontSize = 11.sp, color = c.textDim, modifier = Modifier.padding(top = 2.dp))
-                    }; if (settings.syncToXdrip) { Spacer(Modifier.height(8.dp)); SyncBadge(true, "Broadcast to xDrip+") }
+                    }; if (settings.syncToXdrip) { Spacer(Modifier.height(8.dp)); SyncBadge(true, "Saved as a treatment") }
                         // Start new meal button
                         Spacer(Modifier.height(16.dp))
                         Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.food.copy(alpha = 0.1f)).border(1.dp, c.food.copy(alpha = 0.25f), RoundedCornerShape(10.dp)).clickable { onStartNewMeal() }.padding(vertical = 12.dp), contentAlignment = Alignment.Center) {

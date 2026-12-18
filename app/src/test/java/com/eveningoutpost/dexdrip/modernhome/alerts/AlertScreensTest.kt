@@ -146,7 +146,7 @@ class AlertScreensTest : RobolectricTestWithConfig() {
         assertThat(row.name).isEqualTo("Night low")
         assertThat(row.threshold).isEqualTo("72")
         assertThat(row.active).isFalse()
-        assertThat(row.sound).isEqualTo("xDrip Default")
+        assertThat(row.sound).isEqualTo("GlucoMate default")
         assertThat(row.time).contains("–")
         assertThat(AlertListModel.activeLowExists()).isFalse()
     }

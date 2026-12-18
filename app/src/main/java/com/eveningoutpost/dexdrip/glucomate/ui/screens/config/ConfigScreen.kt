@@ -39,7 +39,7 @@ fun ConfigScreen(settings: UserSettings, onUpdateSettings: ((UserSettings) -> Us
         // Fork: GlucoMate runs inside xDrip, so there is no app link to set up or test, and xDrip
         // looks after its own background running.
         GMCard { SectionLabel("DATA", c.inRange)
-            Text("Built into xDrip. Readings come straight from xDrip, and every dose or carb entry you record here is saved as an xDrip treatment. Insulin on board counts every treatment xDrip has, wherever it was logged.", fontSize = 12.sp, color = c.textSecondary, lineHeight = 18.sp); Spacer(Modifier.height(12.dp))
+            Text("Part of GlucoMate. Readings come straight from your sensor data, and every dose or carb entry you record here is saved as a treatment. Insulin on board counts every treatment, wherever it was logged.", fontSize = 12.sp, color = c.textSecondary, lineHeight = 18.sp); Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), Arrangement.SpaceBetween) { Text("Recent readings:", fontSize = 12.sp, color = c.textSecondary); Text("$readingCount", fontSize = 14.sp, fontFamily = Mono, fontWeight = FontWeight.SemiBold, color = if (readingCount > 0) c.inRange else c.veryHigh) }
             Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) { Text("Last reading:", fontSize = 12.sp, color = c.textSecondary); Text(if (latestReadingTime != null) "${((System.currentTimeMillis() - latestReadingTime) / 60000)}min ago" else "Never", fontSize = 14.sp, fontFamily = Mono, fontWeight = FontWeight.SemiBold, color = if (latestReadingTime != null) c.inRange else c.veryHigh) }
         }; Spacer(Modifier.height(12.dp))

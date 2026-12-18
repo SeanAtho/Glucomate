@@ -70,7 +70,7 @@
     <string name="wifi_recievers_dialog_title">受信機のポートやIPアドレスを入力 (必要ならmongodbのアドレスも)</string>
     <!-- Location Settings -->
     <string name="location_not_found_title">位置情報サービスが有効でありません</string>
-    <string name="location_not_found_message">新しい機器のBluetoothを検出するために位置情報サービスを有効にする必要があります。xDripは任意的な緊急メッセージ機能を抜いて、あなたの場所を追跡しません</string>
+    <string name="location_not_found_message">新しい機器のBluetoothを検出するために位置情報サービスを有効にする必要があります。GlucoMateは任意的な緊急メッセージ機能を抜いて、あなたの場所を追跡しません</string>
     <string name="location_yes">有効にする</string>
     <!-- broadcast settings -->
     <string name="pref_title_broadcast_enabled">ネットワークにブロードキャスト</string>
@@ -217,7 +217,7 @@
     <string name="calibration_alerts">カリブレーションの通知</string>
     <string name="missed_reading_alert">読み取り失敗の通知</string>
     <string name="other_alerts">他の通知</string>
-    <string name="extra_alerts_xdrip_plus">余分の通知(xDrip+)</string>
+    <string name="extra_alerts_xdrip_plus">余分の通知(GlucoMate)</string>
     <string name="persistent_high_alert">高血糖の永続的通知</string>
     <string name="persistent_high_alert_enable">有効にする</string>
     <string name="title_persistent_high_threshold">しきい値</string>
@@ -230,7 +230,7 @@
     <string name="extrapolate_data_to_try_to_predict_lows">データから外挿法によって低血糖を推定する</string>
     <string name="alarm_at_forecasted_low_mins">予測低血糖のあらアラームを鳴らす</string>
     <string name="title_forecast_low_threshold">しきい値</string>
-    <string name="other_xdrip_plus_alerts">他のxDrip+の通知</string>
+    <string name="other_xdrip_plus_alerts">他のGlucoMateの通知</string>
     <string name="xdrip_plus_display_settings">xDrip+ディスプレイの設定</string>
     <string name="display_customisations">ディスプレイのカスタマイズ</string>
     <string name="insulin_carb_ratios_etc_for_models">モデル用のインシュリン、カーブ等の割合</string>
@@ -255,7 +255,7 @@
     <string name="title_compact_ongoing_notification">コンパクトな常駐通知</string>
     <string name="list_of_receivers">受信機のリスト</string>
     <string name="extra_tags_for_logging">ログの余分なタグ</string>
-    <string name="extra_tags_dialog_message">ここで入力済みのタッグがxDripに記録される。書式は tag:level。level はv,d,i等になります。
+    <string name="extra_tags_dialog_message">ここで入力済みのタッグがGlucoMateに記録される。書式は tag:level。level はv,d,i等になります。
 例:bgreading:i,DexCollectionService:v
 これらのタッグは 低優先からエラーやイベントリストに記録されます。</string>
     <string name="extra_tags_dialog_title">記録するタッグをもっと入力する</string>
@@ -284,7 +284,7 @@
     <string name="pref_summary_show_treatments">グラフにトリートメントポイントを表示</string>
     <string name="pref_use_wear_health">ウェアのヘルスデータを利用</string>
     <string name="pref_summary_use_wear_health">歩数カウンターが利用可能な場合は表示</string>
-    <string name="summary_enable_wear_auto_update">有効にすると、自動的に時計のxDripを携帯電話のバージョンに合わせて更新します。</string>
+    <string name="summary_enable_wear_auto_update">有効にすると、自動的に時計のGlucoMateを携帯電話のバージョンに合わせて更新します。</string>
     <string name="title_enable_wear_auto_update">自動的に Wear を更新</string>
     <string name="pebble_integration">Pebble 統合</string>
     <string name="send_data_to_pebble_watchface">Pebbleにデータを表示</string>
@@ -344,7 +344,7 @@
     <string name="speak_your_treatment">例えば、\nx.x単位インシュリン/xxグラム炭水化物などを話す</string>
     <string name="speech_recognition_is_not_supported">音声認識はサポートされていません。</string>
     <string name="treatment_note">治療メモ</string>
-    <string name="accessibility_description">xDripは、デバイスのロック中に画面表示を調整するためだけに「ユーザー補助」機能を使用します。これは主に、常時表示機能を搭載し、それを有効にしている場合にのみ役立つものです。xDripがそれ以外の方法でAndroidのシステムに干渉することはありません。</string>
+    <string name="accessibility_description">GlucoMateは、デバイスのロック中に画面表示を調整するためだけに「ユーザー補助」機能を使用します。これは主に、常時表示機能を搭載し、それを有効にしている場合にのみ役立つものです。GlucoMateがそれ以外の方法でAndroidのシステムに干渉することはありません。</string>
     <string name="could_not_export_database">データベースをエクスポートできませんでした</string>
     <string name="exported_to">"エクスポート先： "</string>
     <string name="default_to_voice_input_next_time">次回音声入力時に既定にする</string>
@@ -406,7 +406,7 @@
     <string name="settings_on_external_storage">設定の読み込み/保存</string>
     <string name="get_notified_of_new_apk_releases">新しいAPKの公開を通知</string>
     <string name="choose_stable_beta_or_alpha_releases">安定版、ベータ版、アルファ版を選択</string>
-    <string name="web_feedback_form_for_sending_messages">xDripのメッセージと評価を開発者に送信するためのWebフィードバックフォーム</string>
+    <string name="web_feedback_form_for_sending_messages">GlucoMateのメッセージと評価を開発者に送信するためのWebフィードバックフォーム</string>
     <string name="be_master_for_followers">フォロワーのためのマスターになる</string>
     <string name="this_device_will_send_data_to_followers">このデバイスはフォロワーにデータを送信します</string>
     <string name="disable_all_sync_features">すべての同期機能を無効にする</string>
@@ -559,7 +559,7 @@
     <string name="nfc_options">スマホでNFCベースのセンサーをスキャンするためのオプション</string>
     <string name="nfc_scan_features">NFC スキャン機能</string>
     <string name="use_nfc_feature">NFC 機能を使用</string>
-    <string name="nfc_scanning_xdrip_open">NFCスキャンはxDrip+アプリが表示されている場合にのみ行われます</string>
+    <string name="nfc_scanning_xdrip_open">NFCスキャンはGlucoMateアプリが表示されている場合にのみ行われます</string>
     <string name="nfc_scanning_launcher">NFCスキャンはアプリランチャー画面からも動作します</string>
     <string name="advanced_g5_settings">まれな状況用のDexcomの高度な設定</string>
     <string name="g5_debug_settings">Dexのデバッグ用設定</string>
@@ -591,7 +591,7 @@
     <string name="force_english_text">強制的に英語を使用</string>
     <string name="using_local_language">お使いの機器に設定の言語を使用中</string>
     <string name="forcing_alternate_language">代替の言語を強制的に使用中</string>
-    <string name="need_alternate_language">xDrip+ 内で別の言語翻訳が必要な場合</string>
+    <string name="need_alternate_language">GlucoMate 内で別の言語翻訳が必要な場合</string>
     <string name="chosse_language">特定の言語を選択</string>
     <string name="enable_reminder_features">リマインダー機能を使う</string>
     <string name="low_prediction_values">低レベル予測値</string>
@@ -624,11 +624,11 @@
     <string name="advanced_bluereader_settings">blueReader の設定</string>
     <string name="days">日</string>
     <string name="offical_msg">公式アプリ</string>
-    <string name="aggressive_power_manager">お使いの機器には、積極的な電源管理アプリがあります。通常、システムの設定から利用できます。xDripがバックグラウンドの制限から除外されていることを確かにしてください。</string>
+    <string name="aggressive_power_manager">お使いの機器には、積極的な電源管理アプリがあります。通常、システムの設定から利用できます。GlucoMateがバックグラウンドの制限から除外されていることを確かにしてください。</string>
     <string name="eng_mode_is_on">エンジニアリングモードが有効になっています。予期せぬ動作を引き起こす可能性があるため、必要な場合以外は無効にしてください。</string>
     <string name="yes">はい</string>
     <string name="enable">有効にする</string>
-    <string name="xdrip_compatible_features">xDrip+ %s機能</string>
+    <string name="xdrip_compatible_features">GlucoMate %s機能</string>
     <string name="garmin">Garmin</string>
     <string name="fitbit">Fitbit</string>
     <string name="set_data_source_to">データの提供元は %s ですか？</string>
@@ -652,11 +652,11 @@
     <string name="invalid_or_unsupported_code">無効または未対応のコードです！</string>
     <string name="g6_sensor_code">G6 センサーのコード</string>
     <string name="enable_update_checks">更新の確認を有効にしますか？</string>
-    <string name="you_can_easily_roll_back_dialog_msg">xDripにて、最新版をあなたが好まなかった場合、ダウンロードフォルダ内の古いバージョンのAPKのインストールを再実行するだけで、簡単に以前のバージョンに戻することができます。\n\n更新確認を有効にしますか？</string>
-    <string name="you_have_update_checks_off">更新確認が無効になっています！\n\n私達はxDrip+ のバグ修正や新機能の追加を行っています。\n\n更新確認を有効にするために60日ごとに、このリマインダーが表示されます。</string>
+    <string name="you_can_easily_roll_back_dialog_msg">GlucoMateにて、最新版をあなたが好まなかった場合、ダウンロードフォルダ内の古いバージョンのAPKのインストールを再実行するだけで、簡単に以前のバージョンに戻することができます。\n\n更新確認を有効にしますか？</string>
+    <string name="you_have_update_checks_off">更新確認が無効になっています！\n\n私達はGlucoMate のバグ修正や新機能の追加を行っています。\n\n更新確認を有効にするために60日ごとに、このリマインダーが表示されます。</string>
     <string name="update_checking_enabled">更新確認を有効にしました！</string>
     <string name="yes_cancel">はい、キャンセルします</string>
-    <string name="automatic_message_from_xdrip">xDrip+ からの自動メッセージ</string>
+    <string name="automatic_message_from_xdrip">GlucoMate からの自動メッセージ</string>
     <string name="zero_zero_zero_zero">0000</string>
     <string name="emergency_messages">緊急メッセージ</string>
     <string name="emergency_message_feature">緊急メッセージ機能</string>
@@ -776,7 +776,7 @@
     <string name="need_permission_to_access_audio_files">音声ファイルにアクセスする権限が必要です</string>
     <string name="need_contacts_permission_to_select_message_recipients">メッセージ受信者を選択するには連絡先へのアクセス権限が必要です</string>
     <string name="need_storage_permission_to_access_all_ringtones">すべての着信音にアクセスするには保存領域へのアクセス権限が必要です</string>
-    <string name="xdrip_needs_whitelisting_for_proper_performance">xDrip+ が適切な動作性能を維持するためホワイトリストへの登録が必要です</string>
+    <string name="xdrip_needs_whitelisting_for_proper_performance">GlucoMate が適切な動作性能を維持するためホワイトリストへの登録が必要です</string>
     <string name="manual_overwrite_not_possible">手動での上書きはできません！</string>
     <string name="upload_even_when_using_mobile_data">モバイルデータを使用中でもアップロード</string>
     <string name="daily_backup_even_mobile">モバイルデータでも毎日バックアップする</string>
@@ -806,7 +806,7 @@
     <string name="view_old_error_log">古いエラーログを表示</string>
     <string name="return_to_home_screen">ホーム画面に戻る</string>
     <string name="title_broadcast_service_api">ブロードキャストサービスのAPI</string>
-    <string name="summary_broadcast_service_api">新しいAPIを使い、第三者製のアプリとのxDripの通信を有効にします</string>
+    <string name="summary_broadcast_service_api">新しいAPIを使い、第三者製のアプリとのGlucoMateの通信を有効にします</string>
     <string name="title_enable_iob_in_api_endpoint">API で IoB レポートを有効にする</string>
     <string name="title_miband">MiBand</string>
     <string name="summary_miband_enable">MiBand フィットネスバンドとデータを同期</string>
@@ -908,7 +908,7 @@
     <string name="title_aod_use_center_bottom">下部の中央を使用</string>
     <string name="summary_aod_use_bottom">画面の最後の5分の1をAODウィジェットに使用する。</string>
     <string name="title_aod_use_bottom">下部を使用</string>
-    <string name="title_show_home_on_boot">起動時にxDripを表示</string>
+    <string name="title_show_home_on_boot">起動時にGlucoMateを表示</string>
     <string name="eula">使用許諾契約書</string>
     <string name="title_send_sync_show_qr">QR コードを表示</string>
     <string name="title_desert_use_https">HTTPSを使用</string>
@@ -988,8 +988,8 @@
     <string name="confirm_delete">削除の確認</string>
     <string name="are_you_sure_you_want_to_delete_this_treatment">このトリートメントを削除しますか？</string>
     <string name="prepare_to_test">テストの準備をします！</string>
-    <string name="xdrip_will_not_work_below_android_version_42">xDrip+ はAndroidバージョン4.2以下では動作しません</string>
-    <string name="xdrip_oop2_not_installed">xDrip+ はリブレ2/リブレUSセンサーに対応するためにOOP2が必要です。</string>
+    <string name="xdrip_will_not_work_below_android_version_42">GlucoMate はAndroidバージョン4.2以下では動作しません</string>
+    <string name="xdrip_oop2_not_installed">GlucoMate はリブレ2/リブレUSセンサーに対応するためにOOP2が必要です。</string>
     <string name="this_app_needs_battery_optimization_whitelisting_or_it_will_not_work_well_please_reset_app_preferences">このアプリには充電最適化のためホワイトリストの登録が必要です。アプリの設定を初期化してください</string>
     <string name="setting_disabled_">設定が無効です :)</string>
     <string name="yes_please">はい、そうしてください</string>
@@ -1031,7 +1031,7 @@
     <string name="enable_streaming_dialog_dont_ask_again">次回から表示しない</string>
     <string name="enable_streaming_dialog_title">Bluetoothにリブレセンサーを接続</string>
     <string name="title_widget_hide_graph">ウィジェットのグラフを非表示</string>
-    <string name="summary_show_accessibility_settings">お使いのスマホに常時表示がある場合は、Android システムの設定ページから、xDripのアクセシビリティサービスを有効にすることで、xDripウィジェットを有効にすることができます。</string>
+    <string name="summary_show_accessibility_settings">お使いのスマホに常時表示がある場合は、Android システムの設定ページから、GlucoMateのアクセシビリティサービスを有効にすることで、GlucoMateウィジェットを有効にすることができます。</string>
     <string name="title_xdrip_plus_snooze_broadcast">ローカルにブロードキャスト</string>
     <string name="title_broadcast_snooze">ローカルにブロードキャスト</string>
     <string name="title_accept_broadcast_snooze">ローカルのブロードキャストを承認</string>
@@ -1060,7 +1060,7 @@
     <string name="Dose">投与量</string>
     <string name="choose_type">種類を選択</string>
     <string name="invalid_serial">無効なシリアルです</string>
-    <string name="allow_do_not_disturb_text">Androidのサイレントモードが有効になっている場合でも警告するオプション機能を有効にするには、次のページのシステム設定でxDripにこの権限を許可してください。</string>
+    <string name="allow_do_not_disturb_text">Androidのサイレントモードが有効になっている場合でも警告するオプション機能を有効にするには、次のページのシステム設定でGlucoMateにこの権限を許可してください。</string>
     <string name="import_sounds">音声をインポート</string>
     <string name="play_sounds_when_importing">プロファイルなどの重要なデータをインポートしたときに音を鳴らす</string>
     <string name="show_action_buttons_within_alerts">警報通知内にアクションボタン (スヌーズ等) を表示する</string>
@@ -1114,15 +1114,15 @@
     <string name="output_error">出力エラー:</string>
     <string name="security_error">セキュリティエラー:</string>
     <string name="please_grant_permission">権限を付与してください</string>
-    <string name="drive_permission_blurb">xDripを自動でバックアップするには、Googleドライブを使用する権限が必要です。\n\nxDripの開発者は、あなたのファイルにアクセスしたり、あなたの個人情報を見ることはできません。</string>
+    <string name="drive_permission_blurb">GlucoMateを自動でバックアップするには、Googleドライブを使用する権限が必要です。\n\nGlucoMateの開発者は、あなたのファイルにアクセスしたり、あなたの個人情報を見ることはできません。</string>
     <string name="cloud_backup">クラウドバックアップ</string>
     <string name="restoring_backup_will_erase_warning">バックアップを復元すると、現在の設定とデータがバックアップから消去されます。\n\nこの操作を実行しますか？</string>
     <string name="you_cannot_undo_delete_alert">元に戻すことはできません！\n\nこのアラートを削除してもよろしいですか？</string>
     <string name="this_backup_looks_like_came_from_different_format_string">このバックアップは別の機器用のものにみえます:\n%s\nこのバックアップから復元しますか？</string>
     <string name="megabyte_format_string">%.1f MB</string>
-    <string name="manual_selection_google_drive_file_warning">Googleドライブからファイルを選択しましたが、これはxDripが自動管理できる種類ではないので、手動でのバックアップと復元にのみ使用できます。\n\nこのファイルでは自動バックアップは行われません。\n\n続行しますか？</string>
+    <string name="manual_selection_google_drive_file_warning">Googleドライブからファイルを選択しましたが、これはGlucoMateが自動管理できる種類ではないので、手動でのバックアップと復元にのみ使用できます。\n\nこのファイルでは自動バックアップは行われません。\n\n続行しますか？</string>
     <string name="alternate_file_selected_warning">代替ファイルを選択しました。通常、これは端末内に保存されたバックアップから復元するものです。\n\nこのファイルでは自動バックアップは行われません。\n\n続行しますか？</string>
-    <string name="backup_file_security_error_advice">バックアップファイルはセキュリティエラーを報告しています。一般的には、xDripのアクセスを許可するために再び選択する必要があるということです。</string>
+    <string name="backup_file_security_error_advice">バックアップファイルはセキュリティエラーを報告しています。一般的には、GlucoMateのアクセスを許可するために再び選択する必要があるということです。</string>
     <string name="invalid_time">無効な時間</string>
     <string name="none">なし</string>
     <string name="format_string_ago">%s前</string>
@@ -1140,7 +1140,7 @@
     <string name="title_Lib2_show_sense_on_status">ステータスにセンサー情報を表示する</string>
     <string name="summary_Lib2_show_sense_on_status">オンにすると、Libre 2センサーのステータスに追加情報が表示されます。</string>
     <string name="import_qr_code_warning">信頼できる提供元からの設定のみインポートします！\n\n以下の設定をインポートすることを確認してください：\n\n</string>
-    <string name="scan_to_load_xdrip_settings">スキャンして、xDrip の設定を読み込みます</string>
+    <string name="scan_to_load_xdrip_settings">スキャンして、GlucoMate の設定を読み込みます</string>
     <string name="manage_permissions">権限の管理</string>
     <string name="open_health_connect_settings_to_manually_manage_permissions">Health Connectの設定を開き、権限を手動で管理します。</string>
     <string name="send_data_to_health_connect">Health Connectにデータを送信します。</string>
@@ -1178,7 +1178,7 @@
     <string name="my_home_network_is">よく使うWiFiネットーワークは以下ですか？:\n\n%s</string>
     <string name="set_home_network_to">ホームネットワークを %s に設定</string>
     <string name="at_home_only">ホームに居る時のみ</string>
-    <string name="xdrip_update">xDrip + アップデート</string>
+    <string name="xdrip_update">GlucoMate + アップデート</string>
     <string name="a_new_version_on_channel_1_s_is_available">%1$s 版の最新版が利用可能</string>
     <string name="volume_profile_high">高い</string>
     <string name="glupro_disconnected">切断済み</string>
