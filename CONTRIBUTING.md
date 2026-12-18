@@ -1,3 +1,11 @@
+# Reporting issues with GlucoMate
+
+GlucoMate is an independent fork of xDrip+. Please report GlucoMate problems in this repository's [Issues](../../issues), not to the xDrip+ project, and include your phone, Android version, sensor and what you saw (screenshots welcome).
+
+If the same problem happens in official xDrip+, it's an upstream issue: the guidance below, from xDrip+, explains how to raise it there.
+
+---
+
 # Reporting Issues with xDrip
 
 Before opening an issue, please communicate with us by posting in "Discussions":  

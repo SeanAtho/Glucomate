@@ -1,6 +1,6 @@
-# Fork roadmap
+# GlucoMate roadmap
 
-Personal fork of [xDrip+](https://github.com/NightscoutFoundation/xDrip), based on upstream `master` at `b20dbda` (5 Dec 2026).
+GlucoMate is an independent fork of [xDrip+](https://github.com/NightscoutFoundation/xDrip), based on upstream `master` at `b20dbda` (5 Dec 2026) and merged up to 12 Dec. The [README](README.md) covers what it is and how to install it; this page tracks what has changed and what's next.
 This app reads a CGM and raises alarms, so every change here gets tested on a second phone or alongside fingersticks before it is relied on.
 
 ## How this fork is run
@@ -18,7 +18,21 @@ This app reads a CGM and raises alarms, so every change here gets tested on a se
 | Tasker calibrations also need **Accept Calibrations** | The NSClient and Aidex receivers already check this setting. Tasker skipped the check. |
 | Fork build workflow | Produces an installable, signed APK from the fork. |
 
-## Security (next)
+## Before the first release
+
+- **Name on the phone.** The launcher still says "xDrip+ Fork" (`fork_app_label`). Change it to GlucoMate.
+- **Package ID.** Keeping `com.eveningoutpost.dexdrip` keeps watch faces, AAPS and companion apps working, but GlucoMate can't sit next to xDrip+. A distinct ID allows both, at the cost of those integrations. Decide before anyone else installs it, because changing it later means a fresh install.
+- **Releases.** Rename the APK (`xdrip-fork.apk`), add version numbers and changelogs, and publish tagged releases alongside the rolling `fork-latest` pre-release.
+- **Settings still to decide:** accepting treatments from NSClient, calibrations and status from other apps, "Broadcast locally" and the Broadcast Service API, and the network config (item 3 below).
+- **Build pipeline:** split signing into its own job and pin the GitHub Actions to commit SHAs.
+- **Treatments sanity check.** Imported treatments are checked; treatments created inside the app (`Treatments.create`) aren't yet, because the first attempt dropped whole treatments and was reverted. Needs a careful second pass.
+
+## Security
+
+Done in the December review: other apps can no longer post notifications as the app, start a meter calibration or pick a Home action (internal-only intents); LibreAlarm data no longer switches the data source away from a non-Libre sensor; future-dated and impossible readings and treatments are rejected; the Tidepool sign-in and reminder receivers aren't exported; compatible-app actions use a per-install token; and pending intents are immutable.
+
+Next:
+
 
 1. **Local web service trusts every app on the phone.** `XdripWebService.java:276` only asks for the secret from non-loopback addresses, so any app can read glucose and treatments on `127.0.0.1:17580` with no secret. Add an option to require the secret from loopback too. Keep it optional, because watch faces use this route.
 2. **Glucose broadcasts go to any app.** "Send without permission" is on by default, and broadcasts go to every app unless *Identify receiver* is set. Set *Identify receiver* to your dosage app's package, and change the fork's default to send with permission.
@@ -28,9 +42,9 @@ This app reads a CGM and raises alarms, so every change here gets tested on a se
 
 ## GlucoMate (merged)
 
-GlucoMate, the dose suggester, now runs inside xDrip: tap **GlucoMate** on xDrip's home screen, or use its own launcher icon. Its source is in `app/src/main/java/com/eveningoutpost/dexdrip/glucomate/`.
+GlucoMate, the dose suggester, runs inside the app: open it from the Log tab or the classic home screen. It's one app with one icon and one install. Its source is in `app/src/main/java/com/eveningoutpost/dexdrip/glucomate/`.
 
-- **Dose maths unchanged.** `domain/` (IOB curve, the 8-rule safety engine, dose calculator, meal carb tracker, slide-to-confirm) and its 33 unit tests are byte-for-byte GlucoMate's, apart from the package name.
+- **Dose maths unchanged.** `domain/` (IOB curve, the 8-rule safety engine, dose calculator, meal carb tracker, slide-to-confirm) and its 33 unit tests are GlucoMate's, apart from the package name and three safety fixes from the December review: insulin on board ignores impossible doses and never goes negative, implausible treatments are ignored, and a manual reading far from the sensor needs a second tap.
 - **Data is xDrip's.** `data/XdripSource.kt` reads the latest reading with the same values xDrip's BgEstimate broadcast carried. Doses and carbs are saved with the same `Treatments.create` call the Broadcast Service API used.
 - **IOB counts every treatment xDrip has**, wherever it was logged, using GlucoMate's curve and DIA. As a separate app, GlucoMate only counted doses logged in GlucoMate.
 - **IOB and the dose suggestion recalculate every 15 seconds.** Before, they only recalculated when a reading or dose arrived, so a reading could go past the 15-minute stale limit without blocking a dose.
@@ -41,7 +55,6 @@ Still to do:
 
 1. Move saved foods across from the standalone GlucoMate app. Its database is private to it, so this needs an export button there.
 2. Review the 50% carb-cut rule with your endo. `tools/dose_model_sim.py` in the GlucoMate repo has the comparison.
-3. Redesign xDrip's home screen in GlucoMate's style (theme and components in `glucomate/ui/`).
 
 ## Bluetooth and connectivity
 
