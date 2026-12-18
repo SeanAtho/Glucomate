@@ -244,7 +244,7 @@ public class Li3NfcTest extends RobolectricTestWithConfig {
         assertThat(decision.code).isEqualTo(NfcCommand.Code.ACTIVATE);
         assertThat(decision.receiverId).isEqualTo(ReceiverId.accountless(UNIQUE_ID));
         assertThat(decision.warning).contains("can never move to an official app");
-        assertThat(decision.warning).contains("lost if xDrip is reinstalled");
+        assertThat(decision.warning).contains("lost if GlucoMate is reinstalled");
     }
 
     /** A running sensor is taken over with the receiver ID the chosen app's fold gives for the account. */
