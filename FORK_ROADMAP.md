@@ -18,14 +18,17 @@ This app reads a CGM and raises alarms, so every change here gets tested on a se
 | Tasker calibrations also need **Accept Calibrations** | The NSClient and Aidex receivers already check this setting. Tasker skipped the check. |
 | Fork build workflow | Produces an installable, signed APK from the fork. |
 
-## Before the first release
+## Release plan (GlucoMate 1.0)
 
-- **Name on the phone.** The launcher still says "xDrip+ Fork" (`fork_app_label`). Change it to GlucoMate.
-- **Package ID.** Keeping `com.eveningoutpost.dexdrip` keeps watch faces, AAPS and companion apps working, but GlucoMate can't sit next to xDrip+. A distinct ID allows both, at the cost of those integrations. Decide before anyone else installs it, because changing it later means a fresh install.
-- **Releases.** Rename the APK (`xdrip-fork.apk`), add version numbers and changelogs, and publish tagged releases alongside the rolling `fork-latest` pre-release.
-- **Settings still to decide:** accepting treatments from NSClient, calibrations and status from other apps, "Broadcast locally" and the Broadcast Service API, and the network config (item 3 below).
-- **Build pipeline:** split signing into its own job and pin the GitHub Actions to commit SHAs.
-- **Treatments sanity check.** Imported treatments are checked; treatments created inside the app (`Treatments.create`) aren't yet, because the first attempt dropped whole treatments and was reverted. Needs a careful second pass.
+Decided (Dec 2026): a public release on GitHub, xDrip+'s package ID kept (AndroidAPS, watch faces and companion apps keep working; GlucoMate replaces xDrip+ rather than installing beside it), dose suggestions on, and AndroidAPS and Nightscout must keep working.
+
+1. **Release blockers — done.** Updates come from GlucoMate's GitHub releases (`GlucoMateUpdates`), never xDrip's update server. Feedback and log reports open a GitHub issue instead of going to xDrip's developers. `glucomateVersion` in `gradle.properties` is shown on More › About GlucoMate. The first-run agreement covers GlucoMate and dose suggestions. A `v*` tag matching the version publishes `GlucoMate-<version>.apk` with its `CHANGELOG.md` section.
+2. **Wording — done.** The app says GlucoMate where it means itself, in every language. xDrip+ names stay for xDrip+ things (its algorithm, sync and Cloud, Web Service, watch faces, the `Download/xDrip-export` folder). [PRIVACY.md](PRIVACY.md) and the in-app privacy screen say what can leave the phone.
+3. **Finish the look.** Restyle treatment editing, backup and restore, and statistics; walk through a fresh install with a G7 as a new user would.
+4. **AndroidAPS and Nightscout safety pass.** Settle the open settings without breaking either: NSClient treatments, broadcast calibrations and status, "Broadcast locally" (AAPS needs it; set *Identify receiver* to AAPS), the Broadcast Service API, and the network config for Nightscout (item 3 below). Split signing into its own workflow job and pin actions to commit SHAs. Keep an offline backup of the signing key. A test checklist on the phone with G7, AAPS and Nightscout.
+5. **Release.** Tag `v1.0.0-beta.1`, use it for a week, then `v1.0.0`. Point the README at tagged releases. Before announcing it publicly, check whether the dose suggestions need TGA registration.
+
+Also still open: treatments created inside the app (`Treatments.create`) aren't sanity-checked yet, because the first attempt dropped whole treatments and was reverted. Needs a careful second pass.
 
 ## Security
 
