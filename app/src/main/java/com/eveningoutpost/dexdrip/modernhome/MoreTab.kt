@@ -1,6 +1,7 @@
 package com.eveningoutpost.dexdrip.modernhome
 
 import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -26,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eveningoutpost.dexdrip.AlertList
+import com.eveningoutpost.dexdrip.BuildConfig
 import com.eveningoutpost.dexdrip.EventLogActivity
 import com.eveningoutpost.dexdrip.glucomate.ui.anim.pressClickable
 import com.eveningoutpost.dexdrip.glucomate.ui.anim.rememberHaptics
@@ -34,6 +36,9 @@ import com.eveningoutpost.dexdrip.glucomate.ui.theme.Radius
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.Space
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.Touch
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.Type
+import com.eveningoutpost.dexdrip.utilitymodels.GlucoMateUpdates
+import com.eveningoutpost.dexdrip.utilitymodels.SendFeedBack
+import com.eveningoutpost.dexdrip.utilitymodels.UpdateActivity
 
 /** A settings shortcut: a label, an optional hint, and the xDrip settings screen it opens. */
 private data class SettingLink(val label: String, val hint: String?, val screenKey: String?)
@@ -119,6 +124,20 @@ fun MoreTab(
         HomeCard("Home screen") {
             NavRow("Open the classic xDrip screen", "Every original feature and menu, including backup, import and export") { onClassicOnce() }
             NavRow("Always use the classic screen", "Switch back here from the classic screen's menu") { onClassicAlways() }
+        }
+
+        // Fork: version, updates from GlucoMate's GitHub releases, problem reports, and the source.
+        HomeCard("About GlucoMate") {
+            NavRow("Check for updates", "Version ${BuildConfig.GLUCOMATE_VERSION}") {
+                UpdateActivity.last_check_time = -1
+                UpdateActivity.checkForAnUpdate(context, true)
+            }
+            NavRow("Report a problem", "Opens a GitHub issue with your phone and app details") {
+                onOpen(Intent(context, SendFeedBack::class.java))
+            }
+            NavRow("Source code and licence", "Free software under the GPLv3, based on xDrip+") {
+                onOpen(Intent(Intent.ACTION_VIEW, Uri.parse(GlucoMateUpdates.REPO_URL)))
+            }
         }
     }
 }

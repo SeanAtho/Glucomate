@@ -73,6 +73,8 @@ android {
         buildConfigField "String", "buildUUID", generateRandomUUID()
         buildConfigField "long", "buildTimestamp", generateTimestamp()
         buildConfigField "int", "targetSDK", targetSdkVersion.mApiLevel.toString()
+        // Fork: GlucoMate's version, from gradle.properties (shown in the app and used for update checks)
+        buildConfigField "String", "GLUCOMATE_VERSION", "\"${project.findProperty('glucomateVersion') ?: '0.0.0'}\""
         //vectorDrawables.useSupportLibrary = true // broken in newer gradle versions
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         multiDexEnabled false

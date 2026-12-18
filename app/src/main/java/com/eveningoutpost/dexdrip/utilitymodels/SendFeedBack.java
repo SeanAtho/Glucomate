@@ -1,19 +1,25 @@
 package com.eveningoutpost.dexdrip.utilitymodels;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 
 import android.text.InputType;
 import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RatingBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import com.eveningoutpost.dexdrip.BaseAppCompatActivity;
+import com.eveningoutpost.dexdrip.BuildConfig;
 import com.eveningoutpost.dexdrip.models.JoH;
 import com.eveningoutpost.dexdrip.R;
 import com.eveningoutpost.dexdrip.watch.thinjam.BlueJayEntry;
@@ -38,7 +44,6 @@ public class SendFeedBack extends BaseAppCompatActivity {
     private static final String FEEDBACK_CONTACT_REFERENCE = "feedback-contact-reference";
 
     private String type_of_message = "Unknown";
-    private String send_url;
 
     private String log_data = "";
 
@@ -50,12 +55,16 @@ public class SendFeedBack extends BaseAppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_send_feed_back);
-        send_url = getString(isNative() ? R.string.qserviceurl : R.string.wserviceurl) + "/joh-feedback";
 
         myrating = (RatingBar) findViewById(R.id.ratingBar);
         ratingtext = (TextView) findViewById(R.id.ratingtext);
         contact = (EditText) findViewById(R.id.contactText);
         contact.setText(PersistentStore.getString(FEEDBACK_CONTACT_REFERENCE));
+        // Fork: GitHub identifies the reporter, and a star rating means nothing in an issue.
+        contact.setVisibility(View.GONE);
+        myrating.setVisibility(View.GONE);
+        ratingtext.setVisibility(View.GONE);
+        ((Button) findViewById(R.id.sendmessagebutton)).setText("Report on GitHub");
 
         Intent intent = getIntent();
         if (intent != null) {
@@ -137,67 +146,55 @@ public class SendFeedBack extends BaseAppCompatActivity {
         dialog.show();
     }
 
+    // Fork: reports go to GlucoMate's GitHub issues, not xDrip's developers. Issues are public, so
+    // the person is warned first; the full report also goes on the clipboard, because a link can
+    // only carry a few thousand characters.
     public void sendFeedback(View myview) {
-
-        final EditText contact = (EditText) findViewById(R.id.contactText);
         final EditText yourtext = (EditText) findViewById(R.id.yourText);
-        final OkHttpClient client = OkHttpWrapper.getClient().newBuilder()
-                .writeTimeout(30, TimeUnit.SECONDS)
-                .addInterceptor(new GzipRequestInterceptor())
-                .build();
-
         if (yourtext.length() == 0) {
             toast("No text entered - cannot send blank");
             return;
         }
-
-        if (contact.length() == 0) {
-            toast("Without some contact info we cannot reply");
-            askEmailAddress();
-            return;
-        }
-
         if (type_of_message.equals("Unknown")) {
             askType();
             return;
         }
+        new AlertDialog.Builder(this)
+                .setTitle("Report on GitHub")
+                .setMessage("This opens a new issue on GlucoMate's GitHub page, where anyone can read it. "
+                        + (log_data.isEmpty() ? "" : "Your logs are included, and they can contain personal details. ")
+                        + "Check the report and remove anything private before you submit it.\n\n"
+                        + "The full report is also copied, so you can paste it if the page cuts it short.")
+                .setPositiveButton("Open GitHub", (dialog, which) -> openGitHubIssue(yourtext.getText().toString()))
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
 
-        PersistentStore.setString(FEEDBACK_CONTACT_REFERENCE, contact.getText().toString());
-        toast("Sending..");
-
+    private void openGitHubIssue(final String text) {
+        final String phone = Build.MANUFACTURER + " " + Build.MODEL;
+        String source;
         try {
-            final RequestBody formBody = new FormBody.Builder()
-                    .add("contact", contact.getText().toString())
-                    .add("body",yourtext.getText().toString() + " \n\n===\nType: " + type_of_message + "\nLog data:\n\n" + log_data)  // Adding "Your text" and type to the log
-                    .add("rating", String.valueOf(myrating.getRating()))
-                    .add("type", type_of_message)
-                    .build();
-            new Thread(new Runnable() {
-                public void run() {
-                    try {
-                        final Request request = new Request.Builder()
-                                .url(send_url)
-                                .post(formBody)
-                                .build();
-                        Log.i(TAG, "Sending feedback request");
-                        final Response response = client.newCall(request).execute();
-                        if (response.isSuccessful()) {
-                            JoH.static_toast_long(response.body().string());
-                            log_data = "";
-                            //Home.toaststatic("Feedback sent successfully");
-                            finish();
-                        } else {
-                            JoH.static_toast_short("Error sending feedback: " + response.message().toString());
-                        }
-                    } catch (Exception e) {
-                        Log.e(TAG, "Got exception in execute: " + e.toString());
-                        JoH.static_toast_short("Error with network connection");
-                    }
-                }
-            }).start();
+            source = getBestCollectorHardwareName();
         } catch (Exception e) {
-            JoH.static_toast_short(e.getMessage());
-            Log.e(TAG, "General exception: " + e.toString());
+            source = "unknown";
+        }
+        final String full = GlucoMateReport.INSTANCE.body(text, type_of_message, log_data, BuildConfig.GLUCOMATE_VERSION, phone, Build.VERSION.RELEASE, source);
+        final String shortBody = GlucoMateReport.INSTANCE.body(text, type_of_message, "", BuildConfig.GLUCOMATE_VERSION, phone, Build.VERSION.RELEASE, source)
+                + (log_data.isEmpty() ? "" : "\nLogs: " + log_data.length() + " characters, on your clipboard. Paste them here.\n");
+        try {
+            final ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            if (clipboard != null) clipboard.setPrimaryClip(ClipData.newPlainText("GlucoMate report", full));
+        } catch (Exception e) {
+            Log.e(TAG, "Couldn't copy the report: " + e);
+        }
+        final String url = GlucoMateReport.INSTANCE.issueUrl(GlucoMateUpdates.NEW_ISSUE_URL,
+                GlucoMateReport.INSTANCE.title(type_of_message, text), full, shortBody);
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            log_data = "";
+            finish();
+        } catch (Exception e) {
+            toast("No browser found. The report is copied: paste it at " + GlucoMateUpdates.REPO_URL + "/issues");
         }
     }
 

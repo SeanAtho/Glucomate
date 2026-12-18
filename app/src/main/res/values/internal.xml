@@ -2,7 +2,8 @@
 <resources>
 
     <string name="pref_I_understand_title"> I UNDERSTAND AND AGREE</string>
-    <string name="pref_I_understand_summery" translatable="false">xDrip MUST NOT BE USED TO MAKE MEDICAL DECISIONS. IT IS A RESEARCH TOOL ONLY AND IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.</string>
+    <!-- Fork: GlucoMate's first-run agreement. -->
+    <string name="pref_I_understand_summery" translatable="false">GlucoMate is not a medical device. It is not approved by the TGA, FDA or any other regulator.\n\nGlucose readings, alerts and dose suggestions can be wrong, late or missing. Check them against a fingerstick and your own judgement, follow your diabetes team\'s advice, and don\'t rely on GlucoMate as your only low-glucose alarm. Dose suggestions are decision support, not instructions.\n\nGlucoMate is free software under the GNU General Public License v3, based on xDrip+, and is not affiliated with xDrip+, the Nightscout Foundation or Dexcom. It is provided \"as is\", without warranty of any kind, express or implied, including the implied warranties of merchantability and fitness for a particular purpose. The entire risk as to the quality and performance of the program is with you.</string>
     <string name="import_db_warning">
         WARNING: Database restore is rarely necessary and may cause SEVERE DATA LOSS.\n\n
         Protect your data by uploading to Nightscout or Tidepool.\n\n

@@ -83,6 +83,7 @@ public class UpdateActivity extends BaseAppCompatActivity {
     private static int FILE_SIZE = -1;
     private static String MESSAGE = "";
     private static String CHECKSUM = "";
+    private static String NEW_VERSION_NAME = ""; // Fork: e.g. 1.0.0-beta.2
 
     public static void checkForAnUpdate(final Context context) {
         checkForAnUpdate(context, false);
@@ -101,14 +102,10 @@ public class UpdateActivity extends BaseAppCompatActivity {
 
             Log.i(TAG, "Checking for a software update, channel: " + channel);
 
-            String subversion = "";
-            if (!context.getString(R.string.app_name).equals("xDrip")) {
-                subversion = context.getString(R.string.app_name).replaceAll("[^a-zA-Z0-9]", "");
-                Log.d(TAG, "Using subversion: " + subversion);
-            }
-
-            final String CHECK_URL = context.getString((incrementLong(UP_LOAD_BALANCER) % 2 == 1) ? R.string.qserviceurl : R.string.wserviceurl) + "/update-check/" + channel + subversion;
+            // Fork: GlucoMate checks its own GitHub releases (GlucoMateUpdates), not xDrip's update
+            // server, which would offer official xDrip+ builds that can't install over GlucoMate.
             DOWNLOAD_URL = "";
+            NEW_VERSION_NAME = "";
             newversion = 0;
 
             new Thread(() -> {
@@ -123,93 +120,53 @@ public class UpdateActivity extends BaseAppCompatActivity {
                     getVersionInformation(context);
                     if (versionnumber == 0) return;
 
-                    String locale = "";
-                    try {
-                        locale = Locale.getDefault().toString();
-                        if (locale == null) locale = "";
-                    } catch (Exception e) {
-                        // do nothing
-                    }
-
-
                     final Request request = new Request.Builder()
-                            // Mozilla header facilitates compression
-                            .header("User-Agent", "Mozilla/5.0")
-                            .header("Connection", "close")
-                            .url(CHECK_URL + "?r=" + Long.toString((System.currentTimeMillis() / 100000) % 9999999) + "&ln=" + JoH.urlEncode(locale))
+                            .header("Accept", "application/vnd.github+json")
+                            .header("User-Agent", "GlucoMate/" + BuildConfig.GLUCOMATE_VERSION)
+                            .url(GlucoMateUpdates.RELEASES_API)
                             .build();
 
                     final Response response = httpClient.newCall(request).execute();
                     if (response.isSuccessful()) {
+                        final GlucoMateUpdates.Release release = GlucoMateUpdates.INSTANCE.newerRelease(
+                                response.body().string(), BuildConfig.GLUCOMATE_VERSION, channel);
+                        if (release != null) {
+                            Log.i(TAG, "Notifying user of new update available our version: " + BuildConfig.GLUCOMATE_VERSION + " new: " + release.getVersion());
+                            newversion = 1;
+                            NEW_VERSION_NAME = release.getVersion().toString();
+                            DOWNLOAD_URL = release.getApkUrl();
+                            FILE_SIZE = (release.getApkSize() > 0 && release.getApkSize() < Integer.MAX_VALUE) ? (int) release.getApkSize() : -1;
+                            MESSAGE = release.getTitle();
+                            CHECKSUM = release.getSha256();
 
-                        final String[] lines = response.body().string().split("\\r?\\n");
-                        if (lines.length > 1) {
-                            try {
-                                newversion = Integer.parseInt(lines[0]);
-                                if ((newversion > versionnumber) || (debug)) {
-                                    if (lines[1].startsWith("http")) {
-                                        Log.i(TAG, "Notifying user of new update available our version: " + versionnumber + " new: " + newversion);
-                                        DOWNLOAD_URL = lines[1];
-                                        if (lines.length > 2) {
-                                            try {
-                                                FILE_SIZE = Integer.parseInt(lines[2]);
-                                            } catch (NumberFormatException | NullPointerException e) {
-                                                Log.e(TAG, "Got exception processing update download parameters");
-                                            }
-                                        } else {
-                                            FILE_SIZE = -1;
-                                        }
-                                        if (lines.length > 3) {
-                                            MESSAGE = lines[3];
-                                        } else {
-                                            MESSAGE = "";
-                                        }
-                                        if (lines.length > 4) {
-                                            CHECKSUM = lines[4];
-                                        } else {
-                                            CHECKSUM = "";
-                                        }
+                            final Intent intent = new Intent(context, UpdateActivity.class);
+                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                            context.startActivity(intent);
 
-                                        final Intent intent = new Intent(context, UpdateActivity.class);
-                                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                        context.startActivity(intent);
-
-                                        if (!fromUi) {
-                                            // activate the flag for a notification if this was a background check
-                                            PersistentStore.setBoolean(XDRIP_UPDATE_NOTIFICATION_PENDING, true);
-                                        }
-
-                                    } else {
-                                        Log.e(TAG, "Error parsing second line of update reply");
-                                    }
-                                } else {
-                                    Log.i(TAG, "Our current version is the most recent: " + versionnumber + " vs " + newversion);
-                                    if (fromUi) { // Only for manual update check
-                                        if (channel.equals("nightly")) {
-                                            JoH.static_toast_long(xdrip.gs(R.string.current_version_is_up_to_date));
-                                        } else {
-                                            ((Activity) context).runOnUiThread(() -> {
-                                                AlertDialog.Builder builder = new AlertDialog.Builder(context);
-                                                builder.setTitle(context.getString(R.string.title_dialog_check_for_update, channel));
-                                                builder.setMessage(context.getString(R.string.message_dialog_check_for_update));
-                                                builder.setPositiveButton(R.string.close, null);
-                                                builder.show();
-                                            });
-                                        }
-                                    }
-                                }
-                            } catch (Exception e) {
-                                Log.e(TAG, "Got exception parsing update version: " + e.toString());
+                            if (!fromUi) {
+                                // activate the flag for a notification if this was a background check
+                                PersistentStore.setBoolean(XDRIP_UPDATE_NOTIFICATION_PENDING, true);
                             }
                         } else {
-                            Log.d(TAG, "zero lines received in reply");
+                            Log.i(TAG, "Our current version is the most recent: " + BuildConfig.GLUCOMATE_VERSION);
+                            if (fromUi && context instanceof Activity) { // Only for manual update check
+                                ((Activity) context).runOnUiThread(() -> {
+                                    AlertDialog.Builder builder = new AlertDialog.Builder(context);
+                                    builder.setTitle(context.getString(R.string.title_dialog_check_for_update, channel));
+                                    builder.setMessage("GlucoMate " + BuildConfig.GLUCOMATE_VERSION + " is the newest version.");
+                                    builder.setPositiveButton(R.string.close, null);
+                                    builder.show();
+                                });
+                            }
                         }
                         Log.i(TAG, "Success getting latest software version");
                     } else {
-                        Log.d(TAG, "Failure getting update URL data: code: " + response.code());
+                        Log.d(TAG, "Failure getting update data: code: " + response.code());
+                        if (fromUi) JoH.static_toast_long("Couldn't reach GitHub to check for updates");
                     }
                 } catch (Exception e) {
                     UserError.Log.e(TAG, "Exception in reading http update version " + e.toString());
+                    if (fromUi) JoH.static_toast_long("Couldn't reach GitHub to check for updates");
                 }
                 httpClient = null; // for GC
             }).start();
@@ -281,7 +238,7 @@ public class UpdateActivity extends BaseAppCompatActivity {
         });
 
         TextView detail = (TextView) findViewById(R.id.updatedetail);
-        detail.setText(getString(R.string.new_version_date_colon) + formatVersionDate(newversion) + "\n" + getString(R.string.old_version_date_colon) + formatVersionDate(versionnumber));
+        detail.setText("New version: " + NEW_VERSION_NAME + "\nThis version: " + BuildConfig.GLUCOMATE_VERSION); // Fork
         TextView channel = (TextView) findViewById(R.id.update_channel);
         channel.setText(getString(R.string.update_channel_colon_space) + JoH.ucFirst(prefs.getString("update_channel", "beta")));
 
@@ -362,13 +319,13 @@ public class UpdateActivity extends BaseAppCompatActivity {
     }
 
     private void viewIntentDownload(final String DOWNLOAD_URL) {
-        final Intent downloadActivity = new Intent(Intent.ACTION_VIEW, Uri.parse(DOWNLOAD_URL + "&rr=" + JoH.tsl()));
+        final Intent downloadActivity = new Intent(Intent.ACTION_VIEW, Uri.parse(GlucoMateUpdates.INSTANCE.downloadUrl(DOWNLOAD_URL, JoH.tsl())));
         startActivity(downloadActivity);
     }
 
     // TODO WebAppHelper could/should implement these features too or we could use the download manager
     private class AsyncDownloader extends AsyncTask<Void, Long, Boolean> {
-        private final String URL = DOWNLOAD_URL + "&rr=" + JoH.tsl();
+        private final String URL = GlucoMateUpdates.INSTANCE.downloadUrl(DOWNLOAD_URL, JoH.tsl());
 
         private final OkHttpClient client = OkHttpWrapper.getClient().newBuilder()
                 .connectTimeout(15, TimeUnit.SECONDS)
@@ -404,7 +361,7 @@ public class UpdateActivity extends BaseAppCompatActivity {
                     }
                 }
                 if (filename.length() < 5) {
-                    filename = "xDrip-plus-" + Integer.toString(newversion) + ".apk";
+                    filename = "GlucoMate-" + NEW_VERSION_NAME + ".apk";
                 }
 
                 Log.d(TAG, "Filename: " + filename);
@@ -511,7 +468,7 @@ public class UpdateActivity extends BaseAppCompatActivity {
                         try {
                             try {
                                 DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
-                                dm.addCompletedDownload(filename, "xDrip update version " + newversion, false, "application/vnd.android.package-archive", getDownloadFolder() + "/" + filename, FILE_SIZE, true);
+                                dm.addCompletedDownload(filename, "GlucoMate " + NEW_VERSION_NAME, false, "application/vnd.android.package-archive", getDownloadFolder() + "/" + filename, FILE_SIZE, true);
                             } catch (Exception e) {
                                 Log.e(TAG, "Download manager error: " + e);
                             }
