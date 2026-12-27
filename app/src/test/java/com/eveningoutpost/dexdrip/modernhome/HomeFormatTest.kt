@@ -96,8 +96,19 @@ class HomeFormatTest {
 
     @Test fun `connection step only shows when xDrip flags errors`() {
         assertTrue(HomeFormat.collectorLines(listOf(Triple("Brain State", "Sleeping", Level.NORMAL))).isEmpty())
-        assertEquals(listOf(StatusLine("Connection step", "Sleeping Errors: 3", Level.NOTICE)),
+        assertEquals(listOf(StatusLine("Connection step", "Waiting for the next reading (3 failed tries)", Level.NOTICE)),
             HomeFormat.collectorLines(listOf(Triple("Brain State", "Sleeping Errors: 3", Level.NOTICE))))
+    }
+
+    @Test fun `G7 code mismatch and retry steps read plainly`() {
+        assertEquals("Code doesn't match. Check it, and move old sensors away", HomeFormat.plainCollectorValue("Mismatch - wait"))
+        assertEquals("Waiting to retry (3 failed tries)", HomeFormat.plainCollectorValue("Deep Sleeping Errors: 3"))
+        assertEquals("Waiting to retry", HomeFormat.plainCollectorValue(" Deep Sleeping "))
+        assertEquals("Checking the code (1 failed try)", HomeFormat.plainCollectorValue("Checking Auth Errors: 1"))
+        assertEquals("Got data 12:01", HomeFormat.plainCollectorValue("Got data 12:01"))
+        assertEquals("Bonding Errors: x", HomeFormat.plainCollectorValue("Bonding Errors: x"))
+        val lines = HomeFormat.collectorLines(listOf(Triple("Sensor Status", "Mismatch - wait", Level.NOTICE)))
+        assertEquals(listOf(StatusLine("Sensor status", "Code doesn't match. Check it, and move old sensors away", Level.NOTICE)), lines)
     }
 
     @Test fun `warnings from xDrip come through with their level`() {

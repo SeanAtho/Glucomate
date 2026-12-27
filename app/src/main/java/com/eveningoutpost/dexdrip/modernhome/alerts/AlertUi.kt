@@ -91,7 +91,7 @@ fun AlertScreenFrame(title: String, onBack: () -> Unit, content: @Composable Col
             }
             Spacer(Modifier.width(Space.xs))
             Column {
-                Text("XDRIP+", fontSize = 9.sp, color = c.textDim, letterSpacing = 2.5.sp, fontWeight = FontWeight.SemiBold)
+                Text("GLUCOMATE", fontSize = 9.sp, color = c.textDim, letterSpacing = 2.5.sp, fontWeight = FontWeight.SemiBold)
                 Text(title, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = c.textPrimary,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
             }

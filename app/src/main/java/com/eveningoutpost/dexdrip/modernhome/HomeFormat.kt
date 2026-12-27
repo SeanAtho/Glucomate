@@ -133,8 +133,31 @@ object HomeFormat {
         items.mapNotNull { (name, value, level) ->
             val label = COLLECTOR_LABELS[name.trim()] ?: return@mapNotNull null
             if (name.trim() == "Brain State" && level == Level.NORMAL) return@mapNotNull null
-            StatusLine(label, COLLECTOR_VALUES[name.trim()] ?: value.trim(), level)
+            StatusLine(label, COLLECTOR_VALUES[name.trim()] ?: plainCollectorValue(value), level)
         }
+
+    // Collector step names (Ob1G5CollectionService.STATE) in plainer words.
+    private val COLLECTOR_STEPS = mapOf(
+        "Deep Sleeping" to "Waiting to retry",
+        "Sleeping" to "Waiting for the next reading",
+        "Waiting connect" to "Waiting to connect",
+        "Checking Auth" to "Checking the code",
+    )
+
+    /**
+     * A status value in plainer words. "Mismatch - wait" is the G7 handshake failing: the sensor's
+     * answer doesn't fit the 4-digit code, so either the code is wrong or the phone found an old
+     * sensor nearby. "Deep Sleeping Errors: 3" becomes "Waiting to retry (3 failed tries)".
+     */
+    fun plainCollectorValue(value: String): String {
+        val v = value.trim()
+        if (v.startsWith("Mismatch")) return "Code doesn't match. Check it, and move old sensors away"
+        val m = Regex("""^(.*?)\s*Errors:\s*(\d+)$""").find(v)
+        val step = m?.groupValues?.get(1) ?: v
+        val errors = m?.groupValues?.get(2)?.toIntOrNull() ?: 0
+        val plain = COLLECTOR_STEPS[step] ?: step
+        return if (errors > 0) "$plain ($errors failed ${if (errors == 1) "try" else "tries"})" else plain
+    }
 
     /**
      * How worrying the Nightscout queue is. Some items waiting between upload runs is normal;

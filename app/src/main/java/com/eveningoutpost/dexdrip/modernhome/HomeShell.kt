@@ -214,7 +214,7 @@ private fun Header(title: String, showBack: Boolean, onBack: () -> Unit) {
             }
         }
         Column {
-            Text("XDRIP+", fontSize = 9.sp, color = c.textDim, letterSpacing = 2.5.sp, fontWeight = FontWeight.SemiBold)
+            Text("GLUCOMATE", fontSize = 9.sp, color = c.textDim, letterSpacing = 2.5.sp, fontWeight = FontWeight.SemiBold)
             AnimatedContent(title, transitionSpec = {
                 if (rm) EnterTransition.None togetherWith ExitTransition.None
                 else (fadeIn(tween(HomeMotion.TAB_IN)) togetherWith fadeOut(tween(HomeMotion.TAB_OUT))).using(SizeTransform(clip = false))
