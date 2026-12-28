@@ -1,6 +1,5 @@
 package com.eveningoutpost.dexdrip.modernhome
 
-import com.eveningoutpost.dexdrip.MegaStatus
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
@@ -18,6 +17,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,6 +36,12 @@ import com.eveningoutpost.dexdrip.glucomate.ui.theme.GlucoMateTheme
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.Radius
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.Space
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.Type
+import com.eveningoutpost.dexdrip.models.JoH
+import com.eveningoutpost.dexdrip.modernhome.alerts.CardNote
+import com.eveningoutpost.dexdrip.modernhome.alerts.SwitchRow
+import com.eveningoutpost.dexdrip.modernhome.alerts.ValueRow
+import com.eveningoutpost.dexdrip.modernhome.alerts.WideButton
+import com.eveningoutpost.dexdrip.utilitymodels.Pref
 import com.eveningoutpost.dexdrip.utils.Preferences
 import java.text.DateFormat
 import java.util.Date
@@ -49,38 +59,58 @@ object HomeIntents {
 }
 
 /**
- * Fork: Sensor. Where readings come from and whether they're arriving, the sensor's life, and
- * xDrip's sensor actions. The actions come from xDrip's own navigation menu, so they appear
- * under the same conditions (for example, a G7 never offers Stop sensor, and calibration only
- * when xDrip would allow it). Each action opens xDrip's existing screen, with its own checks.
+ * Fork: Sensor, the one home for everything about the sensor: whether readings are arriving and
+ * what to do if not, its life, its actions (from xDrip's own menu, so they appear under the same
+ * conditions), and its settings as GlucoMate controls. Connection details, Fix connection and
+ * the event log open in place; xDrip's own screens are left only behind "Advanced".
  */
 @Composable
-fun SensorTab(snapshot: HomeSnapshot?, onOpen: (Intent) -> Unit) {
+fun SensorTab(snapshot: HomeSnapshot?, onOpen: (Intent) -> Unit, onPage: (SensorPage) -> Unit, onChanged: () -> Unit) {
     val c = GlucoMateTheme.colors; val context = LocalContext.current
     if (snapshot == null) return
     val now = snapshot.loadedAt
     val age = snapshot.glucose?.let { now - it.timestamp }
     val fresh = HomeFormat.freshness(age)
+    val setup = snapshot.sensorSetup
+    var dialog by remember { mutableStateOf<String?>(null) }
+    var advanced by rememberSaveable { mutableStateOf(false) }
 
     Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
-        HomeCard("Data source") {
-            val status = when (fresh) {
+        if (setup.fix.active) FixInProgressCard(snapshot) { onPage(SensorPage.FIX) }
+
+        HomeCard("Status", titleColor = if (fresh == HomeFormat.Freshness.STALE) c.low else null) {
+            val headline = when (fresh) {
                 HomeFormat.Freshness.FRESH -> "Receiving readings"
                 HomeFormat.Freshness.LATE -> "Reading is late"
-                HomeFormat.Freshness.STALE -> "No recent readings"
-                HomeFormat.Freshness.NONE -> "No readings yet"
+                HomeFormat.Freshness.STALE -> "No readings for ${HomeFormat.ago(age ?: 0L).removeSuffix(" ago")}"
+                HomeFormat.Freshness.NONE -> if (snapshot.collector.isBlank()) "No sensor set up" else "No readings yet"
             }
-            NavRow(snapshot.collector.ifBlank { "Not set up" },
-                detail = listOfNotNull(status, age?.let { "last " + HomeFormat.ago(it) }).joinToString(" · "),
-                // the row is the sensor's status, so it opens xDrip's full system status
-                accent = freshnessColor(fresh, c)) { onOpen(HomeIntents.screen(context, MegaStatus::class.java)) }
-            if (snapshot.transmitterId.isNotBlank()) {
-                Text("Transmitter ${snapshot.transmitterId}", fontSize = Type.caption, fontFamily = Mono, color = c.textSecondary,
-                    modifier = Modifier.padding(horizontal = Space.lg, vertical = Space.xs))
+            Column(Modifier.padding(horizontal = Space.lg, vertical = Space.xs)) {
+                Text(headline, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = freshnessColor(fresh, c))
+                Text(listOfNotNull(snapshot.collector.ifBlank { null },
+                    setup.pairingCode.takeIf { setup.isDexcom && it.isNotBlank() }?.let { "code $it" },
+                    age?.let { "last reading " + HomeFormat.ago(it) }).joinToString(" · "),
+                    fontSize = Type.caption, color = c.textSecondary)
+            }
+            if (snapshot.link.bluetoothOn == false) {
+                NavRow("Bluetooth is off", detail = "Your sensor can't send readings. Tap to turn it on.",
+                    accent = c.urgentLow) { onOpen(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
+            }
+            snapshot.link.collector.forEach { StatusRow(it.label, it.value, it.level) }
+            NavRow("Connection details", "Everything the phone and sensor report, and Restart collector") { onPage(SensorPage.CONNECTION) }
+        }
+
+        // No readings from a Dexcom sensor: offer the fix right here, not three screens away
+        if (setup.isDexcom && !setup.fix.active && (fresh == HomeFormat.Freshness.STALE) && snapshot.link.bluetoothOn != false) {
+            HomeCard("Not connecting?", c.high) {
+                CardNote("If restarting the collector doesn't help, Fix connection re-pairs the sensor from scratch. " +
+                    "It pauses readings for 15 minutes so the sensor can reset, then pairs again.")
+                Box(Modifier.padding(horizontal = Space.lg, vertical = Space.xs)) {
+                    WideButton("Fix connection", c.high, c.highDim) { onPage(SensorPage.FIX) }
+                }
             }
         }
 
-        ConnectionCard(snapshot.link, onOpen)
         snapshot.link.nightscout?.let { NightscoutCard(it, now, onOpen) }
 
         HomeCard("Sensor life") {
@@ -111,41 +141,59 @@ fun SensorTab(snapshot: HomeSnapshot?, onOpen: (Intent) -> Unit) {
             }
         }
 
-        if (snapshot.sensorActions.isNotEmpty()) {
-            HomeCard("Actions") {
-                snapshot.sensorActions.forEach { action ->
-                    NavRow(action.label, enabled = action.enabled) { action.intent?.let(onOpen) }
-                }
+        // System Status is replaced by Connection details, so it isn't listed again here
+        val actions = snapshot.sensorActions.filter { it.targetClass != "MegaStatus" }
+        if (actions.isNotEmpty()) {
+            HomeCard("Sensor") {
+                actions.forEach { action -> NavRow(action.label, enabled = action.enabled) { action.intent?.let(onOpen) } }
             }
         }
 
         HomeCard("Sensor settings") {
-            NavRow("Data source and hardware") { onOpen(HomeIntents.settings(context)) }
-            if (snapshot.collector.startsWith("G") || snapshot.collector.contains("Dex", ignoreCase = true)) {
-                NavRow("Dexcom settings") { onOpen(HomeIntents.settings(context, "xdrip_plus_g5_extra_settings")) }
+            ValueRow("Data source", snapshot.collector.ifBlank { "Not set up" }) { dialog = "source" }
+            if (setup.isDexcom) {
+                ValueRow("Pairing code", setup.pairingCode.ifBlank { "Not set" },
+                    detail = "The 4-digit code on the applicator (G6: transmitter serial)") { dialog = "code" }
+                NavRow("G7 setup code", "Import xDrip's one-time G7 code, if the status says Missing QR code") {
+                    onOpen(HomeIntents.settings(context, "auto_config_top"))
+                }
+                SwitchRow("Re-pair when pairing fails",
+                    detail = "Lets GlucoMate remove a broken pairing and pair again by itself. Turn on if you lose connection completely.",
+                    checked = setup.allowRepair) { on ->
+                    Pref.setBoolean("ob1_g5_allow_resetbond", on); onChanged()
+                }
             }
-            NavRow("Calibration settings") { onOpen(HomeIntents.settings(context, "xdrip_plus_calibration_settings")) }
-            NavRow("Bluetooth settings") { onOpen(HomeIntents.settings(context, "xdrip_bluetooth_adv_settings")) }
+            NavRow("Event log", "What GlucoMate and the sensor have been doing") { onPage(SensorPage.EVENT_LOG) }
+            NavRow("Advanced sensor settings", if (advanced) "Hide" else "Every Dexcom, calibration and Bluetooth option") { advanced = !advanced }
+            if (advanced) {
+                if (setup.isDexcom) NavRow("All Dexcom options", "xDrip's full list") { onOpen(HomeIntents.settings(context, "xdrip_plus_g5_extra_settings")) }
+                NavRow("Calibration options") { onOpen(HomeIntents.settings(context, "xdrip_plus_calibration_settings")) }
+                NavRow("Bluetooth options") { onOpen(HomeIntents.settings(context, "xdrip_bluetooth_adv_settings")) }
+            }
         }
+    }
+
+    when (dialog) {
+        "source" -> DataSourceDialog(setup.method) { dialog = null; onChanged() }
+        "code" -> PairingCodeDialog(setup.pairingCode) { dialog = null; onChanged() }
     }
 }
 
-
-/** Is the phone's Bluetooth on, and what xDrip's Dexcom collector says about the link. */
+/** A fix is running: its step in a line, tap for the full screen. */
 @Composable
-private fun ConnectionCard(link: LinkStatus, onOpen: (Intent) -> Unit) {
-    if (link.bluetoothOn == null && link.collector.isEmpty()) return
+internal fun FixInProgressCard(snapshot: HomeSnapshot, onOpen: () -> Unit) {
     val c = GlucoMateTheme.colors
-    val worst = (link.collector.map { it.level } + listOfNotNull(if (link.bluetoothOn == false) HomeFormat.Level.CRITICAL else null))
-        .maxOrNull() ?: HomeFormat.Level.NORMAL
-    HomeCard("Connection", titleColor = if (worst >= HomeFormat.Level.BAD) levelColor(worst, c) else null) {
-        when (link.bluetoothOn) {
-            false -> NavRow("Bluetooth is off", detail = "Your sensor can't send readings. Tap to turn it on.",
-                accent = c.urgentLow) { onOpen(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
-            true -> StatusRow("Phone Bluetooth", "On", HomeFormat.Level.GOOD)
-            null -> {}
-        }
-        link.collector.forEach { StatusRow(it.label, it.value, it.level) }
+    val fix = snapshot.sensorSetup.fix
+    val line = when (val p = FixPlan.phase(fix.step, fix.startedAt, fix.restoredAt, snapshot.glucose?.timestamp ?: 0L, snapshot.loadedAt)) {
+        is FixPlan.Phase.Quiet -> "Readings paused while the sensor resets, back on at ${JoH.hourMinuteString(p.endsAt)}"
+        FixPlan.Phase.Ready -> "Switching readings back on"
+        is FixPlan.Phase.Pairing -> "Tap Pair when your phone asks"
+        FixPlan.Phase.Done -> "Readings are back"
+        FixPlan.Phase.Stalled -> "Still no readings: open for next steps"
+        FixPlan.Phase.Idle -> "Fixing the connection"
+    }
+    HomeCard("Fixing the connection", c.high) {
+        NavRow(line, accent = c.high, onClick = onOpen)
     }
 }
 

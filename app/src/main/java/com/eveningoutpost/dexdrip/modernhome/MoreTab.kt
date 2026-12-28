@@ -50,19 +50,6 @@ private data class SettingGroup(val title: String, val links: List<SettingLink>)
  * setting keeps its place, behaviour and wiring; this only changes how you get there.
  */
 private val groups = listOf(
-    SettingGroup("Sensor and data source", listOf(
-        SettingLink("Data source and hardware", "Which sensor or app GlucoMate reads from", null),
-        SettingLink("Dexcom settings", "G6, G7 and transmitter options", "xdrip_plus_g5_extra_settings"),
-        SettingLink("Calibration", null, "xdrip_plus_calibration_settings"),
-        SettingLink("Bluetooth", null, "xdrip_bluetooth_adv_settings"),
-        SettingLink("NFC scanning", "Libre", "xdrip_plus_nfc_settings"),
-    )),
-    SettingGroup("Alerts and alarms", listOf(
-        SettingLink("Alarm and alert settings", null, "whole_alerts_screen"),
-        SettingLink("Missed reading alert", null, "missed_readings_screen"),
-        SettingLink("Calibration alerts", null, "calibration_alerts_screen"),
-        SettingLink("Other alerts", null, "other_alerts_screen"),
-    )),
     SettingGroup("Display and graph", listOf(
         SettingLink("Display", null, "xdrip_plus_display_settings"),
         SettingLink("Graph", null, "xdrip_plus_graph_display_settings"),
@@ -82,6 +69,7 @@ private val groups = listOf(
         SettingLink("Insulin pens", null, "pens_screen"),
     )),
     SettingGroup("Advanced", listOf(
+        SettingLink("NFC scanning", "Libre sensors", "xdrip_plus_nfc_settings"),
         SettingLink("Less common settings", null, "xdrip_less_common_settings"),
         SettingLink("Extra logging", "For troubleshooting", "xdrip_logging_adv_settings"),
     )),
@@ -92,12 +80,19 @@ fun MoreTab(
     snapshot: HomeSnapshot?,
     onOpen: (Intent) -> Unit,
     onDosingSettings: () -> Unit,
+    onGoTo: (HomeTab) -> Unit,
     onClassicOnce: () -> Unit,
     onClassicAlways: () -> Unit,
 ) {
     val c = GlucoMateTheme.colors; val context = LocalContext.current
     Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
         SearchButton { onOpen(HomeIntents.settingsSearch(context)) }
+
+        // Sensor and alert settings live on their own tabs; these rows take you there, so there's one copy of each
+        HomeCard("Sensor and alerts") {
+            NavRow("Sensor settings", "Data source, pairing code, Fix connection, event log") { onGoTo(HomeTab.SENSOR) }
+            NavRow("Alert settings", "Alert levels, sounds, missed readings, snooze") { onGoTo(HomeTab.ALERTS) }
+        }
 
         HomeCard("Dosing") {
             NavRow("Dose calculator settings", "Carb ratios, sensitivity, target, insulin duration, limits") { onDosingSettings() }
@@ -109,15 +104,11 @@ fun MoreTab(
                 group.links.forEach { link ->
                     NavRow(link.label, link.hint) { onOpen(HomeIntents.settings(context, link.screenKey)) }
                 }
-                if (group.title == "Alerts and alarms") {
-                    NavRow("Glucose alert levels", "Low, high and urgent thresholds and sounds") { onOpen(HomeIntents.screen(context, AlertList::class.java)) }
-                }
             }
         }
 
         HomeCard("Tools") {
             snapshot?.toolActions?.forEach { action -> NavRow(action.label, enabled = action.enabled) { action.intent?.let(onOpen) } }
-            NavRow("Event log", "What GlucoMate has been doing") { onOpen(HomeIntents.screen(context, EventLogActivity::class.java)) }
             NavRow("All settings") { onOpen(HomeIntents.settings(context)) }
         }
 

@@ -125,6 +125,13 @@ object HomeFormat {
         "Turn Sound On!" to "Needed to notice the pairing request",
     )
 
+    /** Every line of xDrip's Dexcom status page (blank separators dropped), with plainer names and values. */
+    fun detailLines(items: List<Triple<String, String, Level>>): List<StatusLine> =
+        items.filter { it.first.isNotBlank() }.map { (name, value, level) ->
+            val n = name.trim()
+            StatusLine(COLLECTOR_LABELS[n] ?: n, COLLECTOR_VALUES[n] ?: plainCollectorValue(value), level)
+        }
+
     /**
      * Picks the connection lines from xDrip's Dexcom status page (name, value, level), in the
      * page's order. The connection step is only shown when xDrip flags it (repeated errors).

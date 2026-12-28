@@ -71,6 +71,19 @@ data class SetupState(
     val backgroundAllowed: Boolean = true,    // exempt from battery optimisation
 )
 
+/**
+ * Fork: the sensor's own settings and the collector's full status, for the Sensor tab's screens,
+ * so nothing about the sensor needs xDrip's settings or System Status screens.
+ */
+data class SensorSetup(
+    val method: String = "",                 // xDrip's dex_collection_method value
+    val isDexcom: Boolean = false,           // the native Dexcom collector (G6, G7, ONE+, Stelo)
+    val pairingCode: String = "",
+    val allowRepair: Boolean = false,        // ob1_g5_allow_resetbond: re-pair when the handshake keeps failing
+    val details: List<StatusLine> = emptyList(), // every line of the collector's status, in plainer words
+    val fix: FixState = FixState(),
+)
+
 data class HomeSnapshot(
     val glucose: GlucoseNow?,
     val chart: List<ChartPoint>,          // last 24 hours, oldest first
@@ -87,6 +100,7 @@ data class HomeSnapshot(
     val toolActions: List<NavAction>,
     val link: LinkStatus = LinkStatus(null, emptyList(), null),
     val setup: SetupState = SetupState(),
+    val sensorSetup: SensorSetup = SensorSetup(),
     val loadedAt: Long,
 ) {
     /** A glucose value in the user's units, as text. */
@@ -110,8 +124,11 @@ object HomeRepository {
         val usingMgdl = attempt(true) { Unitized.usingMgDl() }
         val (low, high) = targetMgdl(usingMgdl)
         val nav = attempt(emptyList()) { navActions(context) }
+        val glucose = attempt(null) { glucoseNow() }
+        // Fork: keep a "Fix connection" moving (catch up a missed alarm, finish once readings return)
+        attempt(Unit) { SensorFix.tick(context, glucose?.timestamp ?: 0L) }
         return HomeSnapshot(
-            glucose = attempt(null) { glucoseNow() },
+            glucose = glucose,
             chart = attempt(emptyList()) { chart(now - DAY) },
             usingMgdl = usingMgdl,
             lowMgdl = low,
@@ -138,7 +155,24 @@ object HomeRepository {
                     (context.getSystemService(Context.POWER_SERVICE) as PowerManager).isIgnoringBatteryOptimizations(context.packageName)
                 },
             ),
+            sensorSetup = attempt(SensorSetup()) { sensorSetup() },
             loadedAt = now,
+        )
+    }
+
+    private fun sensorSetup(): SensorSetup {
+        val method = Pref.getString("dex_collection_method", "")
+        val fix = SensorFix.state()
+        return SensorSetup(
+            method = method,
+            // while a fix has collection paused, the sensor is still a Dexcom one
+            isDexcom = method == FixPlan.DEXCOM || (fix.active && method == FixPlan.DISABLED),
+            pairingCode = Pref.getString("dex_txid", ""),
+            allowRepair = Pref.getBooleanDefaultFalse("ob1_g5_allow_resetbond"),
+            details = if (Ob1G5CollectionService.usingCollector()) HomeFormat.detailLines(Ob1G5CollectionService.megaStatus().orEmpty().map {
+                Triple(it.name ?: "", it.value ?: "", level(it.highlight))
+            }) else emptyList(),
+            fix = fix,
         )
     }
 

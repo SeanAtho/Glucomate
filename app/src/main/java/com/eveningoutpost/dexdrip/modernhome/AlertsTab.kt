@@ -56,7 +56,9 @@ fun AlertsTab(snapshot: HomeSnapshot?, onOpen: (Intent) -> Unit) {
         HomeCard("Change alerts") {
             NavRow("Glucose alert levels", "Low, high and urgent thresholds and sounds") { onOpen(HomeIntents.screen(context, AlertList::class.java)) }
             NavRow("Alarm and alert settings") { onOpen(HomeIntents.settings(context, "whole_alerts_screen")) }
-            NavRow("Missed reading alert") { onOpen(HomeIntents.settings(context, "missed_readings_screen")) }
+            NavRow("Missed reading alert", "When readings stop arriving") { onOpen(HomeIntents.settings(context, "missed_readings_screen")) }
+            NavRow("Calibration alerts") { onOpen(HomeIntents.settings(context, "calibration_alerts_screen")) }
+            NavRow("Other alerts", "Noisy readings, falling or rising fast") { onOpen(HomeIntents.settings(context, "other_alerts_screen")) }
             NavRow("Emergency messages", "Text contacts when you need help") { onOpen(HomeIntents.screen(context, EmergencyAssistActivity::class.java)) }
         }
 

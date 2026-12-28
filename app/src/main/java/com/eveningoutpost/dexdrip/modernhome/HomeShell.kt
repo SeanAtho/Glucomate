@@ -113,7 +113,7 @@ fun HomeShell(homeVm: HomeViewModel, gmVm: GlucoMateViewModel, actions: HomeActi
     val c = GlucoMateTheme.colors
     var tab by rememberSaveable { mutableStateOf(HomeTab.TODAY) }
     var logPage by rememberSaveable { mutableStateOf(LogPage.FOOD) }
-    var dosingSettings by rememberSaveable { mutableStateOf(false) }
+    var subPage by rememberSaveable { mutableStateOf<SubPage?>(null) }
     val snapshot by homeVm.snapshot.collectAsState()
     val iob by gmVm.iob.collectAsState()
     val injections by gmVm.injections.collectAsState()
@@ -124,11 +124,12 @@ fun HomeShell(homeVm: HomeViewModel, gmVm: GlucoMateViewModel, actions: HomeActi
     val bottom = with(density) { WindowInsets.navigationBars.getBottom(this).toDp() }
 
     val selectTab: (HomeTab) -> Unit = { tab = it }
-    val openDosing: () -> Unit = { dosingSettings = true }
+    val openDosing: () -> Unit = { subPage = SubPage.DOSING }
+    val openSensorPage: (SensorPage) -> Unit = { tab = HomeTab.SENSOR; subPage = SubPage.of(it) }
 
     BackHandler {
         when {
-            dosingSettings -> dosingSettings = false
+            subPage != null -> subPage = null
             tab != HomeTab.TODAY -> tab = HomeTab.TODAY
             else -> actions.leave()
         }
@@ -137,7 +138,7 @@ fun HomeShell(homeVm: HomeViewModel, gmVm: GlucoMateViewModel, actions: HomeActi
     Box(Modifier.fillMaxSize().background(c.background)) {
         Column(Modifier.fillMaxSize()) {
             Spacer(Modifier.height(top))
-            Header(if (dosingSettings) "Dose calculator" else tab.label, showBack = dosingSettings) { dosingSettings = false }
+            Header(subPage?.title ?: tab.label, showBack = subPage != null) { subPage = null }
             Box(Modifier.weight(1f)) {
                 // GlucoMate's own screens leave 90dp at the bottom for a bar; this bar is
                 // 78dp plus the system navigation area, so make up the difference.
@@ -145,17 +146,32 @@ fun HomeShell(homeVm: HomeViewModel, gmVm: GlucoMateViewModel, actions: HomeActi
                 val rm = reduceMotion()
                 // Tabs fade through with a slight drift in the direction of travel. Short, so
                 // Today's reading is back on screen within a quarter second.
-                AnimatedContent(Page(tab, dosingSettings), transitionSpec = { pageTransition(rm, initialState, targetState) },
+                AnimatedContent(Page(tab, subPage), transitionSpec = { pageTransition(rm, initialState, targetState) },
                     label = "homeTab") { page ->
                 val tab = page.tab
-                val dosingSettings = page.dosing
+                val shown = page.sub
                 when {
-                    tab == HomeTab.MORE && dosingSettings -> Box(Modifier.padding(bottom = gmExtra)) { DosingSettings(gmVm) }
+                    shown == SubPage.DOSING -> Box(Modifier.padding(bottom = gmExtra)) { DosingSettings(gmVm) }
+                    shown == SubPage.EVENT_LOG -> EventLogScreen(bottomPadding = 78.dp + bottom + Space.lg)
                     tab == HomeTab.LOG -> Box(Modifier.padding(bottom = gmExtra)) { LogTab(gmVm, logPage, { logPage = it }, actions.quickEntry) }
+                    shown == SubPage.CONNECTION || shown == SubPage.FIX -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                        .padding(horizontal = Space.lg).padding(bottom = 78.dp + bottom + Space.lg)) {
+                        if (shown == SubPage.CONNECTION) {
+                            ConnectionDetailsScreen(snapshot, onFix = { subPage = SubPage.FIX }, onOpen = actions.open)
+                        } else {
+                            FixConnectionScreen(snapshot, onChanged = { homeVm.refresh() }, onClose = { subPage = null })
+                        }
+                    }
                     else -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
                         .padding(horizontal = Space.lg)
                         // Today also leaves room for its quick actions, which sit above the tab bar
                         .padding(bottom = 78.dp + bottom + Space.lg + if (tab == HomeTab.TODAY) QUICK_ACTIONS_HEIGHT else 0.dp)) {
+                        // While Fix connection has readings paused, every tab but Sensor says so at the top
+                        val fixing = snapshot?.takeIf { it.sensorSetup.fix.active && tab != HomeTab.SENSOR }
+                        if (fixing != null) {
+                            FixInProgressCard(fixing) { openSensorPage(SensorPage.FIX) }
+                            Spacer(Modifier.height(Space.md))
+                        }
                         when (tab) {
                             HomeTab.TODAY -> TodayTab(snapshot, iob, injections, hypoTimer,
                                 onLog = { logPage = LogPage.FOOD; selectTab(HomeTab.LOG) },
@@ -170,9 +186,10 @@ fun HomeShell(homeVm: HomeViewModel, gmVm: GlucoMateViewModel, actions: HomeActi
                                         HomeFormat.SetupItem.FIRST_READING -> selectTab(HomeTab.SENSOR)
                                     }
                                 })
-                            HomeTab.SENSOR -> SensorTab(snapshot, actions.open)
+                            HomeTab.SENSOR -> SensorTab(snapshot, actions.open, onPage = openSensorPage, onChanged = { homeVm.refresh() })
                             HomeTab.ALERTS -> AlertsTab(snapshot, actions.open)
-                            HomeTab.MORE -> MoreTab(snapshot, actions.open, { openDosing() }, actions.classicOnce, actions.classicAlways)
+                            HomeTab.MORE -> MoreTab(snapshot, actions.open, { openDosing() }, onGoTo = { selectTab(it); subPage = null },
+                                onClassicOnce = actions.classicOnce, onClassicAlways = actions.classicAlways)
                             HomeTab.LOG -> {}
                         }
                     }
@@ -182,7 +199,7 @@ fun HomeShell(homeVm: HomeViewModel, gmVm: GlucoMateViewModel, actions: HomeActi
         }
         // Today's quick actions stay in reach just above the tab bar, whatever is scrolled
         val dockSnapshot = snapshot
-        AnimatedVisibility(tab == HomeTab.TODAY && !dosingSettings && dockSnapshot != null,
+        AnimatedVisibility(tab == HomeTab.TODAY && subPage == null && dockSnapshot != null,
             modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 78.dp + bottom),
             enter = if (reduceMotion()) EnterTransition.None else fadeIn(tween(HomeMotion.TAB_IN)),
             exit = if (reduceMotion()) ExitTransition.None else fadeOut(tween(HomeMotion.TAB_OUT))) {
@@ -193,7 +210,8 @@ fun HomeShell(homeVm: HomeViewModel, gmVm: GlucoMateViewModel, actions: HomeActi
             }
         }
         BottomBar(tab, bottom, Modifier.align(Alignment.BottomCenter)) {
-            if (it != tab) { tab = it; dosingSettings = false }
+            // tapping another tab goes there; tapping the current one returns to its top
+            if (it != tab) { tab = it; subPage = null } else if (subPage != null) subPage = null
         }
     }
 }
@@ -269,16 +287,34 @@ private fun BottomBar(tab: HomeTab, systemInset: androidx.compose.ui.unit.Dp, mo
     }
 }
 
-/** What the content area shows: a tab, or the dose calculator settings opened from More. */
-private data class Page(val tab: HomeTab, val dosing: Boolean)
+/** A screen opened in place over a tab, with a back arrow: More's dose calculator, or one of the Sensor tab's pages. */
+private enum class SubPage(val title: String) {
+    DOSING("Dose calculator"),
+    CONNECTION(SensorPage.CONNECTION.title),
+    FIX(SensorPage.FIX.title),
+    EVENT_LOG(SensorPage.EVENT_LOG.title);
+
+    companion object {
+        fun of(page: SensorPage): SubPage = when (page) {
+            SensorPage.CONNECTION -> CONNECTION
+            SensorPage.FIX -> FIX
+            SensorPage.EVENT_LOG -> EVENT_LOG
+        }
+    }
+}
+
+/** What the content area shows: a tab, or a screen opened over it. */
+private data class Page(val tab: HomeTab, val sub: SubPage?)
 
 private fun pageTransition(rm: Boolean, from: Page, to: Page): ContentTransform {
     if (from == to) return slideThrough(rm, 0)
+    val fromSub = from.sub; val toSub = to.sub
     val dir = when {
         to.tab.ordinal > from.tab.ordinal -> 1
         to.tab.ordinal < from.tab.ordinal -> -1
-        to.dosing -> 1
-        else -> -1
+        toSub == null -> -1                       // back to the tab
+        fromSub == null -> 1                      // into a screen
+        else -> if (toSub.ordinal > fromSub.ordinal) 1 else -1
     }
     return slideThrough(rm, dir)
 }

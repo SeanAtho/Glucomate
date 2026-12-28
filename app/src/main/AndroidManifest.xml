@@ -745,6 +745,11 @@
             android:name=".receiver.ReminderReceiver"
             android:enabled="true"
             android:exported="false" />
+        <!-- Fork: finishes "Fix connection" after its 15 quiet minutes, even with the app closed -->
+        <receiver
+            android:name=".modernhome.SensorFixReceiver"
+            android:enabled="true"
+            android:exported="false" />
 
         <service
             android:name=".services.AlwaysOnDisplayService"
