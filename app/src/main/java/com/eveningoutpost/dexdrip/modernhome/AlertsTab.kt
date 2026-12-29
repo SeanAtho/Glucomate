@@ -14,6 +14,7 @@ import com.eveningoutpost.dexdrip.modernhome.alerts.SnoozeModel
 import com.eveningoutpost.dexdrip.eassist.EmergencyAssistActivity
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.GlucoMateTheme
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.Space
+import com.eveningoutpost.dexdrip.utilitymodels.Pref
 import java.text.DateFormat
 import java.util.Date
 
@@ -22,7 +23,7 @@ import java.util.Date
  * snooze them or change them. Snoozing opens xDrip's own snooze screen, with its own choices.
  */
 @Composable
-fun AlertsTab(snapshot: HomeSnapshot?, onOpen: (Intent) -> Unit) {
+fun AlertsTab(snapshot: HomeSnapshot?, onOpen: (Intent) -> Unit, onPage: (SettingsPage) -> Unit) {
     val c = GlucoMateTheme.colors; val context = LocalContext.current
     if (snapshot == null) return
     val now = snapshot.loadedAt
@@ -53,16 +54,48 @@ fun AlertsTab(snapshot: HomeSnapshot?, onOpen: (Intent) -> Unit) {
                 accent = if (allOff || lowOff || highOff) c.high else null) { onOpen(HomeIntents.screen(context, SnoozeActivity::class.java)) }
         }
 
-        HomeCard("Change alerts") {
+        // Fork: every alert setting lives here, as GlucoMate screens; each row says how it's set now
+        HomeCard("Alerts") {
             NavRow("Glucose alert levels", "Low, high and urgent thresholds and sounds") { onOpen(HomeIntents.screen(context, AlertList::class.java)) }
-            NavRow("Alarm and alert settings") { onOpen(HomeIntents.settings(context, "whole_alerts_screen")) }
-            NavRow("Missed reading alert", "When readings stop arriving") { onOpen(HomeIntents.settings(context, "missed_readings_screen")) }
-            NavRow("Calibration alerts") { onOpen(HomeIntents.settings(context, "calibration_alerts_screen")) }
-            NavRow("Other alerts", "Noisy readings, falling or rising fast") { onOpen(HomeIntents.settings(context, "other_alerts_screen")) }
+            NavRow(SettingsPage.MISSED.title, AlertSummary.missed()) { onPage(SettingsPage.MISSED) }
+            NavRow(SettingsPage.FORECAST.title, AlertSummary.forecast()) { onPage(SettingsPage.FORECAST) }
+            NavRow(SettingsPage.PERSISTENT_HIGH.title, AlertSummary.persistentHigh()) { onPage(SettingsPage.PERSISTENT_HIGH) }
+            NavRow(SettingsPage.FAST_AND_NOISY.title, AlertSummary.fastAndNoisy()) { onPage(SettingsPage.FAST_AND_NOISY) }
+            NavRow(SettingsPage.CALIBRATION.title, AlertSummary.calibration()) { onPage(SettingsPage.CALIBRATION) }
+        }
+        HomeCard("How alerts behave") {
+            NavRow(SettingsPage.BEHAVIOUR.title, "Volume, phone calls, snoozing, missing readings") { onPage(SettingsPage.BEHAVIOUR) }
             NavRow("Emergency messages", "Text contacts when you need help") { onOpen(HomeIntents.screen(context, EmergencyAssistActivity::class.java)) }
         }
 
         Text("Alerts keep working whether or not this screen is open.", color = c.textDim,
             fontSize = com.eveningoutpost.dexdrip.glucomate.ui.theme.Type.caption, modifier = Modifier.fillMaxWidth())
     }
+}
+
+/** Fork: how each alert is set, in a few words, from xDrip's preferences (same keys and defaults). */
+object AlertSummary {
+    fun missed(on: Boolean = Pref.getBoolean("bg_missed_alerts", false), minutes: Int = Pref.getStringToInt("bg_missed_minutes", 30)) =
+        if (on) "On: after $minutes min without a reading" else "Off"
+
+    fun forecast(lows: Boolean = Pref.getBoolean("predict_lows", true), alarm: Boolean = Pref.getBoolean("predict_lows_alarm", false),
+                 minutes: Int = Pref.getStringToInt("low_predict_alarm_level", 40)) = when {
+        lows && alarm -> "Alarm when a low is forecast within $minutes min"
+        lows -> "Forecast shown, no alarm"
+        else -> "Off"
+    }
+
+    fun persistentHigh(on: Boolean = Pref.getBoolean("persistent_high_alert_enabled", false),
+                       minutes: Int = Pref.getStringToInt("persistent_high_threshold_mins", 60)) =
+        if (on) "On: high for over $minutes min" else "Off"
+
+    fun fastAndNoisy(falling: Boolean = Pref.getBoolean("falling_alert", false), rising: Boolean = Pref.getBoolean("rising_alert", false),
+                     noisy: Boolean = Pref.getBoolean("bg_unclear_readings_alerts", false)): String {
+        val on = listOfNotNull("falling fast".takeIf { falling }, "rising fast".takeIf { rising }, "noisy readings".takeIf { noisy })
+        return if (on.isEmpty()) "Off" else "On: " + on.joinToString(", ")
+    }
+
+    fun calibration(on: Boolean = Pref.getBoolean("calibration_notifications", false),
+                    hours: Int = Pref.getStringToInt("calibration_reminder_hours", 24)) =
+        if (on) "Every $hours h" else "Off"
 }

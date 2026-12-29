@@ -37,6 +37,7 @@ import com.eveningoutpost.dexdrip.glucomate.ui.theme.Space
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.Touch
 import com.eveningoutpost.dexdrip.glucomate.ui.theme.Type
 import com.eveningoutpost.dexdrip.utilitymodels.GlucoMateUpdates
+import com.eveningoutpost.dexdrip.utilitymodels.Pref
 import com.eveningoutpost.dexdrip.utilitymodels.SendFeedBack
 import com.eveningoutpost.dexdrip.utilitymodels.UpdateActivity
 
@@ -57,12 +58,6 @@ private val groups = listOf(
         SettingLink("Colours", null, "xdrip_plus_color_settings"),
         SettingLink("Number in the notification bar", null, "xdrip_plus_number_icon"),
     )),
-    SettingGroup("Cloud and loop sync", listOf(
-        SettingLink("Cloud upload", "Nightscout, Tidepool, Dexcom Share and more", "cloud_data_sync"),
-        SettingLink("Nightscout", null, "cloud_storage_api"),
-        SettingLink("Inter-app settings", "AndroidAPS, broadcasts, Tasker", "xdrip_intrer_app_settings"),
-        SettingLink("xDrip sync and followers", null, "xdrip_plus_sync_settings"),
-    )),
     SettingGroup("Watches and extras", listOf(
         SettingLink("Smart watches", null, "smart_watch_options"),
         SettingLink("Speak readings", null, "xdrip_speak_readings_settings"),
@@ -81,6 +76,7 @@ fun MoreTab(
     onOpen: (Intent) -> Unit,
     onDosingSettings: () -> Unit,
     onGoTo: (HomeTab) -> Unit,
+    onPage: (SettingsPage) -> Unit,
     onClassicOnce: () -> Unit,
     onClassicAlways: () -> Unit,
 ) {
@@ -92,6 +88,10 @@ fun MoreTab(
         HomeCard("Sensor and alerts") {
             NavRow("Sensor settings", "Data source, pairing code, Fix connection, event log") { onGoTo(HomeTab.SENSOR) }
             NavRow("Alert settings", "Alert levels, sounds, missed readings, snooze") { onGoTo(HomeTab.ALERTS) }
+        }
+
+        HomeCard("Sharing") {
+            NavRow(SettingsPage.SHARING.title, sharingSummary()) { onPage(SettingsPage.SHARING) }
         }
 
         HomeCard("Dosing") {
@@ -143,5 +143,17 @@ private fun SearchButton(onClick: () -> Unit) {
         Text("⌕", fontSize = 22.sp, color = c.textSecondary)
         Spacer(Modifier.width(Space.md))
         Text("Search all settings", fontSize = Type.body, fontWeight = FontWeight.Medium, color = c.textSecondary)
+    }
+}
+
+/** Fork: Nightscout and AndroidAPS sharing in a few words. */
+private fun sharingSummary(): String {
+    val ns = Pref.getBooleanDefaultFalse("cloud_storage_api_enable")
+    val apps = Pref.getBooleanDefaultFalse("broadcast_data_through_intents")
+    return when {
+        ns && apps -> "Uploading to Nightscout, sending readings to AndroidAPS and other apps"
+        ns -> "Uploading to Nightscout"
+        apps -> "Sending readings to AndroidAPS and other apps"
+        else -> "Nightscout, AndroidAPS, Tidepool, followers"
     }
 }
